@@ -1026,7 +1026,7 @@ export function CalendarView() {
                   {canRegister && isCieSession && cieWindowId ? (
                     <div className="rounded-lg border border-indigo-100 bg-indigo-50/40 p-3">
                       <p className="mb-2 text-sm font-medium text-indigo-900">
-                        Cambridge entry — register by syllabus option
+                        Cambridge entry — search a syllabus and choose a combination
                       </p>
                       <CieOptionRegistrationForm
                         key={`${cieWindowId}-${cieSyllabusCode}`}

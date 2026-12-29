@@ -331,7 +331,7 @@ export function StaffRegistrationModal({
           {isCieWindow && registrationWindowId && selectedCandidate ? (
             <div className="rounded-lg border border-indigo-100 bg-indigo-50/30 p-3">
               <p className="mb-2 text-sm font-medium text-indigo-900">
-                Cambridge assisted registration — use syllabus options (not single papers)
+                Cambridge assisted registration — search a syllabus and choose a combination
               </p>
               <CieOptionRegistrationForm
                 registrationWindowId={registrationWindowId}

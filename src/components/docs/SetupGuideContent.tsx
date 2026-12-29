@@ -140,10 +140,11 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
             <span className="font-medium">Sessions</span> (papers) inside a Registration Window.
           </li>
           <li>
-            <span className="font-medium">CIE:</span> students register by{" "}
-            <span className="font-medium">syllabus option</span> (or a complete option combination).
-            The Hub still stores paper sessions for fees and timetables, and writes a Direct
-            syllabus+option assignment for board submission.
+            <span className="font-medium">CIE:</span> students search a{" "}
+            <span className="font-medium">syllabus</span>, choose an option combination, then Register
+            or Register with Cash-In. Cash-in is recorded on the syllabus only and is not billed at
+            registration. The Hub still stores paper sessions for fees and timetables, and writes a
+            Direct syllabus+option assignment for board submission.
           </li>
           <li>
             <span className="font-medium">Fee rules</span> follow subjects that have Sessions in the

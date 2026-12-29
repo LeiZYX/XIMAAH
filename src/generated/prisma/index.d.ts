@@ -32486,6 +32486,7 @@ export namespace Prisma {
     subjectId: string | null
     syllabusCode: string | null
     optionCode: string | null
+    cashInRequested: boolean | null
     status: $Enums.RegistrationStatus | null
     confirmedByUserId: string | null
     confirmedAt: Date | null
@@ -32503,6 +32504,7 @@ export namespace Prisma {
     subjectId: string | null
     syllabusCode: string | null
     optionCode: string | null
+    cashInRequested: boolean | null
     status: $Enums.RegistrationStatus | null
     confirmedByUserId: string | null
     confirmedAt: Date | null
@@ -32520,6 +32522,7 @@ export namespace Prisma {
     subjectId: number
     syllabusCode: number
     optionCode: number
+    cashInRequested: number
     status: number
     confirmedByUserId: number
     confirmedAt: number
@@ -32539,6 +32542,7 @@ export namespace Prisma {
     subjectId?: true
     syllabusCode?: true
     optionCode?: true
+    cashInRequested?: true
     status?: true
     confirmedByUserId?: true
     confirmedAt?: true
@@ -32556,6 +32560,7 @@ export namespace Prisma {
     subjectId?: true
     syllabusCode?: true
     optionCode?: true
+    cashInRequested?: true
     status?: true
     confirmedByUserId?: true
     confirmedAt?: true
@@ -32573,6 +32578,7 @@ export namespace Prisma {
     subjectId?: true
     syllabusCode?: true
     optionCode?: true
+    cashInRequested?: true
     status?: true
     confirmedByUserId?: true
     confirmedAt?: true
@@ -32663,6 +32669,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested: boolean
     status: $Enums.RegistrationStatus
     confirmedByUserId: string | null
     confirmedAt: Date | null
@@ -32697,6 +32704,7 @@ export namespace Prisma {
     subjectId?: boolean
     syllabusCode?: boolean
     optionCode?: boolean
+    cashInRequested?: boolean
     status?: boolean
     confirmedByUserId?: boolean
     confirmedAt?: boolean
@@ -32722,6 +32730,7 @@ export namespace Prisma {
     subjectId?: boolean
     syllabusCode?: boolean
     optionCode?: boolean
+    cashInRequested?: boolean
     status?: boolean
     confirmedByUserId?: boolean
     confirmedAt?: boolean
@@ -32730,7 +32739,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type CieEntryAssignmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationWindowId" | "registrationWorkspaceId" | "candidateId" | "studentId" | "subjectId" | "syllabusCode" | "optionCode" | "status" | "confirmedByUserId" | "confirmedAt" | "rejectedReason" | "createdAt" | "updatedAt", ExtArgs["result"]["cieEntryAssignment"]>
+  export type CieEntryAssignmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationWindowId" | "registrationWorkspaceId" | "candidateId" | "studentId" | "subjectId" | "syllabusCode" | "optionCode" | "cashInRequested" | "status" | "confirmedByUserId" | "confirmedAt" | "rejectedReason" | "createdAt" | "updatedAt", ExtArgs["result"]["cieEntryAssignment"]>
   export type CieEntryAssignmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     registrationWindow?: boolean | RegistrationWindowDefaultArgs<ExtArgs>
     registrationWorkspace?: boolean | CieEntryAssignment$registrationWorkspaceArgs<ExtArgs>
@@ -32759,6 +32768,10 @@ export namespace Prisma {
       subjectId: string
       syllabusCode: string
       optionCode: string
+      /**
+       * Record-only cash-in flag chosen at CIE registration; not billed here.
+       */
+      cashInRequested: boolean
       /**
        * Mirrors subject confirmation: ACTIVE once confirmed (or when switch off); PENDING_SUBJECT_TEACHER when awaiting teacher.
        */
@@ -33151,6 +33164,7 @@ export namespace Prisma {
     readonly subjectId: FieldRef<"CieEntryAssignment", 'String'>
     readonly syllabusCode: FieldRef<"CieEntryAssignment", 'String'>
     readonly optionCode: FieldRef<"CieEntryAssignment", 'String'>
+    readonly cashInRequested: FieldRef<"CieEntryAssignment", 'Boolean'>
     readonly status: FieldRef<"CieEntryAssignment", 'RegistrationStatus'>
     readonly confirmedByUserId: FieldRef<"CieEntryAssignment", 'String'>
     readonly confirmedAt: FieldRef<"CieEntryAssignment", 'DateTime'>
@@ -83963,6 +83977,7 @@ export namespace Prisma {
     subjectId: 'subjectId',
     syllabusCode: 'syllabusCode',
     optionCode: 'optionCode',
+    cashInRequested: 'cashInRequested',
     status: 'status',
     confirmedByUserId: 'confirmedByUserId',
     confirmedAt: 'confirmedAt',
@@ -88367,6 +88382,7 @@ export namespace Prisma {
     subjectId?: StringFilter<"CieEntryAssignment"> | string
     syllabusCode?: StringFilter<"CieEntryAssignment"> | string
     optionCode?: StringFilter<"CieEntryAssignment"> | string
+    cashInRequested?: BoolFilter<"CieEntryAssignment"> | boolean
     status?: EnumRegistrationStatusFilter<"CieEntryAssignment"> | $Enums.RegistrationStatus
     confirmedByUserId?: StringNullableFilter<"CieEntryAssignment"> | string | null
     confirmedAt?: DateTimeNullableFilter<"CieEntryAssignment"> | Date | string | null
@@ -88390,6 +88406,7 @@ export namespace Prisma {
     subjectId?: SortOrder
     syllabusCode?: SortOrder
     optionCode?: SortOrder
+    cashInRequested?: SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrderInput | SortOrder
     confirmedAt?: SortOrderInput | SortOrder
@@ -88418,6 +88435,7 @@ export namespace Prisma {
     subjectId?: StringFilter<"CieEntryAssignment"> | string
     syllabusCode?: StringFilter<"CieEntryAssignment"> | string
     optionCode?: StringFilter<"CieEntryAssignment"> | string
+    cashInRequested?: BoolFilter<"CieEntryAssignment"> | boolean
     status?: EnumRegistrationStatusFilter<"CieEntryAssignment"> | $Enums.RegistrationStatus
     confirmedByUserId?: StringNullableFilter<"CieEntryAssignment"> | string | null
     confirmedAt?: DateTimeNullableFilter<"CieEntryAssignment"> | Date | string | null
@@ -88441,6 +88459,7 @@ export namespace Prisma {
     subjectId?: SortOrder
     syllabusCode?: SortOrder
     optionCode?: SortOrder
+    cashInRequested?: SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrderInput | SortOrder
     confirmedAt?: SortOrderInput | SortOrder
@@ -88464,6 +88483,7 @@ export namespace Prisma {
     subjectId?: StringWithAggregatesFilter<"CieEntryAssignment"> | string
     syllabusCode?: StringWithAggregatesFilter<"CieEntryAssignment"> | string
     optionCode?: StringWithAggregatesFilter<"CieEntryAssignment"> | string
+    cashInRequested?: BoolWithAggregatesFilter<"CieEntryAssignment"> | boolean
     status?: EnumRegistrationStatusWithAggregatesFilter<"CieEntryAssignment"> | $Enums.RegistrationStatus
     confirmedByUserId?: StringNullableWithAggregatesFilter<"CieEntryAssignment"> | string | null
     confirmedAt?: DateTimeNullableWithAggregatesFilter<"CieEntryAssignment"> | Date | string | null
@@ -96069,6 +96089,7 @@ export namespace Prisma {
     id?: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -96091,6 +96112,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -96103,6 +96125,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96125,6 +96148,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -96142,6 +96166,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -96154,6 +96179,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96170,6 +96196,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -104013,6 +104040,7 @@ export namespace Prisma {
     subjectId?: SortOrder
     syllabusCode?: SortOrder
     optionCode?: SortOrder
+    cashInRequested?: SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrder
     confirmedAt?: SortOrder
@@ -104030,6 +104058,7 @@ export namespace Prisma {
     subjectId?: SortOrder
     syllabusCode?: SortOrder
     optionCode?: SortOrder
+    cashInRequested?: SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrder
     confirmedAt?: SortOrder
@@ -104047,6 +104076,7 @@ export namespace Prisma {
     subjectId?: SortOrder
     syllabusCode?: SortOrder
     optionCode?: SortOrder
+    cashInRequested?: SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrder
     confirmedAt?: SortOrder
@@ -124686,6 +124716,7 @@ export namespace Prisma {
     id?: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -124706,6 +124737,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -124728,6 +124760,7 @@ export namespace Prisma {
     id?: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -124749,6 +124782,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -126743,6 +126777,7 @@ export namespace Prisma {
     subjectId?: StringFilter<"CieEntryAssignment"> | string
     syllabusCode?: StringFilter<"CieEntryAssignment"> | string
     optionCode?: StringFilter<"CieEntryAssignment"> | string
+    cashInRequested?: BoolFilter<"CieEntryAssignment"> | boolean
     status?: EnumRegistrationStatusFilter<"CieEntryAssignment"> | $Enums.RegistrationStatus
     confirmedByUserId?: StringNullableFilter<"CieEntryAssignment"> | string | null
     confirmedAt?: DateTimeNullableFilter<"CieEntryAssignment"> | Date | string | null
@@ -130992,6 +131027,7 @@ export namespace Prisma {
     id?: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -131012,6 +131048,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -135592,6 +135629,7 @@ export namespace Prisma {
     id?: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -135612,6 +135650,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -141169,6 +141208,7 @@ export namespace Prisma {
     id?: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -141189,6 +141229,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -153113,6 +153154,7 @@ export namespace Prisma {
     id?: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -153133,6 +153175,7 @@ export namespace Prisma {
     studentId?: string | null
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -180029,6 +180072,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -180046,6 +180090,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -183323,6 +183368,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183343,6 +183389,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -183359,6 +183406,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -183371,6 +183419,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183392,6 +183441,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183408,6 +183458,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183894,6 +183945,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -184481,6 +184533,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -184501,6 +184554,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -184517,6 +184571,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -185678,6 +185733,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -186837,6 +186893,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -186857,6 +186914,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -186873,6 +186931,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -187610,6 +187669,7 @@ export namespace Prisma {
     subjectId: string
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -188252,6 +188312,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -188272,6 +188333,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -188288,6 +188350,7 @@ export namespace Prisma {
     subjectId?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -190791,6 +190854,7 @@ export namespace Prisma {
     studentId?: string | null
     syllabusCode: string
     optionCode: string
+    cashInRequested?: boolean
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -191528,6 +191592,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -191548,6 +191613,7 @@ export namespace Prisma {
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -191564,6 +191630,7 @@ export namespace Prisma {
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

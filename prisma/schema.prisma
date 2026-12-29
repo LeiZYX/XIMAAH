@@ -1086,6 +1086,8 @@ model CieEntryAssignment {
   subject                 Subject            @relation(fields: [subjectId], references: [id], onDelete: Cascade)
   syllabusCode            String
   optionCode              String
+  /// Record-only cash-in flag chosen at CIE registration; not billed here.
+  cashInRequested         Boolean            @default(false)
   /// Mirrors subject confirmation: ACTIVE once confirmed (or when switch off); PENDING_SUBJECT_TEACHER when awaiting teacher.
   status                  RegistrationStatus @default(ACTIVE)
   confirmedByUserId       String?

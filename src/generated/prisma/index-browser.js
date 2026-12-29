@@ -419,6 +419,7 @@ exports.Prisma.CieEntryAssignmentScalarFieldEnum = {
   subjectId: 'subjectId',
   syllabusCode: 'syllabusCode',
   optionCode: 'optionCode',
+  cashInRequested: 'cashInRequested',
   status: 'status',
   confirmedByUserId: 'confirmedByUserId',
   confirmedAt: 'confirmedAt',

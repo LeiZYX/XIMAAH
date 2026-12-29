@@ -492,7 +492,7 @@ export async function listStudentVisibleRegistrations(studentId: string) {
     ],
   });
 
-  if (!workspaceReady) return rows;
+  if (!workspaceReady) return attachCieAssignmentsToStudentRows(studentId, rows);
 
   type RowWithWorkspace = (typeof rows)[number] & {
     registrationWorkspace: {
@@ -513,7 +513,7 @@ export async function listStudentVisibleRegistrations(studentId: string) {
     .filter((id): id is string => Boolean(id));
   const historyByWorkspace = await loadPostLockAdjustmentHistoryForWorkspaces(workspaceIds);
 
-  return workspaceRows.map((row) => {
+  const withHistory = workspaceRows.map((row) => {
     const workspaceId = row.registrationWorkspace?.id;
     if (!workspaceId || !row.registrationWorkspace) return row;
     return {
@@ -522,6 +522,64 @@ export async function listStudentVisibleRegistrations(studentId: string) {
         ...row.registrationWorkspace,
         postLockAdjustments: historyByWorkspace.get(workspaceId) ?? [],
       },
+    };
+  });
+
+  return attachCieAssignmentsToStudentRows(studentId, withHistory);
+}
+
+async function attachCieAssignmentsToStudentRows<
+  T extends {
+    registrationWindowId?: string;
+    registrationWindow: { id: string };
+    subjectId?: string;
+    subject: { code: string };
+    examBoard: { code: string; name: string };
+  },
+>(studentId: string, rows: T[]) {
+  const cieRows = rows.filter((row) => isCieExamBoard(row.examBoard.code, row.examBoard.name));
+  if (cieRows.length === 0) return rows;
+
+  const windowIds = [...new Set(cieRows.map((row) => row.registrationWindow.id))];
+  const assignments = await prisma.cieEntryAssignment.findMany({
+    where: {
+      studentId,
+      registrationWindowId: { in: windowIds },
+    },
+    select: {
+      registrationWindowId: true,
+      subjectId: true,
+      syllabusCode: true,
+      optionCode: true,
+      cashInRequested: true,
+    },
+  });
+  const byWindowSubject = new Map(
+    assignments.map((row) => [`${row.registrationWindowId}:${row.subjectId}`, row]),
+  );
+  const byWindowSyllabus = new Map(
+    assignments.map((row) => [`${row.registrationWindowId}:${row.syllabusCode}`, row]),
+  );
+
+  return rows.map((row) => {
+    if (!isCieExamBoard(row.examBoard.code, row.examBoard.name)) return row;
+    const assignment =
+      (row.subjectId
+        ? byWindowSubject.get(`${row.registrationWindow.id}:${row.subjectId}`)
+        : undefined) ??
+      byWindowSyllabus.get(
+        `${row.registrationWindow.id}:${row.subject.code.trim().toUpperCase()}`,
+      ) ??
+      null;
+    return {
+      ...row,
+      cieAssignment: assignment
+        ? {
+            syllabusCode: assignment.syllabusCode,
+            optionCode: assignment.optionCode,
+            cashInRequested: assignment.cashInRequested,
+          }
+        : null,
     };
   });
 }

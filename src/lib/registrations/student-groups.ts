@@ -23,6 +23,11 @@ export interface StudentRegistrationRow {
   examBoard: { id?: string; name: string; code: string };
   examSeries: { name: string; year: number };
   subject: { name: string; code: string };
+  cieAssignment?: {
+    syllabusCode: string;
+    optionCode: string;
+    cashInRequested: boolean;
+  } | null;
   paper: { code: string; title: string; duration?: number | null };
   examSession: {
     date: string;

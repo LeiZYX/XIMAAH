@@ -9,9 +9,22 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.5.2";
+export const CURRENT_VERSION = "1.5.3";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.5.3",
+    releaseDate: "2026-12-29",
+    summary:
+      "CIE registration uses a searchable syllabus and option combinations; students can register with a cash-in record.",
+    changes: [
+      "CIE registration lets students search a syllabus, pick an option combination, and see which components belong to that combination",
+      "Students can Register or Register with Cash-In; cash-in is recorded on the syllabus and is not billed at registration",
+      "Registered CIE syllabuses show Cash In when cash-in was selected, and Withdraw on the syllabus row",
+      "Withdraw and paper Remove both withdraw the whole CIE syllabus, and only while the registration window still allows changes",
+      "Setup guide describes the new CIE syllabus and combination registration flow",
+    ],
+  },
   {
     version: "1.5.2",
     releaseDate: "2026-09-24",

@@ -10,6 +10,7 @@ import {
 } from "@/components/registrations/RegistrationConfirmationPrintModal";
 import { AdjustmentHistorySection } from "@/components/registrations/AdjustmentHistorySection";
 import { StudentAdjustmentRequestPanel } from "@/components/registrations/StudentAdjustmentRequestPanel";
+import { isCieExamBoard } from "@/lib/exam-boards/branch";
 import {
   formatWindowRange,
   groupExamsByBoardAndSubject,
@@ -288,11 +289,55 @@ function WindowCard({
             <div key={board.boardName}>
               <h3 className="mb-2 text-sm font-semibold text-slate-800">{board.boardName}</h3>
               <div className="space-y-3">
-                {board.subjects.map((subject) => (
+                {board.subjects.map((subject) => {
+                  const firstExam = subject.exams[0];
+                  const isCie = firstExam
+                    ? isCieExamBoard(firstExam.examBoard.code, firstExam.examBoard.name)
+                    : false;
+                  const cashInRequested = Boolean(firstExam?.cieAssignment?.cashInRequested);
+                  const withdrawExam = subject.exams.find(
+                    (exam) =>
+                      exam.status === "ACTIVE" && isRegistrationWindowOpen(exam.registrationWindow),
+                  );
+                  const syllabusLabel = firstExam
+                    ? `${firstExam.cieAssignment?.syllabusCode ?? firstExam.subject.code} — ${firstExam.subject.name}`
+                    : subject.subjectName;
+
+                  return (
                   <div key={subject.subjectName}>
+                    {isCie ? (
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-sm font-medium text-slate-800">{syllabusLabel}</p>
+                          {cashInRequested ? (
+                            <>
+                              <span className="text-sm font-medium text-slate-700">Cash In</span>
+                              <input
+                                type="checkbox"
+                                checked
+                                disabled
+                                readOnly
+                                aria-label={`${syllabusLabel} Cash In`}
+                              />
+                            </>
+                          ) : null}
+                        </div>
+                        {withdrawExam ? (
+                          <button
+                            type="button"
+                            disabled={actionId === withdrawExam.id}
+                            onClick={() => onRemove(withdrawExam.id)}
+                            className="shrink-0 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                          >
+                            Withdraw
+                          </button>
+                        ) : null}
+                      </div>
+                    ) : (
                     <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
                       {subject.subjectName}
                     </p>
+                    )}
                     <ul className="space-y-2">
                       {subject.exams.map((exam) => {
                         const editable =
@@ -334,7 +379,8 @@ function WindowCard({
                       })}
                     </ul>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           ))}

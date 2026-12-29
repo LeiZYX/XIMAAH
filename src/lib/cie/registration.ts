@@ -207,6 +207,8 @@ export async function registerCieOptionForStudent(params: {
   subjectId?: string;
   syllabusCode?: string;
   optionCode: string;
+  /** Record-only cash-in flag; does not create billing. */
+  cashInRequested?: boolean;
   /** When true and window requires confirmation, skip pending (teacher/EO self-confirm). */
   autoConfirm?: boolean;
   performedByRole?: UserRole;
@@ -476,6 +478,7 @@ export async function registerCieOptionForStudent(params: {
         subjectId: subject.id,
         syllabusCode,
         optionCode: option.optionCode,
+        cashInRequested: Boolean(params.cashInRequested),
         status,
         confirmedByUserId: requireConfirm ? null : actorId,
         confirmedAt: requireConfirm ? null : now,
@@ -535,6 +538,7 @@ export async function registerCieOptionForCandidate(params: {
   actorUserId: string;
   actorRole: UserRole;
   examSessionIds?: string[];
+  cashInRequested?: boolean;
 }) {
   const candidate = await prisma.candidate.findUnique({
     where: { id: params.candidateId },
@@ -577,6 +581,7 @@ export async function registerCieOptionForCandidate(params: {
     subjectId: params.subjectId,
     syllabusCode: params.syllabusCode,
     optionCode: params.optionCode,
+    cashInRequested: params.cashInRequested,
     autoConfirm,
     asStaff: true,
     performedById: params.actorUserId,

@@ -48,6 +48,7 @@ export async function POST(request: NextRequest) {
     optionCode?: string;
     examSessionIds?: string[];
     candidateId?: string;
+    cashIn?: boolean;
   }>(body, ["registrationWindowId"]);
 
   if (!data) return jsonError("Invalid body");
@@ -113,6 +114,7 @@ export async function POST(request: NextRequest) {
         subjectId: data.subjectId,
         syllabusCode: data.syllabusCode,
         optionCode: data.optionCode,
+        cashInRequested: Boolean(data.cashIn),
         actorUserId: auth.user.id,
         actorRole: auth.user.role,
       });
@@ -139,6 +141,7 @@ export async function POST(request: NextRequest) {
       subjectId: data.subjectId,
       syllabusCode: data.syllabusCode,
       optionCode: data.optionCode,
+      cashInRequested: Boolean(data.cashIn),
     });
     return NextResponse.json(result, { status: 201 });
   } catch (error) {
