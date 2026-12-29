@@ -165,6 +165,16 @@ export async function recordOfflineWithdrawalRefundsForRemovals(params: {
   const uniqueIds = [...new Set(params.registrationIds.filter(Boolean))];
   if (uniqueIds.length === 0) return [];
 
+  const { workspaceIsCie } = await import("@/lib/fees/cie-option-billing");
+  if (await workspaceIsCie(params.workspaceId)) {
+    return recordOfflineWithdrawalRefundsForCieOptionRemovals({
+      workspaceId: params.workspaceId,
+      registrationIds: uniqueIds,
+      performedByUserId: params.performedByUserId,
+      now: params.now,
+    });
+  }
+
   const workspace = await prisma.registrationWorkspace.findUnique({
     where: { id: params.workspaceId },
     include: {
@@ -332,6 +342,204 @@ export async function recordOfflineWithdrawalRefundsForRemovals(params: {
   }
 
   return results;
+}
+
+async function recordOfflineWithdrawalRefundsForCieOptionRemovals(params: {
+  workspaceId: string;
+  registrationIds: string[];
+  performedByUserId: string;
+  now?: Date;
+}): Promise<WithdrawalRefundCalculation[]> {
+  const workspace = await prisma.registrationWorkspace.findUnique({
+    where: { id: params.workspaceId },
+    include: {
+      registrationWindow: {
+        include: {
+          feeStages: { orderBy: { sequence: "asc" } },
+        },
+      },
+      registrations: {
+        where: { id: { in: params.registrationIds } },
+        include: {
+          subject: { select: { name: true, code: true, qualificationId: true } },
+        },
+      },
+    },
+  });
+  if (!workspace?.candidateId) return [];
+
+  const now = params.now ?? new Date();
+  const feeStages = workspace.registrationWindow.feeStages as RegistrationFeeStageRecord[];
+  const activeStage = resolveActiveFeeStage(feeStages, now);
+  const feeStageCode = activeStage?.stageCode ?? "NORMAL";
+  const stageRow =
+    feeStages.find((stage) => stage.stageCode === feeStageCode) ??
+    feeStages.find((stage) => stage.stageCode === "NORMAL") ??
+    null;
+  const paymentFeePercent = toNumber(
+    workspace.registrationWindow.paymentFeePercent ?? DEFAULT_PAYMENT_FEE_PERCENT,
+  );
+  const refundEnabled = stageRow?.withdrawalRefundEnabled ?? feeStageCode !== "HIGH_LATE";
+  const configuredPercent = toNumber(
+    stageRow?.withdrawalRefundPercent ??
+      (feeStageCode === "LATE" ? 50 : feeStageCode === "HIGH_LATE" ? 0 : 100),
+  );
+  const policyNotes = stageRow?.withdrawalNotes ?? null;
+  const hasCashCollected = await workspaceHasCashCollected(workspace.id);
+
+  const subjectIds = [...new Set(workspace.registrations.map((row) => row.subjectId))];
+  const assignments = await prisma.cieEntryAssignment.findMany({
+    where: {
+      candidateId: workspace.candidateId,
+      registrationWindowId: workspace.registrationWindowId,
+      subjectId: { in: subjectIds },
+    },
+  });
+
+  const results: WithdrawalRefundCalculation[] = [];
+  const seenAssignments = new Set<string>();
+
+  for (const assignment of assignments) {
+    if (seenAssignments.has(assignment.id)) continue;
+    seenAssignments.add(assignment.id);
+
+    const statementItem = await prisma.feeStatementItem.findFirst({
+      where: {
+        cieEntryAssignmentId: assignment.id,
+        feeStatement: {
+          registrationWorkspaceId: workspace.id,
+          statementKind: "NORMAL",
+          status: { in: ["ISSUED", "PAID", "NEEDS_REGENERATION"] },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+      select: {
+        lineTotalGbp: true,
+        lineTotalCny: true,
+        salesGbpAmountSnapshot: true,
+        salesCnyAmountSnapshot: true,
+        subjectSnapshot: true,
+        cieOptionCodeSnapshot: true,
+        cieSyllabusCodeSnapshot: true,
+      },
+    });
+    if (!statementItem) continue;
+
+    const existingRow = await prisma.offlineWithdrawalRefund.findFirst({
+      where: {
+        registrationWorkspaceId: workspace.id,
+        cieEntryAssignmentId: assignment.id,
+        status: { in: ["PENDING_OFFLINE", "NO_CASH_UNCOLLECTED"] },
+      },
+      select: { id: true },
+    });
+    if (existingRow) continue;
+
+    const salesGbp = toNumber(statementItem.salesGbpAmountSnapshot ?? statementItem.lineTotalGbp);
+    const salesCny = toNumber(statementItem.salesCnyAmountSnapshot ?? statementItem.lineTotalCny);
+    const calc = computeWithdrawalCredit({
+      salesAmountGbp: salesGbp,
+      salesAmountCny: salesCny,
+      refundEnabled,
+      configuredPercent,
+      paymentFeePercent,
+      feeStageCode,
+      policyNotes,
+      sourceNote: "Sales amount from latest billed CIE option statement line",
+    });
+
+    let status: OfflineWithdrawalRefundStatus = calc.status;
+    let calculationNotes = calc.calculationNotes;
+    if (calc.status === "PENDING_OFFLINE" && !hasCashCollected) {
+      status = "NO_CASH_UNCOLLECTED";
+      calculationNotes = `${calc.calculationNotes} · Nothing collected — no cash refund`;
+    }
+
+    const optionCode = statementItem.cieOptionCodeSnapshot ?? assignment.optionCode;
+    const subjectLabel =
+      statementItem.subjectSnapshot ??
+      `${assignment.syllabusCode} ${assignment.subjectId}`;
+
+    await prisma.offlineWithdrawalRefund.create({
+      data: {
+        registrationWorkspaceId: workspace.id,
+        registrationWindowId: workspace.registrationWindowId,
+        candidateId: workspace.candidateId,
+        studentId: workspace.studentId,
+        registrationId: null,
+        examSessionId: null,
+        cieEntryAssignmentId: assignment.id,
+        cieSyllabusCodeSnapshot: assignment.syllabusCode,
+        cieOptionCodeSnapshot: optionCode,
+        paperCodeSnapshot: optionCode,
+        subjectSnapshot: subjectLabel,
+        feeStageCode: calc.feeStageCode,
+        salesAmountGbp: calc.salesAmountGbp,
+        salesAmountCny: calc.salesAmountCny,
+        configuredRefundPercent: calc.configuredRefundPercent,
+        paymentFeePercent: calc.paymentFeePercent,
+        effectiveRefundPercent: calc.effectiveRefundPercent,
+        creditGbp: calc.creditGbp,
+        creditCny: calc.creditCny,
+        status,
+        policyNotes: calc.policyNotes,
+        calculationNotes,
+        createdByUserId: params.performedByUserId,
+      },
+    });
+
+    results.push({ ...calc, status, calculationNotes });
+  }
+
+  return results;
+}
+
+export async function recordCieOptionWithdrawalBilling(params: {
+  workspaceId: string;
+  assignmentId: string;
+  performedByUserId: string;
+  now?: Date;
+}): Promise<{ refunds: WithdrawalRefundCalculation[]; billed: boolean; paid: boolean }> {
+  const statement = await prisma.feeStatement.findFirst({
+    where: {
+      registrationWorkspaceId: params.workspaceId,
+      statementKind: "NORMAL",
+      status: { in: ["DRAFT", "ISSUED", "PAID", "NEEDS_REGENERATION"] },
+    },
+    orderBy: { generatedAt: "desc" },
+    select: { id: true, status: true },
+  });
+  if (!statement) {
+    return { refunds: [], billed: false, paid: false };
+  }
+
+  const paid = statement.status === "PAID" || (await workspaceHasCashCollected(params.workspaceId));
+  if (!paid) {
+    return { refunds: [], billed: true, paid: false };
+  }
+
+  const assignment = await prisma.cieEntryAssignment.findUnique({
+    where: { id: params.assignmentId },
+    select: { subjectId: true, candidateId: true, registrationWindowId: true },
+  });
+  if (!assignment) return { refunds: [], billed: true, paid: true };
+
+  const papers = await prisma.studentExamRegistration.findMany({
+    where: {
+      candidateId: assignment.candidateId,
+      registrationWindowId: assignment.registrationWindowId,
+      subjectId: assignment.subjectId,
+    },
+    select: { id: true },
+  });
+
+  const refunds = await recordOfflineWithdrawalRefundsForCieOptionRemovals({
+    workspaceId: params.workspaceId,
+    registrationIds: papers.map((row) => row.id),
+    performedByUserId: params.performedByUserId,
+    now: params.now,
+  });
+  return { refunds, billed: true, paid: true };
 }
 
 export function summarizeWithdrawalRefunds(calcs: WithdrawalRefundCalculation[]): string | null {

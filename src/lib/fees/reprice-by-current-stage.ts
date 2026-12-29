@@ -131,6 +131,20 @@ export async function repriceWorkspaceByCurrentFeeStage(params: {
     });
   }
 
+  const { workspaceIsCie } = await import("@/lib/fees/cie-option-billing");
+  if (await workspaceIsCie(workspace.id)) {
+    await prisma.cieEntryAssignment.updateMany({
+      where: {
+        registrationWorkspaceId: workspace.id,
+        status: { in: ["ACTIVE", "LOCKED"] },
+      },
+      data: {
+        entryType: targetEntryType,
+        feeStageId: resolution.feeStageId,
+      },
+    });
+  }
+
   const statement = await regenerateRevisedFeeStatement({
     workspaceId: params.workspaceId,
     generatedByUserId: params.performedByUserId,

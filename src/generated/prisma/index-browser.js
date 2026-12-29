@@ -425,6 +425,9 @@ exports.Prisma.CieEntryAssignmentScalarFieldEnum = {
   syllabusCode: 'syllabusCode',
   optionCode: 'optionCode',
   cashInRequested: 'cashInRequested',
+  entryType: 'entryType',
+  feeStageId: 'feeStageId',
+  lockedAt: 'lockedAt',
   status: 'status',
   confirmedByUserId: 'confirmedByUserId',
   confirmedAt: 'confirmedAt',
@@ -829,6 +832,9 @@ exports.Prisma.FeeRuleScalarFieldEnum = {
   subjectId: 'subjectId',
   paperId: 'paperId',
   examSessionId: 'examSessionId',
+  cieSyllabusCode: 'cieSyllabusCode',
+  cieOptionCode: 'cieOptionCode',
+  cieSyllabusOptionId: 'cieSyllabusOptionId',
   entryType: 'entryType',
   costCurrency: 'costCurrency',
   costAmount: 'costAmount',
@@ -940,6 +946,10 @@ exports.Prisma.FeeStatementItemScalarFieldEnum = {
   feeScheduleVersionSnapshot: 'feeScheduleVersionSnapshot',
   serviceNameSnapshot: 'serviceNameSnapshot',
   examSessionId: 'examSessionId',
+  cieEntryAssignmentId: 'cieEntryAssignmentId',
+  cieSyllabusCodeSnapshot: 'cieSyllabusCodeSnapshot',
+  cieOptionCodeSnapshot: 'cieOptionCodeSnapshot',
+  cieComponentListSnapshot: 'cieComponentListSnapshot',
   examBoardSnapshot: 'examBoardSnapshot',
   qualificationSnapshot: 'qualificationSnapshot',
   subjectSnapshot: 'subjectSnapshot',
@@ -970,6 +980,9 @@ exports.Prisma.OfflineWithdrawalRefundScalarFieldEnum = {
   studentId: 'studentId',
   registrationId: 'registrationId',
   examSessionId: 'examSessionId',
+  cieEntryAssignmentId: 'cieEntryAssignmentId',
+  cieSyllabusCodeSnapshot: 'cieSyllabusCodeSnapshot',
+  cieOptionCodeSnapshot: 'cieOptionCodeSnapshot',
   paperCodeSnapshot: 'paperCodeSnapshot',
   subjectSnapshot: 'subjectSnapshot',
   feeStageCode: 'feeStageCode',
@@ -1417,6 +1430,7 @@ exports.Prisma.CieEntryAssignmentOrderByRelevanceFieldEnum = {
   subjectId: 'subjectId',
   syllabusCode: 'syllabusCode',
   optionCode: 'optionCode',
+  feeStageId: 'feeStageId',
   confirmedByUserId: 'confirmedByUserId',
   rejectedReason: 'rejectedReason'
 };
@@ -1685,6 +1699,9 @@ exports.Prisma.FeeRuleOrderByRelevanceFieldEnum = {
   subjectId: 'subjectId',
   paperId: 'paperId',
   examSessionId: 'examSessionId',
+  cieSyllabusCode: 'cieSyllabusCode',
+  cieOptionCode: 'cieOptionCode',
+  cieSyllabusOptionId: 'cieSyllabusOptionId',
   createdByUserId: 'createdByUserId'
 };
 
@@ -1744,6 +1761,10 @@ exports.Prisma.FeeStatementItemOrderByRelevanceFieldEnum = {
   feeScheduleId: 'feeScheduleId',
   serviceNameSnapshot: 'serviceNameSnapshot',
   examSessionId: 'examSessionId',
+  cieEntryAssignmentId: 'cieEntryAssignmentId',
+  cieSyllabusCodeSnapshot: 'cieSyllabusCodeSnapshot',
+  cieOptionCodeSnapshot: 'cieOptionCodeSnapshot',
+  cieComponentListSnapshot: 'cieComponentListSnapshot',
   examBoardSnapshot: 'examBoardSnapshot',
   qualificationSnapshot: 'qualificationSnapshot',
   subjectSnapshot: 'subjectSnapshot',
@@ -1759,6 +1780,9 @@ exports.Prisma.OfflineWithdrawalRefundOrderByRelevanceFieldEnum = {
   studentId: 'studentId',
   registrationId: 'registrationId',
   examSessionId: 'examSessionId',
+  cieEntryAssignmentId: 'cieEntryAssignmentId',
+  cieSyllabusCodeSnapshot: 'cieSyllabusCodeSnapshot',
+  cieOptionCodeSnapshot: 'cieOptionCodeSnapshot',
   paperCodeSnapshot: 'paperCodeSnapshot',
   subjectSnapshot: 'subjectSnapshot',
   policyNotes: 'policyNotes',
@@ -2074,6 +2098,12 @@ exports.BoardSubmissionKind = exports.$Enums.BoardSubmissionKind = {
   CIE_ENTRIES: 'CIE_ENTRIES'
 };
 
+exports.FeeEntryType = exports.$Enums.FeeEntryType = {
+  NORMAL: 'NORMAL',
+  LATE: 'LATE',
+  HIGH_LATE: 'HIGH_LATE'
+};
+
 exports.RegistrationStatus = exports.$Enums.RegistrationStatus = {
   ACTIVE: 'ACTIVE',
   CANCELLED: 'CANCELLED',
@@ -2092,12 +2122,6 @@ exports.CieCarryForwardVerificationStatus = exports.$Enums.CieCarryForwardVerifi
   REJECTED: 'REJECTED',
   NEEDS_CORRECTION: 'NEEDS_CORRECTION',
   NOT_APPLICABLE: 'NOT_APPLICABLE'
-};
-
-exports.FeeEntryType = exports.$Enums.FeeEntryType = {
-  NORMAL: 'NORMAL',
-  LATE: 'LATE',
-  HIGH_LATE: 'HIGH_LATE'
 };
 
 exports.WithdrawalRefundBasis = exports.$Enums.WithdrawalRefundBasis = {

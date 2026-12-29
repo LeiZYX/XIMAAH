@@ -500,6 +500,8 @@ export async function registerCieOptionForStudent(params: {
         syllabusCode,
         optionCode: option.optionCode,
         cashInRequested: false,
+        entryType: entry.entryType,
+        feeStageId: entry.feeStageId,
         status,
         confirmedByUserId: requireConfirm ? null : actorId,
         confirmedAt: requireConfirm ? null : now,

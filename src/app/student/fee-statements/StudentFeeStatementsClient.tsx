@@ -30,6 +30,9 @@ interface FeeStatementItemSummary {
   subjectSnapshot?: string | null;
   paperCodeSnapshot?: string | null;
   paperTitleSnapshot?: string | null;
+  cieSyllabusCodeSnapshot?: string | null;
+  cieOptionCodeSnapshot?: string | null;
+  cieComponentListSnapshot?: string | null;
   entryTypeSnapshot?: string | null;
   quantity?: number | null;
   lineTotalGbp: number | string;
@@ -120,6 +123,16 @@ function UpdatingCard({ entry }: { entry: UpdatingEntry }) {
 function itemLabel(item: FeeStatementItemSummary): string {
   if (item.serviceNameSnapshot?.trim()) {
     return item.serviceNameSnapshot.trim();
+  }
+  if (item.cieOptionCodeSnapshot?.trim() || item.cieSyllabusCodeSnapshot?.trim()) {
+    const subject = item.subjectSnapshot?.trim() || item.cieSyllabusCodeSnapshot?.trim() || "—";
+    const option = item.cieOptionCodeSnapshot?.trim();
+    const components = item.cieComponentListSnapshot?.trim();
+    const stage =
+      item.entryTypeSnapshot && item.entryTypeSnapshot !== "NORMAL"
+        ? item.entryTypeSnapshot
+        : null;
+    return [subject, option, components, stage].filter(Boolean).join(" · ");
   }
   const subject = item.subjectSnapshot?.trim() || "—";
   const paper = item.paperCodeSnapshot?.trim();

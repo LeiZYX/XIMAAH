@@ -83,6 +83,9 @@ export interface FeeStatementPrintData {
     subjectSnapshot?: string | null;
     paperCodeSnapshot?: string | null;
     paperTitleSnapshot?: string | null;
+    cieSyllabusCodeSnapshot?: string | null;
+    cieOptionCodeSnapshot?: string | null;
+    cieComponentListSnapshot?: string | null;
     entryTypeSnapshot?: string | null;
     serviceNameSnapshot?: string | null;
     salesGbpAmountSnapshot: number | string;
@@ -252,9 +255,15 @@ function StatementDocument({
                   <td className="py-2 pr-2">
                     {isServiceLine ? item.serviceNameSnapshot : (item.subjectSnapshot ?? "—")}
                   </td>
-                  <td className="py-2 pr-2">{isServiceLine ? "—" : (item.paperCodeSnapshot ?? "—")}</td>
                   <td className="py-2 pr-2">
-                    {isServiceLine ? item.serviceNameSnapshot : (item.paperTitleSnapshot ?? "—")}
+                    {isServiceLine
+                      ? "—"
+                      : (item.cieOptionCodeSnapshot ?? item.paperCodeSnapshot ?? "—")}
+                  </td>
+                  <td className="py-2 pr-2">
+                    {isServiceLine
+                      ? item.serviceNameSnapshot
+                      : (item.cieComponentListSnapshot ?? item.paperTitleSnapshot ?? "—")}
                   </td>
                   <td className="py-2 pr-2">{isServiceLine ? "—" : (item.entryTypeSnapshot ?? "—")}</td>
                   {displayCurrency === "BOTH" ? (

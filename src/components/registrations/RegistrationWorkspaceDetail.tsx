@@ -46,6 +46,7 @@ import {
   type FeeStatementDisplayCurrencyOption,
 } from "@/lib/fees/display-currency";
 import { findCandidateRegistrationFeeAuditInfo } from "@/lib/registrations/candidate-registration-fee-audit";
+import { isCieExamBoard } from "@/lib/exam-boards/branch";
 
 interface WorkspaceDetailProps {
   workspaceId: string;
@@ -303,6 +304,13 @@ export function RegistrationWorkspaceDetail({
   const allowPostLockAdjustment = useMemo(
     () => canAdjust && workspace?.registrationType === "INTERNAL_NORMAL",
     [canAdjust, workspace?.registrationType],
+  );
+  const isCieWorkspace = Boolean(
+    workspace &&
+      isCieExamBoard(
+        workspace.registrationWindow.examBoard.code ?? "",
+        workspace.registrationWindow.examBoard.name,
+      ),
   );
   const showRegistrationFeePanel = useMemo(
     () =>
@@ -906,6 +914,7 @@ export function RegistrationWorkspaceDetail({
 
       {showRegistrationFeePanel ? (
         <Card className="space-y-4">
+          {isCieWorkspace ? null : (
           <CandidateRegistrationFeeSection
             examBoardId={workspace.registrationWindow.examBoard.id}
             examBoardName={workspace.registrationWindow.examBoard.name}
@@ -924,6 +933,7 @@ export function RegistrationWorkspaceDetail({
             showReasonField={false}
             showSaveButton={false}
           />
+          )}
           <BillingPreviewPanel
             lines={billingPreviewLines}
             displayCurrency={displayCurrency}

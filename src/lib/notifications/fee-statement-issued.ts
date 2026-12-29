@@ -20,7 +20,23 @@ function feeLineLabel(item: {
   paperTitleSnapshot: string | null;
   serviceNameSnapshot: string | null;
   entryTypeSnapshot: string | null;
+  cieOptionCodeSnapshot?: string | null;
+  cieComponentListSnapshot?: string | null;
 }): string {
+  if (item.cieOptionCodeSnapshot) {
+    return (
+      [
+        item.subjectSnapshot,
+        item.cieOptionCodeSnapshot,
+        item.cieComponentListSnapshot,
+        item.entryTypeSnapshot && item.entryTypeSnapshot !== "NORMAL"
+          ? `(${item.entryTypeSnapshot})`
+          : null,
+      ]
+        .filter(Boolean)
+        .join(" · ") || "Fee item"
+    );
+  }
   const parts = [
     item.subjectSnapshot,
     item.paperCodeSnapshot

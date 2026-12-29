@@ -1092,6 +1092,8 @@ model CieSyllabusOption {
   createdAt                  DateTime   @default(now())
   updatedAt                  DateTime   @updatedAt
 
+  feeRules FeeRule[]
+
   @@unique([examSeriesId, syllabusCode, optionCode], map: "cie_option_series_syllabus_option_uq")
   @@index([examBoardId])
   @@index([examSeriesId])
@@ -1117,6 +1119,11 @@ model CieEntryAssignment {
   optionCode              String
   /// Record-only cash-in flag chosen at CIE registration; not billed here.
   cashInRequested         Boolean                @default(false)
+  /// Fee stage for this option. Different options in the same window may use different stages.
+  entryType               FeeEntryType           @default(NORMAL)
+  feeStageId              String?
+  feeStage                RegistrationFeeStage?  @relation(fields: [feeStageId], references: [id], onDelete: SetNull)
+  lockedAt                DateTime?
   /// Mirrors subject confirmation: ACTIVE once confirmed (or when switch off); PENDING_SUBJECT_TEACHER when awaiting teacher.
   status                  RegistrationStatus     @default(ACTIVE)
   confirmedByUserId       String?
@@ -1126,7 +1133,9 @@ model CieEntryAssignment {
   createdAt               DateTime               @default(now())
   updatedAt               DateTime               @updatedAt
 
-  carryForwardRecords CieStudentCarryForwardRecord[]
+  carryForwardRecords      CieStudentCarryForwardRecord[]
+  feeStatementItems        FeeStatementItem[]
+  offlineWithdrawalRefunds OfflineWithdrawalRefund[]
 
   @@unique([candidateId, registrationWindowId, syllabusCode], map: "cie_assignment_candidate_window_syllabus_uq")
   @@index([registrationWindowId])
@@ -1136,6 +1145,8 @@ model CieEntryAssignment {
   @@index([subjectId])
   @@index([status])
   @@index([syllabusCode, optionCode])
+  @@index([entryType])
+  @@index([feeStageId])
 }
 
 /// Student carry-forward history used for one CIE syllabus option entry.
@@ -1194,9 +1205,10 @@ model RegistrationFeeStage {
   createdAt               DateTime              @default(now())
   updatedAt               DateTime              @updatedAt
 
-  workspaces    RegistrationWorkspace[]
-  registrations StudentExamRegistration[]
-  auditLogs     RegistrationAuditLog[]
+  workspaces          RegistrationWorkspace[]
+  registrations       StudentExamRegistration[]
+  cieEntryAssignments CieEntryAssignment[]
+  auditLogs           RegistrationAuditLog[]
 
   @@unique([registrationWindowId, stageCode])
   @@index([registrationWindowId])
@@ -1887,6 +1899,11 @@ model FeeRule {
   paper                Paper?             @relation(fields: [paperId], references: [id], onDelete: SetNull)
   examSessionId        String?
   examSession          ExamSession?       @relation(fields: [examSessionId], references: [id], onDelete: SetNull)
+  /// CIE option-level fee target. Null for Edexcel/AQA paper or subject rules.
+  cieSyllabusCode      String?
+  cieOptionCode        String?
+  cieSyllabusOptionId  String?
+  cieSyllabusOption    CieSyllabusOption? @relation(fields: [cieSyllabusOptionId], references: [id], onDelete: SetNull)
   entryType            FeeEntryType       @default(NORMAL)
   costCurrency         FeeCurrency
   costAmount           Decimal            @db.Decimal(12, 2)
@@ -1908,6 +1925,8 @@ model FeeRule {
   @@index([subjectId])
   @@index([paperId])
   @@index([examSessionId])
+  @@index([cieSyllabusCode, cieOptionCode])
+  @@index([cieSyllabusOptionId])
   @@index([entryType])
   @@index([isActive])
 }
@@ -2078,6 +2097,11 @@ model FeeStatementItem {
   serviceNameSnapshot        String?
   examSessionId              String?
   examSession                ExamSession?                @relation(fields: [examSessionId], references: [id], onDelete: SetNull)
+  cieEntryAssignmentId       String?
+  cieEntryAssignment         CieEntryAssignment?         @relation(fields: [cieEntryAssignmentId], references: [id], onDelete: SetNull)
+  cieSyllabusCodeSnapshot    String?
+  cieOptionCodeSnapshot      String?
+  cieComponentListSnapshot   String?                     @db.Text
   examBoardSnapshot          String
   qualificationSnapshot      String?
   subjectSnapshot            String?
@@ -2101,6 +2125,7 @@ model FeeStatementItem {
 
   @@index([feeStatementId])
   @@index([examSessionId])
+  @@index([cieEntryAssignmentId])
   @@index([feeScheduleId])
   @@index([serviceType])
 }
@@ -2116,8 +2141,12 @@ model OfflineWithdrawalRefund {
   candidate               Candidate?                    @relation(fields: [candidateId], references: [id], onDelete: SetNull)
   studentId               String?
   registrationId          String?
-  examSessionId           String
-  examSession             ExamSession                   @relation(fields: [examSessionId], references: [id], onDelete: Cascade)
+  examSessionId           String?
+  examSession             ExamSession?                  @relation(fields: [examSessionId], references: [id], onDelete: Cascade)
+  cieEntryAssignmentId    String?
+  cieEntryAssignment      CieEntryAssignment?           @relation(fields: [cieEntryAssignmentId], references: [id], onDelete: SetNull)
+  cieSyllabusCodeSnapshot String?
+  cieOptionCodeSnapshot   String?
   paperCodeSnapshot       String
   subjectSnapshot         String
   feeStageCode            FeeEntryType
@@ -2146,6 +2175,7 @@ model OfflineWithdrawalRefund {
   @@index([registrationWindowId])
   @@index([candidateId])
   @@index([examSessionId])
+  @@index([cieEntryAssignmentId])
   @@index([status])
   @@index([createdByUserId])
   @@index([completedByUserId])

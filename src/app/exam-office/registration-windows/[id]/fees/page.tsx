@@ -1,4 +1,4 @@
-import { RegistrationWindowFeeRules } from "@/components/fees/RegistrationWindowFeeRules";
+import { RegistrationWindowFeeRulesSwitch } from "@/components/fees/RegistrationWindowFeeRulesSwitch";
 import { examOfficerCanConfigureFeeRules } from "@/lib/config/fees";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ export default async function ExamOfficeRegistrationWindowFeesPage({
   const canConfigure = examOfficerCanConfigureFeeRules();
 
   return (
-    <RegistrationWindowFeeRules
+    <RegistrationWindowFeeRulesSwitch
       windowId={id}
       basePath="/exam-office/registration-windows"
       canConfigure={canConfigure}

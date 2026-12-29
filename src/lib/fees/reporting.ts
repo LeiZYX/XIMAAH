@@ -150,7 +150,7 @@ type RegRow = {
   subject: { name: string; qualificationId: string };
   paper: { code: string; title: string };
   examSession: { date: Date };
-  examBoard: { name: string };
+  examBoard: { name: string; code: string };
   examSeries: { name: string; year: number };
   registrationWindow: {
     id: string;
@@ -193,7 +193,7 @@ async function loadBillableRegistrations(filters: FeeReportFilters): Promise<Reg
       subject: { select: { name: true, qualificationId: true } },
       paper: { select: { code: true, title: true } },
       examSession: { select: { date: true } },
-      examBoard: { select: { name: true } },
+      examBoard: { select: { name: true, code: true } },
       examSeries: { select: { name: true, year: true } },
       registrationWindow: { select: { id: true, title: true } },
     },
@@ -278,6 +278,9 @@ export async function buildFeeSummaryReport(filters: FeeReportFilters): Promise<
             subjectSnapshot: true,
             paperCodeSnapshot: true,
             paperTitleSnapshot: true,
+            cieSyllabusCodeSnapshot: true,
+            cieOptionCodeSnapshot: true,
+            cieComponentListSnapshot: true,
             entryTypeSnapshot: true,
             lineTotalGbp: true,
           },
@@ -331,6 +334,9 @@ export async function buildFeeSummaryReport(filters: FeeReportFilters): Promise<
   const candidateFeeWorkspacesHandled = new Set<string>();
   let totalCny = 0;
 
+  const { isCieExamBoard } = await import("@/lib/exam-boards/branch");
+  const cieWorkspaceIds = new Set<string>();
+
   for (const reg of registrations) {
     const key =
       reg.registrationWorkspaceId ??
@@ -363,6 +369,12 @@ export async function buildFeeSummaryReport(filters: FeeReportFilters): Promise<
     }
 
     student.subjectIds.add(reg.subjectId);
+
+    if (isCieExamBoard(reg.examBoard.code, reg.examBoard.name)) {
+      if (reg.registrationWorkspaceId) cieWorkspaceIds.add(reg.registrationWorkspaceId);
+      continue;
+    }
+
     student.examEntryCount += 1;
 
     const entryType = resolveRegEntryType(reg);
@@ -433,6 +445,42 @@ export async function buildFeeSummaryReport(filters: FeeReportFilters): Promise<
     }
   }
 
+  const { buildCieOptionFeeLinesForWorkspace } = await import("@/lib/fees/cie-option-billing");
+  const { formatCieOptionFeeLineLabel } = await import("@/lib/fees/cie-option-fees");
+  for (const workspaceId of cieWorkspaceIds) {
+    const student = [...studentMap.values()].find((row) => row.workspaceId === workspaceId);
+    if (!student) continue;
+    const { lines, warnings } = await buildCieOptionFeeLinesForWorkspace(workspaceId, "GBP");
+    student.examEntryCount += lines.length + warnings.length;
+    student.missingFeeRuleCount += warnings.length;
+    for (const line of lines) {
+      student.examGbp += line.lineTotalGbp;
+      totalCny += line.lineTotalCny;
+      student.calculatedLines.push({
+        kind: "EXAM",
+        label: formatCieOptionFeeLineLabel({
+          syllabusCode: line.cieSyllabusCodeSnapshot ?? "",
+          subjectName: line.subjectSnapshot,
+          optionCode: line.cieOptionCodeSnapshot ?? "",
+          componentList: line.cieComponentListSnapshot,
+          entryType: line.entryTypeSnapshot,
+        }),
+        paperCode: line.cieOptionCodeSnapshot ?? null,
+        entryType: line.entryTypeSnapshot ?? null,
+        amountGbp: Math.round(line.lineTotalGbp * 100) / 100,
+      });
+    }
+    for (const warning of warnings) {
+      student.calculatedLines.push({
+        kind: "EXAM",
+        label: `${warning.subject} · ${warning.paperCode}`,
+        paperCode: warning.paperCode,
+        entryType: warning.entryType,
+        amountGbp: 0,
+      });
+    }
+  }
+
   const latestStatementByWorkspace = new Map<string, (typeof statements)[number]>();
   for (const statement of statements) {
     if (!statement.registrationWorkspaceId) continue;
@@ -455,11 +503,17 @@ export async function buildFeeSummaryReport(filters: FeeReportFilters): Promise<
           amountGbp: Math.round(toNumber(item.lineTotalGbp) * 100) / 100,
         };
       }
+      const cieOption = item.cieOptionCodeSnapshot?.trim();
       const subject = item.subjectSnapshot?.trim() || "—";
       const paper = item.paperCodeSnapshot?.trim();
       const title = item.paperTitleSnapshot?.trim();
       let label = subject;
-      if (paper && title) label = `${subject} · ${paper} — ${title}`;
+      if (cieOption) {
+        const components = item.cieComponentListSnapshot?.trim();
+        label = components
+          ? `${subject} · ${cieOption} · ${components}`
+          : `${subject} · ${cieOption}`;
+      } else if (paper && title) label = `${subject} · ${paper} — ${title}`;
       else if (paper) label = `${subject} · ${paper}`;
       else if (title) label = `${subject} · ${title}`;
       return {
@@ -825,7 +879,8 @@ export async function buildFeeDetailsReport(
 
     for (const item of statement.items) {
       const isCandidateFee = item.serviceType === "CANDIDATE_REGISTRATION";
-      if (!item.examSessionId && !isCandidateFee) continue;
+      const isCieOption = Boolean(item.cieOptionCodeSnapshot);
+      if (!item.examSessionId && !isCandidateFee && !isCieOption) continue;
 
       const regMeta = item.examSessionId
         ? matchingRegs.get(item.examSessionId)
@@ -861,10 +916,12 @@ export async function buildFeeDetailsReport(
         subjectName: isCandidateFee
           ? (item.serviceNameSnapshot ?? CANDIDATE_REGISTRATION_FEE_SERVICE_NAME)
           : (item.subjectSnapshot ?? ""),
-        paperCode: isCandidateFee ? "" : (item.paperCodeSnapshot ?? ""),
+        paperCode: isCandidateFee
+          ? ""
+          : (item.cieOptionCodeSnapshot ?? item.paperCodeSnapshot ?? ""),
         paperTitle: isCandidateFee
           ? (item.serviceNameSnapshot ?? CANDIDATE_REGISTRATION_FEE_SERVICE_NAME)
-          : (item.paperTitleSnapshot ?? ""),
+          : (item.cieComponentListSnapshot ?? item.paperTitleSnapshot ?? ""),
         entryType: isCandidateFee ? "—" : (item.entryTypeSnapshot ?? "NORMAL"),
         examDate: isCandidateFee ? null : (item.examSession?.date?.toISOString() ?? null),
         costCurrency: showCosts ? item.costCurrencySnapshot : null,
@@ -895,7 +952,15 @@ export async function buildFeeDetailsReport(
       orderBy: { effectiveDate: "desc" },
     });
 
+    const { isCieExamBoard } = await import("@/lib/exam-boards/branch");
+    const { buildCieOptionFeeLinesForWorkspace } = await import("@/lib/fees/cie-option-billing");
+    const cieDetailWorkspaceIds = new Set<string>();
+
     for (const reg of registrations) {
+      if (isCieExamBoard(reg.examBoard.code, reg.examBoard.name)) {
+        if (reg.registrationWorkspaceId) cieDetailWorkspaceIds.add(reg.registrationWorkspaceId);
+        continue;
+      }
       const entryType = resolveRegEntryType(reg);
       const match = findMatchingFeeRuleWithFallback(rules, {
         examBoardId: reg.examBoardId,
@@ -960,6 +1025,46 @@ export async function buildFeeDetailsReport(
         generatedAt: null,
         registrationWindowTitle: reg.registrationWindow.title,
       });
+    }
+
+    for (const workspaceId of cieDetailWorkspaceIds) {
+      const sample = registrations.find((row) => row.registrationWorkspaceId === workspaceId);
+      if (!sample) continue;
+      const { lines } = await buildCieOptionFeeLinesForWorkspace(workspaceId, "GBP");
+      for (const line of lines) {
+        details.push({
+          statementId: null,
+          statementNo: null,
+          candidateName: sample.studentNameSnapshot,
+          permanentStudentId: sample.candidate?.studentId ?? null,
+          studentNumber:
+            sample.candidateTypeSnapshot === "INTERNAL" ? sample.studentNoSnapshot : null,
+          candidateType: sample.candidateTypeSnapshot,
+          grade: sample.gradeSnapshot,
+          className: sample.classNameSnapshot,
+          registrationSource: sample.registrationSource,
+          visibility: sample.visibility,
+          billingScope: sample.billingScope,
+          examBoardName: sample.examBoard.name,
+          examSeriesName: sample.examSeries.name,
+          examSeriesYear: sample.examSeries.year,
+          subjectName: line.subjectSnapshot ?? "",
+          paperCode: line.cieOptionCodeSnapshot ?? "",
+          paperTitle: line.cieComponentListSnapshot ?? "",
+          entryType: line.entryTypeSnapshot ?? "NORMAL",
+          examDate: null,
+          costCurrency: showCosts ? line.costCurrencySnapshot : null,
+          costAmount: showCosts ? line.costAmountSnapshot : null,
+          exchangeRate: line.exchangeRateSnapshot,
+          markupType: showCosts ? (line.markupTypeSnapshot ?? null) : null,
+          markupValue: showCosts ? (line.markupValueSnapshot ?? null) : null,
+          salesGbp: line.salesGbpAmountSnapshot,
+          salesCny: line.salesCnyAmountSnapshot,
+          statementStatus: "NOT_GENERATED",
+          generatedAt: null,
+          registrationWindowTitle: sample.registrationWindow.title,
+        });
+      }
     }
   }
 

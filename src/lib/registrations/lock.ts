@@ -72,9 +72,11 @@ export async function lockRegistrationsForWindow(
     }
   }
 
-  if (lockable.length === 0) return 0;
-
   const now = new Date();
+  if (lockable.length === 0) {
+    await lockReadyCieAssignmentsForWindow(windowId, now);
+    return 0;
+  }
   const lockedStudentUserIds = new Set<string>();
   const lockedCandidateIds = new Set<string>();
 
@@ -148,7 +150,73 @@ export async function lockRegistrationsForWindow(
     });
   }
 
+  await lockReadyCieAssignmentsForWindow(windowId, now);
+
   return lockable.length;
+}
+
+async function lockReadyCieAssignmentsForWindow(windowId: string, now: Date) {
+  const { assignmentCarryForwardReady } = await import("@/lib/cie/carry-forward");
+  const assignments = await prisma.cieEntryAssignment.findMany({
+    where: {
+      registrationWindowId: windowId,
+      status: RegistrationStatus.ACTIVE,
+    },
+    select: {
+      id: true,
+      candidateId: true,
+      subjectId: true,
+      registrationWorkspaceId: true,
+      studentId: true,
+    },
+  });
+
+  for (const assignment of assignments) {
+    if (!(await assignmentCarryForwardReady(assignment.id))) continue;
+
+    const unlockedPapers = await prisma.studentExamRegistration.count({
+      where: {
+        candidateId: assignment.candidateId,
+        registrationWindowId: windowId,
+        subjectId: assignment.subjectId,
+        status: RegistrationStatus.ACTIVE,
+      },
+    });
+    if (unlockedPapers > 0) continue;
+
+    let workspaceId = assignment.registrationWorkspaceId;
+    if (!workspaceId && assignment.candidateId) {
+      const workspace = await prisma.registrationWorkspace.findFirst({
+        where: {
+          candidateId: assignment.candidateId,
+          registrationWindowId: windowId,
+          registrationType: "INTERNAL_NORMAL",
+        },
+        select: { id: true, lockedAt: true, confirmationNumber: true },
+      });
+      if (workspace) {
+        workspaceId = workspace.id;
+        if (!workspace.lockedAt) {
+          const confirmationNumber =
+            workspace.confirmationNumber ??
+            (await generateConfirmationNumber("INTERNAL_NORMAL", now.getFullYear()));
+          await prisma.registrationWorkspace.update({
+            where: { id: workspace.id },
+            data: { lockedAt: now, confirmationNumber },
+          });
+        }
+      }
+    }
+
+    await prisma.cieEntryAssignment.update({
+      where: { id: assignment.id },
+      data: {
+        status: RegistrationStatus.LOCKED,
+        lockedAt: now,
+        ...(workspaceId ? { registrationWorkspaceId: workspaceId } : {}),
+      },
+    });
+  }
 }
 
 /** Lock student lists once student self-registration closes. */

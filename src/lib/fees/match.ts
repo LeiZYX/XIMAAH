@@ -1,4 +1,8 @@
-import type { FeeRuleMatchContext, FeeRuleRecord } from "@/lib/fees/types";
+import type {
+  CieOptionFeeMatchContext,
+  FeeRuleMatchContext,
+  FeeRuleRecord,
+} from "@/lib/fees/types";
 
 import type { FeeEntryType } from "@/generated/prisma/enums";
 
@@ -8,14 +12,39 @@ const FEE_ENTRY_TYPE_FALLBACKS: Record<FeeEntryType, FeeEntryType[]> = {
   HIGH_LATE: ["HIGH_LATE", "LATE", "NORMAL"],
 };
 
+function isCieOptionFeeRule(rule: FeeRuleRecord): boolean {
+  return Boolean(rule.cieOptionCode?.trim() || rule.cieSyllabusCode?.trim());
+}
+
 function ruleMatchesRegistration(rule: FeeRuleRecord, ctx: FeeRuleMatchContext): boolean {
   if (!rule.isActive) return false;
+  if (isCieOptionFeeRule(rule)) return false;
   if (rule.examBoardId !== ctx.examBoardId) return false;
   if (rule.examSeriesId !== ctx.examSeriesId) return false;
   if (rule.qualificationId !== ctx.qualificationId) return false;
   if (rule.entryType !== ctx.entryType) return false;
   if (rule.examSessionId && rule.examSessionId !== ctx.examSessionId) return false;
   if (rule.paperId && rule.paperId !== ctx.paperId) return false;
+  if (rule.subjectId && rule.subjectId !== ctx.subjectId) return false;
+  return true;
+}
+
+function ruleMatchesCieOption(
+  rule: FeeRuleRecord,
+  ctx: CieOptionFeeMatchContext,
+): boolean {
+  if (!rule.isActive) return false;
+  if (!isCieOptionFeeRule(rule)) return false;
+  if (rule.examBoardId !== ctx.examBoardId) return false;
+  if (rule.examSeriesId !== ctx.examSeriesId) return false;
+  if (rule.qualificationId !== ctx.qualificationId) return false;
+  if (rule.entryType !== ctx.entryType) return false;
+  if ((rule.cieSyllabusCode ?? "").trim().toUpperCase() !== ctx.cieSyllabusCode.trim().toUpperCase()) {
+    return false;
+  }
+  if ((rule.cieOptionCode ?? "").trim().toUpperCase() !== ctx.cieOptionCode.trim().toUpperCase()) {
+    return false;
+  }
   if (rule.subjectId && rule.subjectId !== ctx.subjectId) return false;
   return true;
 }
@@ -55,6 +84,26 @@ export function findMatchingFeeRuleWithFallback(
   const entryTypes = FEE_ENTRY_TYPE_FALLBACKS[ctx.entryType] ?? [ctx.entryType];
   for (const entryType of entryTypes) {
     const match = findMatchingFeeRule(rules, { ...ctx, entryType });
+    if (match) return match;
+  }
+  return null;
+}
+
+export function findMatchingCieOptionFeeRule(
+  rules: FeeRuleRecord[],
+  ctx: CieOptionFeeMatchContext,
+): FeeRuleRecord | null {
+  return rules.find((rule) => ruleMatchesCieOption(rule, ctx)) ?? null;
+}
+
+/** Match CIE option fee rules, falling back to earlier entry stages when a late rule is not configured. */
+export function findMatchingCieOptionFeeRuleWithFallback(
+  rules: FeeRuleRecord[],
+  ctx: CieOptionFeeMatchContext,
+): FeeRuleRecord | null {
+  const entryTypes = FEE_ENTRY_TYPE_FALLBACKS[ctx.entryType] ?? [ctx.entryType];
+  for (const entryType of entryTypes) {
+    const match = findMatchingCieOptionFeeRule(rules, { ...ctx, entryType });
     if (match) return match;
   }
   return null;

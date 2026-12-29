@@ -18,6 +18,11 @@ export async function findLockedWorkspacesForBilling(
             some: { status: "LOCKED" },
           },
         },
+        {
+          cieEntryAssignments: {
+            some: { status: "LOCKED" },
+          },
+        },
       ],
     },
   });

@@ -40,6 +40,30 @@ export async function buildWorkspaceBillingPreview(params: {
 
   if (!workspace) return [];
 
+  const { isCieExamBoard } = await import("@/lib/exam-boards/branch");
+  if (
+    isCieExamBoard(
+      workspace.registrationWindow.examBoard.code,
+      workspace.registrationWindow.examBoard.name,
+    )
+  ) {
+    const { buildCieOptionFeeLinesForWorkspace } = await import("@/lib/fees/cie-option-billing");
+    const { lines } = await buildCieOptionFeeLinesForWorkspace(params.workspaceId, "BOTH");
+    return lines.map((line) => ({
+      id: line.cieEntryAssignmentId ?? line.paperCodeSnapshot ?? line.subjectSnapshot ?? "cie",
+      kind: "EXAM_ENTRY" as const,
+      serviceName: "CIE Option",
+      boardName: workspace.registrationWindow.examBoard.name,
+      subjectName: line.subjectSnapshot,
+      paperCode: [line.cieOptionCodeSnapshot, line.cieComponentListSnapshot]
+        .filter(Boolean)
+        .join(" · "),
+      salesGbp: line.salesGbpAmountSnapshot,
+      salesCny: line.salesCnyAmountSnapshot,
+      status: "ACTIVE" as const,
+    }));
+  }
+
   const rules = await prisma.feeRule.findMany({
     where: { registrationWindowId: workspace.registrationWindowId, isActive: true },
   });

@@ -7958,15 +7958,50 @@ export namespace Prisma {
 
 
   /**
+   * Count Type CieSyllabusOptionCountOutputType
+   */
+
+  export type CieSyllabusOptionCountOutputType = {
+    feeRules: number
+  }
+
+  export type CieSyllabusOptionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    feeRules?: boolean | CieSyllabusOptionCountOutputTypeCountFeeRulesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CieSyllabusOptionCountOutputType without action
+   */
+  export type CieSyllabusOptionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieSyllabusOptionCountOutputType
+     */
+    select?: CieSyllabusOptionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CieSyllabusOptionCountOutputType without action
+   */
+  export type CieSyllabusOptionCountOutputTypeCountFeeRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FeeRuleWhereInput
+  }
+
+
+  /**
    * Count Type CieEntryAssignmentCountOutputType
    */
 
   export type CieEntryAssignmentCountOutputType = {
     carryForwardRecords: number
+    feeStatementItems: number
+    offlineWithdrawalRefunds: number
   }
 
   export type CieEntryAssignmentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     carryForwardRecords?: boolean | CieEntryAssignmentCountOutputTypeCountCarryForwardRecordsArgs
+    feeStatementItems?: boolean | CieEntryAssignmentCountOutputTypeCountFeeStatementItemsArgs
+    offlineWithdrawalRefunds?: boolean | CieEntryAssignmentCountOutputTypeCountOfflineWithdrawalRefundsArgs
   }
 
   // Custom InputTypes
@@ -7987,6 +8022,20 @@ export namespace Prisma {
     where?: CieStudentCarryForwardRecordWhereInput
   }
 
+  /**
+   * CieEntryAssignmentCountOutputType without action
+   */
+  export type CieEntryAssignmentCountOutputTypeCountFeeStatementItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: FeeStatementItemWhereInput
+  }
+
+  /**
+   * CieEntryAssignmentCountOutputType without action
+   */
+  export type CieEntryAssignmentCountOutputTypeCountOfflineWithdrawalRefundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OfflineWithdrawalRefundWhereInput
+  }
+
 
   /**
    * Count Type RegistrationFeeStageCountOutputType
@@ -7995,12 +8044,14 @@ export namespace Prisma {
   export type RegistrationFeeStageCountOutputType = {
     workspaces: number
     registrations: number
+    cieEntryAssignments: number
     auditLogs: number
   }
 
   export type RegistrationFeeStageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     workspaces?: boolean | RegistrationFeeStageCountOutputTypeCountWorkspacesArgs
     registrations?: boolean | RegistrationFeeStageCountOutputTypeCountRegistrationsArgs
+    cieEntryAssignments?: boolean | RegistrationFeeStageCountOutputTypeCountCieEntryAssignmentsArgs
     auditLogs?: boolean | RegistrationFeeStageCountOutputTypeCountAuditLogsArgs
   }
 
@@ -8027,6 +8078,13 @@ export namespace Prisma {
    */
   export type RegistrationFeeStageCountOutputTypeCountRegistrationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StudentExamRegistrationWhereInput
+  }
+
+  /**
+   * RegistrationFeeStageCountOutputType without action
+   */
+  export type RegistrationFeeStageCountOutputTypeCountCieEntryAssignmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CieEntryAssignmentWhereInput
   }
 
   /**
@@ -31900,6 +31958,8 @@ export namespace Prisma {
     examBoard?: boolean | ExamBoardDefaultArgs<ExtArgs>
     examSeries?: boolean | ExamSeriesDefaultArgs<ExtArgs>
     subject?: boolean | CieSyllabusOption$subjectArgs<ExtArgs>
+    feeRules?: boolean | CieSyllabusOption$feeRulesArgs<ExtArgs>
+    _count?: boolean | CieSyllabusOptionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["cieSyllabusOption"]>
 
 
@@ -31930,6 +31990,8 @@ export namespace Prisma {
     examBoard?: boolean | ExamBoardDefaultArgs<ExtArgs>
     examSeries?: boolean | ExamSeriesDefaultArgs<ExtArgs>
     subject?: boolean | CieSyllabusOption$subjectArgs<ExtArgs>
+    feeRules?: boolean | CieSyllabusOption$feeRulesArgs<ExtArgs>
+    _count?: boolean | CieSyllabusOptionCountOutputTypeDefaultArgs<ExtArgs>
   }
 
   export type $CieSyllabusOptionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -31938,6 +32000,7 @@ export namespace Prisma {
       examBoard: Prisma.$ExamBoardPayload<ExtArgs>
       examSeries: Prisma.$ExamSeriesPayload<ExtArgs>
       subject: Prisma.$SubjectPayload<ExtArgs> | null
+      feeRules: Prisma.$FeeRulePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -32319,6 +32382,7 @@ export namespace Prisma {
     examBoard<T extends ExamBoardDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ExamBoardDefaultArgs<ExtArgs>>): Prisma__ExamBoardClient<$Result.GetResult<Prisma.$ExamBoardPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     examSeries<T extends ExamSeriesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ExamSeriesDefaultArgs<ExtArgs>>): Prisma__ExamSeriesClient<$Result.GetResult<Prisma.$ExamSeriesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     subject<T extends CieSyllabusOption$subjectArgs<ExtArgs> = {}>(args?: Subset<T, CieSyllabusOption$subjectArgs<ExtArgs>>): Prisma__SubjectClient<$Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    feeRules<T extends CieSyllabusOption$feeRulesArgs<ExtArgs> = {}>(args?: Subset<T, CieSyllabusOption$feeRulesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FeeRulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -32728,6 +32792,30 @@ export namespace Prisma {
   }
 
   /**
+   * CieSyllabusOption.feeRules
+   */
+  export type CieSyllabusOption$feeRulesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FeeRule
+     */
+    select?: FeeRuleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FeeRule
+     */
+    omit?: FeeRuleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FeeRuleInclude<ExtArgs> | null
+    where?: FeeRuleWhereInput
+    orderBy?: FeeRuleOrderByWithRelationInput | FeeRuleOrderByWithRelationInput[]
+    cursor?: FeeRuleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FeeRuleScalarFieldEnum | FeeRuleScalarFieldEnum[]
+  }
+
+  /**
    * CieSyllabusOption without action
    */
   export type CieSyllabusOptionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -32766,6 +32854,9 @@ export namespace Prisma {
     syllabusCode: string | null
     optionCode: string | null
     cashInRequested: boolean | null
+    entryType: $Enums.FeeEntryType | null
+    feeStageId: string | null
+    lockedAt: Date | null
     status: $Enums.RegistrationStatus | null
     confirmedByUserId: string | null
     confirmedAt: Date | null
@@ -32784,6 +32875,9 @@ export namespace Prisma {
     syllabusCode: string | null
     optionCode: string | null
     cashInRequested: boolean | null
+    entryType: $Enums.FeeEntryType | null
+    feeStageId: string | null
+    lockedAt: Date | null
     status: $Enums.RegistrationStatus | null
     confirmedByUserId: string | null
     confirmedAt: Date | null
@@ -32802,6 +32896,9 @@ export namespace Prisma {
     syllabusCode: number
     optionCode: number
     cashInRequested: number
+    entryType: number
+    feeStageId: number
+    lockedAt: number
     status: number
     confirmedByUserId: number
     confirmedAt: number
@@ -32822,6 +32919,9 @@ export namespace Prisma {
     syllabusCode?: true
     optionCode?: true
     cashInRequested?: true
+    entryType?: true
+    feeStageId?: true
+    lockedAt?: true
     status?: true
     confirmedByUserId?: true
     confirmedAt?: true
@@ -32840,6 +32940,9 @@ export namespace Prisma {
     syllabusCode?: true
     optionCode?: true
     cashInRequested?: true
+    entryType?: true
+    feeStageId?: true
+    lockedAt?: true
     status?: true
     confirmedByUserId?: true
     confirmedAt?: true
@@ -32858,6 +32961,9 @@ export namespace Prisma {
     syllabusCode?: true
     optionCode?: true
     cashInRequested?: true
+    entryType?: true
+    feeStageId?: true
+    lockedAt?: true
     status?: true
     confirmedByUserId?: true
     confirmedAt?: true
@@ -32949,6 +33055,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested: boolean
+    entryType: $Enums.FeeEntryType
+    feeStageId: string | null
+    lockedAt: Date | null
     status: $Enums.RegistrationStatus
     confirmedByUserId: string | null
     confirmedAt: Date | null
@@ -32984,6 +33093,9 @@ export namespace Prisma {
     syllabusCode?: boolean
     optionCode?: boolean
     cashInRequested?: boolean
+    entryType?: boolean
+    feeStageId?: boolean
+    lockedAt?: boolean
     status?: boolean
     confirmedByUserId?: boolean
     confirmedAt?: boolean
@@ -32995,8 +33107,11 @@ export namespace Prisma {
     candidate?: boolean | CandidateDefaultArgs<ExtArgs>
     student?: boolean | CieEntryAssignment$studentArgs<ExtArgs>
     subject?: boolean | SubjectDefaultArgs<ExtArgs>
+    feeStage?: boolean | CieEntryAssignment$feeStageArgs<ExtArgs>
     confirmedBy?: boolean | CieEntryAssignment$confirmedByArgs<ExtArgs>
     carryForwardRecords?: boolean | CieEntryAssignment$carryForwardRecordsArgs<ExtArgs>
+    feeStatementItems?: boolean | CieEntryAssignment$feeStatementItemsArgs<ExtArgs>
+    offlineWithdrawalRefunds?: boolean | CieEntryAssignment$offlineWithdrawalRefundsArgs<ExtArgs>
     _count?: boolean | CieEntryAssignmentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["cieEntryAssignment"]>
 
@@ -33012,6 +33127,9 @@ export namespace Prisma {
     syllabusCode?: boolean
     optionCode?: boolean
     cashInRequested?: boolean
+    entryType?: boolean
+    feeStageId?: boolean
+    lockedAt?: boolean
     status?: boolean
     confirmedByUserId?: boolean
     confirmedAt?: boolean
@@ -33020,15 +33138,18 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type CieEntryAssignmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationWindowId" | "registrationWorkspaceId" | "candidateId" | "studentId" | "subjectId" | "syllabusCode" | "optionCode" | "cashInRequested" | "status" | "confirmedByUserId" | "confirmedAt" | "rejectedReason" | "createdAt" | "updatedAt", ExtArgs["result"]["cieEntryAssignment"]>
+  export type CieEntryAssignmentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationWindowId" | "registrationWorkspaceId" | "candidateId" | "studentId" | "subjectId" | "syllabusCode" | "optionCode" | "cashInRequested" | "entryType" | "feeStageId" | "lockedAt" | "status" | "confirmedByUserId" | "confirmedAt" | "rejectedReason" | "createdAt" | "updatedAt", ExtArgs["result"]["cieEntryAssignment"]>
   export type CieEntryAssignmentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     registrationWindow?: boolean | RegistrationWindowDefaultArgs<ExtArgs>
     registrationWorkspace?: boolean | CieEntryAssignment$registrationWorkspaceArgs<ExtArgs>
     candidate?: boolean | CandidateDefaultArgs<ExtArgs>
     student?: boolean | CieEntryAssignment$studentArgs<ExtArgs>
     subject?: boolean | SubjectDefaultArgs<ExtArgs>
+    feeStage?: boolean | CieEntryAssignment$feeStageArgs<ExtArgs>
     confirmedBy?: boolean | CieEntryAssignment$confirmedByArgs<ExtArgs>
     carryForwardRecords?: boolean | CieEntryAssignment$carryForwardRecordsArgs<ExtArgs>
+    feeStatementItems?: boolean | CieEntryAssignment$feeStatementItemsArgs<ExtArgs>
+    offlineWithdrawalRefunds?: boolean | CieEntryAssignment$offlineWithdrawalRefundsArgs<ExtArgs>
     _count?: boolean | CieEntryAssignmentCountOutputTypeDefaultArgs<ExtArgs>
   }
 
@@ -33040,8 +33161,11 @@ export namespace Prisma {
       candidate: Prisma.$CandidatePayload<ExtArgs>
       student: Prisma.$UserPayload<ExtArgs> | null
       subject: Prisma.$SubjectPayload<ExtArgs>
+      feeStage: Prisma.$RegistrationFeeStagePayload<ExtArgs> | null
       confirmedBy: Prisma.$UserPayload<ExtArgs> | null
       carryForwardRecords: Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>[]
+      feeStatementItems: Prisma.$FeeStatementItemPayload<ExtArgs>[]
+      offlineWithdrawalRefunds: Prisma.$OfflineWithdrawalRefundPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -33056,6 +33180,12 @@ export namespace Prisma {
        * Record-only cash-in flag chosen at CIE registration; not billed here.
        */
       cashInRequested: boolean
+      /**
+       * Fee stage for this option. Different options in the same window may use different stages.
+       */
+      entryType: $Enums.FeeEntryType
+      feeStageId: string | null
+      lockedAt: Date | null
       /**
        * Mirrors subject confirmation: ACTIVE once confirmed (or when switch off); PENDING_SUBJECT_TEACHER when awaiting teacher.
        */
@@ -33410,8 +33540,11 @@ export namespace Prisma {
     candidate<T extends CandidateDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CandidateDefaultArgs<ExtArgs>>): Prisma__CandidateClient<$Result.GetResult<Prisma.$CandidatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     student<T extends CieEntryAssignment$studentArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignment$studentArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     subject<T extends SubjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SubjectDefaultArgs<ExtArgs>>): Prisma__SubjectClient<$Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    feeStage<T extends CieEntryAssignment$feeStageArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignment$feeStageArgs<ExtArgs>>): Prisma__RegistrationFeeStageClient<$Result.GetResult<Prisma.$RegistrationFeeStagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     confirmedBy<T extends CieEntryAssignment$confirmedByArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignment$confirmedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     carryForwardRecords<T extends CieEntryAssignment$carryForwardRecordsArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignment$carryForwardRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    feeStatementItems<T extends CieEntryAssignment$feeStatementItemsArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignment$feeStatementItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FeeStatementItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    offlineWithdrawalRefunds<T extends CieEntryAssignment$offlineWithdrawalRefundsArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignment$offlineWithdrawalRefundsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OfflineWithdrawalRefundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -33450,6 +33583,9 @@ export namespace Prisma {
     readonly syllabusCode: FieldRef<"CieEntryAssignment", 'String'>
     readonly optionCode: FieldRef<"CieEntryAssignment", 'String'>
     readonly cashInRequested: FieldRef<"CieEntryAssignment", 'Boolean'>
+    readonly entryType: FieldRef<"CieEntryAssignment", 'FeeEntryType'>
+    readonly feeStageId: FieldRef<"CieEntryAssignment", 'String'>
+    readonly lockedAt: FieldRef<"CieEntryAssignment", 'DateTime'>
     readonly status: FieldRef<"CieEntryAssignment", 'RegistrationStatus'>
     readonly confirmedByUserId: FieldRef<"CieEntryAssignment", 'String'>
     readonly confirmedAt: FieldRef<"CieEntryAssignment", 'DateTime'>
@@ -33837,6 +33973,25 @@ export namespace Prisma {
   }
 
   /**
+   * CieEntryAssignment.feeStage
+   */
+  export type CieEntryAssignment$feeStageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RegistrationFeeStage
+     */
+    select?: RegistrationFeeStageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RegistrationFeeStage
+     */
+    omit?: RegistrationFeeStageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RegistrationFeeStageInclude<ExtArgs> | null
+    where?: RegistrationFeeStageWhereInput
+  }
+
+  /**
    * CieEntryAssignment.confirmedBy
    */
   export type CieEntryAssignment$confirmedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -33877,6 +34032,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CieStudentCarryForwardRecordScalarFieldEnum | CieStudentCarryForwardRecordScalarFieldEnum[]
+  }
+
+  /**
+   * CieEntryAssignment.feeStatementItems
+   */
+  export type CieEntryAssignment$feeStatementItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the FeeStatementItem
+     */
+    select?: FeeStatementItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the FeeStatementItem
+     */
+    omit?: FeeStatementItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: FeeStatementItemInclude<ExtArgs> | null
+    where?: FeeStatementItemWhereInput
+    orderBy?: FeeStatementItemOrderByWithRelationInput | FeeStatementItemOrderByWithRelationInput[]
+    cursor?: FeeStatementItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: FeeStatementItemScalarFieldEnum | FeeStatementItemScalarFieldEnum[]
+  }
+
+  /**
+   * CieEntryAssignment.offlineWithdrawalRefunds
+   */
+  export type CieEntryAssignment$offlineWithdrawalRefundsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OfflineWithdrawalRefund
+     */
+    select?: OfflineWithdrawalRefundSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OfflineWithdrawalRefund
+     */
+    omit?: OfflineWithdrawalRefundOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OfflineWithdrawalRefundInclude<ExtArgs> | null
+    where?: OfflineWithdrawalRefundWhereInput
+    orderBy?: OfflineWithdrawalRefundOrderByWithRelationInput | OfflineWithdrawalRefundOrderByWithRelationInput[]
+    cursor?: OfflineWithdrawalRefundWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OfflineWithdrawalRefundScalarFieldEnum | OfflineWithdrawalRefundScalarFieldEnum[]
   }
 
   /**
@@ -36123,6 +36326,7 @@ export namespace Prisma {
     registrationWindow?: boolean | RegistrationWindowDefaultArgs<ExtArgs>
     workspaces?: boolean | RegistrationFeeStage$workspacesArgs<ExtArgs>
     registrations?: boolean | RegistrationFeeStage$registrationsArgs<ExtArgs>
+    cieEntryAssignments?: boolean | RegistrationFeeStage$cieEntryAssignmentsArgs<ExtArgs>
     auditLogs?: boolean | RegistrationFeeStage$auditLogsArgs<ExtArgs>
     _count?: boolean | RegistrationFeeStageCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["registrationFeeStage"]>
@@ -36152,6 +36356,7 @@ export namespace Prisma {
     registrationWindow?: boolean | RegistrationWindowDefaultArgs<ExtArgs>
     workspaces?: boolean | RegistrationFeeStage$workspacesArgs<ExtArgs>
     registrations?: boolean | RegistrationFeeStage$registrationsArgs<ExtArgs>
+    cieEntryAssignments?: boolean | RegistrationFeeStage$cieEntryAssignmentsArgs<ExtArgs>
     auditLogs?: boolean | RegistrationFeeStage$auditLogsArgs<ExtArgs>
     _count?: boolean | RegistrationFeeStageCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -36162,6 +36367,7 @@ export namespace Prisma {
       registrationWindow: Prisma.$RegistrationWindowPayload<ExtArgs>
       workspaces: Prisma.$RegistrationWorkspacePayload<ExtArgs>[]
       registrations: Prisma.$StudentExamRegistrationPayload<ExtArgs>[]
+      cieEntryAssignments: Prisma.$CieEntryAssignmentPayload<ExtArgs>[]
       auditLogs: Prisma.$RegistrationAuditLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -36529,6 +36735,7 @@ export namespace Prisma {
     registrationWindow<T extends RegistrationWindowDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RegistrationWindowDefaultArgs<ExtArgs>>): Prisma__RegistrationWindowClient<$Result.GetResult<Prisma.$RegistrationWindowPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     workspaces<T extends RegistrationFeeStage$workspacesArgs<ExtArgs> = {}>(args?: Subset<T, RegistrationFeeStage$workspacesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RegistrationWorkspacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     registrations<T extends RegistrationFeeStage$registrationsArgs<ExtArgs> = {}>(args?: Subset<T, RegistrationFeeStage$registrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentExamRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    cieEntryAssignments<T extends RegistrationFeeStage$cieEntryAssignmentsArgs<ExtArgs> = {}>(args?: Subset<T, RegistrationFeeStage$cieEntryAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CieEntryAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     auditLogs<T extends RegistrationFeeStage$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, RegistrationFeeStage$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RegistrationAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -36962,6 +37169,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: StudentExamRegistrationScalarFieldEnum | StudentExamRegistrationScalarFieldEnum[]
+  }
+
+  /**
+   * RegistrationFeeStage.cieEntryAssignments
+   */
+  export type RegistrationFeeStage$cieEntryAssignmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieEntryAssignment
+     */
+    select?: CieEntryAssignmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieEntryAssignment
+     */
+    omit?: CieEntryAssignmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieEntryAssignmentInclude<ExtArgs> | null
+    where?: CieEntryAssignmentWhereInput
+    orderBy?: CieEntryAssignmentOrderByWithRelationInput | CieEntryAssignmentOrderByWithRelationInput[]
+    cursor?: CieEntryAssignmentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CieEntryAssignmentScalarFieldEnum | CieEntryAssignmentScalarFieldEnum[]
   }
 
   /**
@@ -61537,6 +61768,9 @@ export namespace Prisma {
     subjectId: string | null
     paperId: string | null
     examSessionId: string | null
+    cieSyllabusCode: string | null
+    cieOptionCode: string | null
+    cieSyllabusOptionId: string | null
     entryType: $Enums.FeeEntryType | null
     costCurrency: $Enums.FeeCurrency | null
     costAmount: Decimal | null
@@ -61560,6 +61794,9 @@ export namespace Prisma {
     subjectId: string | null
     paperId: string | null
     examSessionId: string | null
+    cieSyllabusCode: string | null
+    cieOptionCode: string | null
+    cieSyllabusOptionId: string | null
     entryType: $Enums.FeeEntryType | null
     costCurrency: $Enums.FeeCurrency | null
     costAmount: Decimal | null
@@ -61583,6 +61820,9 @@ export namespace Prisma {
     subjectId: number
     paperId: number
     examSessionId: number
+    cieSyllabusCode: number
+    cieOptionCode: number
+    cieSyllabusOptionId: number
     entryType: number
     costCurrency: number
     costAmount: number
@@ -61622,6 +61862,9 @@ export namespace Prisma {
     subjectId?: true
     paperId?: true
     examSessionId?: true
+    cieSyllabusCode?: true
+    cieOptionCode?: true
+    cieSyllabusOptionId?: true
     entryType?: true
     costCurrency?: true
     costAmount?: true
@@ -61645,6 +61888,9 @@ export namespace Prisma {
     subjectId?: true
     paperId?: true
     examSessionId?: true
+    cieSyllabusCode?: true
+    cieOptionCode?: true
+    cieSyllabusOptionId?: true
     entryType?: true
     costCurrency?: true
     costAmount?: true
@@ -61668,6 +61914,9 @@ export namespace Prisma {
     subjectId?: true
     paperId?: true
     examSessionId?: true
+    cieSyllabusCode?: true
+    cieOptionCode?: true
+    cieSyllabusOptionId?: true
     entryType?: true
     costCurrency?: true
     costAmount?: true
@@ -61778,6 +62027,9 @@ export namespace Prisma {
     subjectId: string | null
     paperId: string | null
     examSessionId: string | null
+    cieSyllabusCode: string | null
+    cieOptionCode: string | null
+    cieSyllabusOptionId: string | null
     entryType: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal
@@ -61820,6 +62072,9 @@ export namespace Prisma {
     subjectId?: boolean
     paperId?: boolean
     examSessionId?: boolean
+    cieSyllabusCode?: boolean
+    cieOptionCode?: boolean
+    cieSyllabusOptionId?: boolean
     entryType?: boolean
     costCurrency?: boolean
     costAmount?: boolean
@@ -61839,6 +62094,7 @@ export namespace Prisma {
     subject?: boolean | FeeRule$subjectArgs<ExtArgs>
     paper?: boolean | FeeRule$paperArgs<ExtArgs>
     examSession?: boolean | FeeRule$examSessionArgs<ExtArgs>
+    cieSyllabusOption?: boolean | FeeRule$cieSyllabusOptionArgs<ExtArgs>
     createdBy?: boolean | FeeRule$createdByArgs<ExtArgs>
   }, ExtArgs["result"]["feeRule"]>
 
@@ -61853,6 +62109,9 @@ export namespace Prisma {
     subjectId?: boolean
     paperId?: boolean
     examSessionId?: boolean
+    cieSyllabusCode?: boolean
+    cieOptionCode?: boolean
+    cieSyllabusOptionId?: boolean
     entryType?: boolean
     costCurrency?: boolean
     costAmount?: boolean
@@ -61867,7 +62126,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type FeeRuleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationWindowId" | "examBoardId" | "examSeriesId" | "qualificationId" | "subjectId" | "paperId" | "examSessionId" | "entryType" | "costCurrency" | "costAmount" | "exchangeRateToCny" | "markupType" | "markupValue" | "salesCurrency" | "salesAmount" | "isActive" | "createdByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["feeRule"]>
+  export type FeeRuleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationWindowId" | "examBoardId" | "examSeriesId" | "qualificationId" | "subjectId" | "paperId" | "examSessionId" | "cieSyllabusCode" | "cieOptionCode" | "cieSyllabusOptionId" | "entryType" | "costCurrency" | "costAmount" | "exchangeRateToCny" | "markupType" | "markupValue" | "salesCurrency" | "salesAmount" | "isActive" | "createdByUserId" | "createdAt" | "updatedAt", ExtArgs["result"]["feeRule"]>
   export type FeeRuleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     registrationWindow?: boolean | RegistrationWindowDefaultArgs<ExtArgs>
     examBoard?: boolean | ExamBoardDefaultArgs<ExtArgs>
@@ -61876,6 +62135,7 @@ export namespace Prisma {
     subject?: boolean | FeeRule$subjectArgs<ExtArgs>
     paper?: boolean | FeeRule$paperArgs<ExtArgs>
     examSession?: boolean | FeeRule$examSessionArgs<ExtArgs>
+    cieSyllabusOption?: boolean | FeeRule$cieSyllabusOptionArgs<ExtArgs>
     createdBy?: boolean | FeeRule$createdByArgs<ExtArgs>
   }
 
@@ -61889,6 +62149,7 @@ export namespace Prisma {
       subject: Prisma.$SubjectPayload<ExtArgs> | null
       paper: Prisma.$PaperPayload<ExtArgs> | null
       examSession: Prisma.$ExamSessionPayload<ExtArgs> | null
+      cieSyllabusOption: Prisma.$CieSyllabusOptionPayload<ExtArgs> | null
       createdBy: Prisma.$UserPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -61900,6 +62161,12 @@ export namespace Prisma {
       subjectId: string | null
       paperId: string | null
       examSessionId: string | null
+      /**
+       * CIE option-level fee target. Null for Edexcel/AQA paper or subject rules.
+       */
+      cieSyllabusCode: string | null
+      cieOptionCode: string | null
+      cieSyllabusOptionId: string | null
       entryType: $Enums.FeeEntryType
       costCurrency: $Enums.FeeCurrency
       costAmount: Prisma.Decimal
@@ -62259,6 +62526,7 @@ export namespace Prisma {
     subject<T extends FeeRule$subjectArgs<ExtArgs> = {}>(args?: Subset<T, FeeRule$subjectArgs<ExtArgs>>): Prisma__SubjectClient<$Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     paper<T extends FeeRule$paperArgs<ExtArgs> = {}>(args?: Subset<T, FeeRule$paperArgs<ExtArgs>>): Prisma__PaperClient<$Result.GetResult<Prisma.$PaperPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     examSession<T extends FeeRule$examSessionArgs<ExtArgs> = {}>(args?: Subset<T, FeeRule$examSessionArgs<ExtArgs>>): Prisma__ExamSessionClient<$Result.GetResult<Prisma.$ExamSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    cieSyllabusOption<T extends FeeRule$cieSyllabusOptionArgs<ExtArgs> = {}>(args?: Subset<T, FeeRule$cieSyllabusOptionArgs<ExtArgs>>): Prisma__CieSyllabusOptionClient<$Result.GetResult<Prisma.$CieSyllabusOptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     createdBy<T extends FeeRule$createdByArgs<ExtArgs> = {}>(args?: Subset<T, FeeRule$createdByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -62297,6 +62565,9 @@ export namespace Prisma {
     readonly subjectId: FieldRef<"FeeRule", 'String'>
     readonly paperId: FieldRef<"FeeRule", 'String'>
     readonly examSessionId: FieldRef<"FeeRule", 'String'>
+    readonly cieSyllabusCode: FieldRef<"FeeRule", 'String'>
+    readonly cieOptionCode: FieldRef<"FeeRule", 'String'>
+    readonly cieSyllabusOptionId: FieldRef<"FeeRule", 'String'>
     readonly entryType: FieldRef<"FeeRule", 'FeeEntryType'>
     readonly costCurrency: FieldRef<"FeeRule", 'FeeCurrency'>
     readonly costAmount: FieldRef<"FeeRule", 'Decimal'>
@@ -62706,6 +62977,25 @@ export namespace Prisma {
      */
     include?: ExamSessionInclude<ExtArgs> | null
     where?: ExamSessionWhereInput
+  }
+
+  /**
+   * FeeRule.cieSyllabusOption
+   */
+  export type FeeRule$cieSyllabusOptionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieSyllabusOption
+     */
+    select?: CieSyllabusOptionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieSyllabusOption
+     */
+    omit?: CieSyllabusOptionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieSyllabusOptionInclude<ExtArgs> | null
+    where?: CieSyllabusOptionWhereInput
   }
 
   /**
@@ -67836,6 +68126,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot: number | null
     serviceNameSnapshot: string | null
     examSessionId: string | null
+    cieEntryAssignmentId: string | null
+    cieSyllabusCodeSnapshot: string | null
+    cieOptionCodeSnapshot: string | null
+    cieComponentListSnapshot: string | null
     examBoardSnapshot: string | null
     qualificationSnapshot: string | null
     subjectSnapshot: string | null
@@ -67866,6 +68160,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot: number | null
     serviceNameSnapshot: string | null
     examSessionId: string | null
+    cieEntryAssignmentId: string | null
+    cieSyllabusCodeSnapshot: string | null
+    cieOptionCodeSnapshot: string | null
+    cieComponentListSnapshot: string | null
     examBoardSnapshot: string | null
     qualificationSnapshot: string | null
     subjectSnapshot: string | null
@@ -67896,6 +68194,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot: number
     serviceNameSnapshot: number
     examSessionId: number
+    cieEntryAssignmentId: number
+    cieSyllabusCodeSnapshot: number
+    cieOptionCodeSnapshot: number
+    cieComponentListSnapshot: number
     examBoardSnapshot: number
     qualificationSnapshot: number
     subjectSnapshot: number
@@ -67954,6 +68256,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: true
     serviceNameSnapshot?: true
     examSessionId?: true
+    cieEntryAssignmentId?: true
+    cieSyllabusCodeSnapshot?: true
+    cieOptionCodeSnapshot?: true
+    cieComponentListSnapshot?: true
     examBoardSnapshot?: true
     qualificationSnapshot?: true
     subjectSnapshot?: true
@@ -67984,6 +68290,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: true
     serviceNameSnapshot?: true
     examSessionId?: true
+    cieEntryAssignmentId?: true
+    cieSyllabusCodeSnapshot?: true
+    cieOptionCodeSnapshot?: true
+    cieComponentListSnapshot?: true
     examBoardSnapshot?: true
     qualificationSnapshot?: true
     subjectSnapshot?: true
@@ -68014,6 +68324,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: true
     serviceNameSnapshot?: true
     examSessionId?: true
+    cieEntryAssignmentId?: true
+    cieSyllabusCodeSnapshot?: true
+    cieOptionCodeSnapshot?: true
+    cieComponentListSnapshot?: true
     examBoardSnapshot?: true
     qualificationSnapshot?: true
     subjectSnapshot?: true
@@ -68131,6 +68445,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot: number | null
     serviceNameSnapshot: string | null
     examSessionId: string | null
+    cieEntryAssignmentId: string | null
+    cieSyllabusCodeSnapshot: string | null
+    cieOptionCodeSnapshot: string | null
+    cieComponentListSnapshot: string | null
     examBoardSnapshot: string
     qualificationSnapshot: string | null
     subjectSnapshot: string | null
@@ -68180,6 +68498,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: boolean
     serviceNameSnapshot?: boolean
     examSessionId?: boolean
+    cieEntryAssignmentId?: boolean
+    cieSyllabusCodeSnapshot?: boolean
+    cieOptionCodeSnapshot?: boolean
+    cieComponentListSnapshot?: boolean
     examBoardSnapshot?: boolean
     qualificationSnapshot?: boolean
     subjectSnapshot?: boolean
@@ -68203,6 +68525,7 @@ export namespace Prisma {
     feeStatement?: boolean | FeeStatementDefaultArgs<ExtArgs>
     feeSchedule?: boolean | FeeStatementItem$feeScheduleArgs<ExtArgs>
     examSession?: boolean | FeeStatementItem$examSessionArgs<ExtArgs>
+    cieEntryAssignment?: boolean | FeeStatementItem$cieEntryAssignmentArgs<ExtArgs>
   }, ExtArgs["result"]["feeStatementItem"]>
 
 
@@ -68215,6 +68538,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: boolean
     serviceNameSnapshot?: boolean
     examSessionId?: boolean
+    cieEntryAssignmentId?: boolean
+    cieSyllabusCodeSnapshot?: boolean
+    cieOptionCodeSnapshot?: boolean
+    cieComponentListSnapshot?: boolean
     examBoardSnapshot?: boolean
     qualificationSnapshot?: boolean
     subjectSnapshot?: boolean
@@ -68237,11 +68564,12 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type FeeStatementItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "feeStatementId" | "serviceType" | "feeScheduleId" | "feeScheduleVersionSnapshot" | "serviceNameSnapshot" | "examSessionId" | "examBoardSnapshot" | "qualificationSnapshot" | "subjectSnapshot" | "paperCodeSnapshot" | "paperTitleSnapshot" | "entryTypeSnapshot" | "costCurrencySnapshot" | "costAmountSnapshot" | "exchangeRateSnapshot" | "markupTypeSnapshot" | "markupValueSnapshot" | "salesCurrencySnapshot" | "salesAmountSnapshot" | "salesGbpAmountSnapshot" | "salesCnyAmountSnapshot" | "displayCurrencySnapshot" | "lineTotalGbp" | "lineTotalCny" | "quantity" | "createdAt", ExtArgs["result"]["feeStatementItem"]>
+  export type FeeStatementItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "feeStatementId" | "serviceType" | "feeScheduleId" | "feeScheduleVersionSnapshot" | "serviceNameSnapshot" | "examSessionId" | "cieEntryAssignmentId" | "cieSyllabusCodeSnapshot" | "cieOptionCodeSnapshot" | "cieComponentListSnapshot" | "examBoardSnapshot" | "qualificationSnapshot" | "subjectSnapshot" | "paperCodeSnapshot" | "paperTitleSnapshot" | "entryTypeSnapshot" | "costCurrencySnapshot" | "costAmountSnapshot" | "exchangeRateSnapshot" | "markupTypeSnapshot" | "markupValueSnapshot" | "salesCurrencySnapshot" | "salesAmountSnapshot" | "salesGbpAmountSnapshot" | "salesCnyAmountSnapshot" | "displayCurrencySnapshot" | "lineTotalGbp" | "lineTotalCny" | "quantity" | "createdAt", ExtArgs["result"]["feeStatementItem"]>
   export type FeeStatementItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     feeStatement?: boolean | FeeStatementDefaultArgs<ExtArgs>
     feeSchedule?: boolean | FeeStatementItem$feeScheduleArgs<ExtArgs>
     examSession?: boolean | FeeStatementItem$examSessionArgs<ExtArgs>
+    cieEntryAssignment?: boolean | FeeStatementItem$cieEntryAssignmentArgs<ExtArgs>
   }
 
   export type $FeeStatementItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -68250,6 +68578,7 @@ export namespace Prisma {
       feeStatement: Prisma.$FeeStatementPayload<ExtArgs>
       feeSchedule: Prisma.$FeeSchedulePayload<ExtArgs> | null
       examSession: Prisma.$ExamSessionPayload<ExtArgs> | null
+      cieEntryAssignment: Prisma.$CieEntryAssignmentPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -68259,6 +68588,10 @@ export namespace Prisma {
       feeScheduleVersionSnapshot: number | null
       serviceNameSnapshot: string | null
       examSessionId: string | null
+      cieEntryAssignmentId: string | null
+      cieSyllabusCodeSnapshot: string | null
+      cieOptionCodeSnapshot: string | null
+      cieComponentListSnapshot: string | null
       examBoardSnapshot: string
       qualificationSnapshot: string | null
       subjectSnapshot: string | null
@@ -68622,6 +68955,7 @@ export namespace Prisma {
     feeStatement<T extends FeeStatementDefaultArgs<ExtArgs> = {}>(args?: Subset<T, FeeStatementDefaultArgs<ExtArgs>>): Prisma__FeeStatementClient<$Result.GetResult<Prisma.$FeeStatementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     feeSchedule<T extends FeeStatementItem$feeScheduleArgs<ExtArgs> = {}>(args?: Subset<T, FeeStatementItem$feeScheduleArgs<ExtArgs>>): Prisma__FeeScheduleClient<$Result.GetResult<Prisma.$FeeSchedulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     examSession<T extends FeeStatementItem$examSessionArgs<ExtArgs> = {}>(args?: Subset<T, FeeStatementItem$examSessionArgs<ExtArgs>>): Prisma__ExamSessionClient<$Result.GetResult<Prisma.$ExamSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    cieEntryAssignment<T extends FeeStatementItem$cieEntryAssignmentArgs<ExtArgs> = {}>(args?: Subset<T, FeeStatementItem$cieEntryAssignmentArgs<ExtArgs>>): Prisma__CieEntryAssignmentClient<$Result.GetResult<Prisma.$CieEntryAssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -68658,6 +68992,10 @@ export namespace Prisma {
     readonly feeScheduleVersionSnapshot: FieldRef<"FeeStatementItem", 'Int'>
     readonly serviceNameSnapshot: FieldRef<"FeeStatementItem", 'String'>
     readonly examSessionId: FieldRef<"FeeStatementItem", 'String'>
+    readonly cieEntryAssignmentId: FieldRef<"FeeStatementItem", 'String'>
+    readonly cieSyllabusCodeSnapshot: FieldRef<"FeeStatementItem", 'String'>
+    readonly cieOptionCodeSnapshot: FieldRef<"FeeStatementItem", 'String'>
+    readonly cieComponentListSnapshot: FieldRef<"FeeStatementItem", 'String'>
     readonly examBoardSnapshot: FieldRef<"FeeStatementItem", 'String'>
     readonly qualificationSnapshot: FieldRef<"FeeStatementItem", 'String'>
     readonly subjectSnapshot: FieldRef<"FeeStatementItem", 'String'>
@@ -69059,6 +69397,25 @@ export namespace Prisma {
   }
 
   /**
+   * FeeStatementItem.cieEntryAssignment
+   */
+  export type FeeStatementItem$cieEntryAssignmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieEntryAssignment
+     */
+    select?: CieEntryAssignmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieEntryAssignment
+     */
+    omit?: CieEntryAssignmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieEntryAssignmentInclude<ExtArgs> | null
+    where?: CieEntryAssignmentWhereInput
+  }
+
+  /**
    * FeeStatementItem without action
    */
   export type FeeStatementItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -69117,6 +69474,9 @@ export namespace Prisma {
     studentId: string | null
     registrationId: string | null
     examSessionId: string | null
+    cieEntryAssignmentId: string | null
+    cieSyllabusCodeSnapshot: string | null
+    cieOptionCodeSnapshot: string | null
     paperCodeSnapshot: string | null
     subjectSnapshot: string | null
     feeStageCode: $Enums.FeeEntryType | null
@@ -69147,6 +69507,9 @@ export namespace Prisma {
     studentId: string | null
     registrationId: string | null
     examSessionId: string | null
+    cieEntryAssignmentId: string | null
+    cieSyllabusCodeSnapshot: string | null
+    cieOptionCodeSnapshot: string | null
     paperCodeSnapshot: string | null
     subjectSnapshot: string | null
     feeStageCode: $Enums.FeeEntryType | null
@@ -69177,6 +69540,9 @@ export namespace Prisma {
     studentId: number
     registrationId: number
     examSessionId: number
+    cieEntryAssignmentId: number
+    cieSyllabusCodeSnapshot: number
+    cieOptionCodeSnapshot: number
     paperCodeSnapshot: number
     subjectSnapshot: number
     feeStageCode: number
@@ -69229,6 +69595,9 @@ export namespace Prisma {
     studentId?: true
     registrationId?: true
     examSessionId?: true
+    cieEntryAssignmentId?: true
+    cieSyllabusCodeSnapshot?: true
+    cieOptionCodeSnapshot?: true
     paperCodeSnapshot?: true
     subjectSnapshot?: true
     feeStageCode?: true
@@ -69259,6 +69628,9 @@ export namespace Prisma {
     studentId?: true
     registrationId?: true
     examSessionId?: true
+    cieEntryAssignmentId?: true
+    cieSyllabusCodeSnapshot?: true
+    cieOptionCodeSnapshot?: true
     paperCodeSnapshot?: true
     subjectSnapshot?: true
     feeStageCode?: true
@@ -69289,6 +69661,9 @@ export namespace Prisma {
     studentId?: true
     registrationId?: true
     examSessionId?: true
+    cieEntryAssignmentId?: true
+    cieSyllabusCodeSnapshot?: true
+    cieOptionCodeSnapshot?: true
     paperCodeSnapshot?: true
     subjectSnapshot?: true
     feeStageCode?: true
@@ -69405,7 +69780,10 @@ export namespace Prisma {
     candidateId: string | null
     studentId: string | null
     registrationId: string | null
-    examSessionId: string
+    examSessionId: string | null
+    cieEntryAssignmentId: string | null
+    cieSyllabusCodeSnapshot: string | null
+    cieOptionCodeSnapshot: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -69455,6 +69833,9 @@ export namespace Prisma {
     studentId?: boolean
     registrationId?: boolean
     examSessionId?: boolean
+    cieEntryAssignmentId?: boolean
+    cieSyllabusCodeSnapshot?: boolean
+    cieOptionCodeSnapshot?: boolean
     paperCodeSnapshot?: boolean
     subjectSnapshot?: boolean
     feeStageCode?: boolean
@@ -69478,7 +69859,8 @@ export namespace Prisma {
     registrationWorkspace?: boolean | RegistrationWorkspaceDefaultArgs<ExtArgs>
     registrationWindow?: boolean | RegistrationWindowDefaultArgs<ExtArgs>
     candidate?: boolean | OfflineWithdrawalRefund$candidateArgs<ExtArgs>
-    examSession?: boolean | ExamSessionDefaultArgs<ExtArgs>
+    examSession?: boolean | OfflineWithdrawalRefund$examSessionArgs<ExtArgs>
+    cieEntryAssignment?: boolean | OfflineWithdrawalRefund$cieEntryAssignmentArgs<ExtArgs>
     createdByUser?: boolean | UserDefaultArgs<ExtArgs>
     completedByUser?: boolean | OfflineWithdrawalRefund$completedByUserArgs<ExtArgs>
     allocations?: boolean | OfflineWithdrawalRefund$allocationsArgs<ExtArgs>
@@ -69495,6 +69877,9 @@ export namespace Prisma {
     studentId?: boolean
     registrationId?: boolean
     examSessionId?: boolean
+    cieEntryAssignmentId?: boolean
+    cieSyllabusCodeSnapshot?: boolean
+    cieOptionCodeSnapshot?: boolean
     paperCodeSnapshot?: boolean
     subjectSnapshot?: boolean
     feeStageCode?: boolean
@@ -69517,12 +69902,13 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type OfflineWithdrawalRefundOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationWorkspaceId" | "registrationWindowId" | "candidateId" | "studentId" | "registrationId" | "examSessionId" | "paperCodeSnapshot" | "subjectSnapshot" | "feeStageCode" | "salesAmountGbp" | "salesAmountCny" | "configuredRefundPercent" | "paymentFeePercent" | "effectiveRefundPercent" | "creditGbp" | "creditCny" | "status" | "policyNotes" | "calculationNotes" | "createdByUserId" | "completedAt" | "completedByUserId" | "offlineReference" | "offlineNote" | "createdAt" | "updatedAt", ExtArgs["result"]["offlineWithdrawalRefund"]>
+  export type OfflineWithdrawalRefundOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "registrationWorkspaceId" | "registrationWindowId" | "candidateId" | "studentId" | "registrationId" | "examSessionId" | "cieEntryAssignmentId" | "cieSyllabusCodeSnapshot" | "cieOptionCodeSnapshot" | "paperCodeSnapshot" | "subjectSnapshot" | "feeStageCode" | "salesAmountGbp" | "salesAmountCny" | "configuredRefundPercent" | "paymentFeePercent" | "effectiveRefundPercent" | "creditGbp" | "creditCny" | "status" | "policyNotes" | "calculationNotes" | "createdByUserId" | "completedAt" | "completedByUserId" | "offlineReference" | "offlineNote" | "createdAt" | "updatedAt", ExtArgs["result"]["offlineWithdrawalRefund"]>
   export type OfflineWithdrawalRefundInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     registrationWorkspace?: boolean | RegistrationWorkspaceDefaultArgs<ExtArgs>
     registrationWindow?: boolean | RegistrationWindowDefaultArgs<ExtArgs>
     candidate?: boolean | OfflineWithdrawalRefund$candidateArgs<ExtArgs>
-    examSession?: boolean | ExamSessionDefaultArgs<ExtArgs>
+    examSession?: boolean | OfflineWithdrawalRefund$examSessionArgs<ExtArgs>
+    cieEntryAssignment?: boolean | OfflineWithdrawalRefund$cieEntryAssignmentArgs<ExtArgs>
     createdByUser?: boolean | UserDefaultArgs<ExtArgs>
     completedByUser?: boolean | OfflineWithdrawalRefund$completedByUserArgs<ExtArgs>
     allocations?: boolean | OfflineWithdrawalRefund$allocationsArgs<ExtArgs>
@@ -69535,7 +69921,8 @@ export namespace Prisma {
       registrationWorkspace: Prisma.$RegistrationWorkspacePayload<ExtArgs>
       registrationWindow: Prisma.$RegistrationWindowPayload<ExtArgs>
       candidate: Prisma.$CandidatePayload<ExtArgs> | null
-      examSession: Prisma.$ExamSessionPayload<ExtArgs>
+      examSession: Prisma.$ExamSessionPayload<ExtArgs> | null
+      cieEntryAssignment: Prisma.$CieEntryAssignmentPayload<ExtArgs> | null
       createdByUser: Prisma.$UserPayload<ExtArgs>
       completedByUser: Prisma.$UserPayload<ExtArgs> | null
       allocations: Prisma.$FeeRefundAllocationPayload<ExtArgs>[]
@@ -69547,7 +69934,10 @@ export namespace Prisma {
       candidateId: string | null
       studentId: string | null
       registrationId: string | null
-      examSessionId: string
+      examSessionId: string | null
+      cieEntryAssignmentId: string | null
+      cieSyllabusCodeSnapshot: string | null
+      cieOptionCodeSnapshot: string | null
       paperCodeSnapshot: string
       subjectSnapshot: string
       feeStageCode: $Enums.FeeEntryType
@@ -69911,7 +70301,8 @@ export namespace Prisma {
     registrationWorkspace<T extends RegistrationWorkspaceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RegistrationWorkspaceDefaultArgs<ExtArgs>>): Prisma__RegistrationWorkspaceClient<$Result.GetResult<Prisma.$RegistrationWorkspacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     registrationWindow<T extends RegistrationWindowDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RegistrationWindowDefaultArgs<ExtArgs>>): Prisma__RegistrationWindowClient<$Result.GetResult<Prisma.$RegistrationWindowPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     candidate<T extends OfflineWithdrawalRefund$candidateArgs<ExtArgs> = {}>(args?: Subset<T, OfflineWithdrawalRefund$candidateArgs<ExtArgs>>): Prisma__CandidateClient<$Result.GetResult<Prisma.$CandidatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-    examSession<T extends ExamSessionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ExamSessionDefaultArgs<ExtArgs>>): Prisma__ExamSessionClient<$Result.GetResult<Prisma.$ExamSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    examSession<T extends OfflineWithdrawalRefund$examSessionArgs<ExtArgs> = {}>(args?: Subset<T, OfflineWithdrawalRefund$examSessionArgs<ExtArgs>>): Prisma__ExamSessionClient<$Result.GetResult<Prisma.$ExamSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    cieEntryAssignment<T extends OfflineWithdrawalRefund$cieEntryAssignmentArgs<ExtArgs> = {}>(args?: Subset<T, OfflineWithdrawalRefund$cieEntryAssignmentArgs<ExtArgs>>): Prisma__CieEntryAssignmentClient<$Result.GetResult<Prisma.$CieEntryAssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     createdByUser<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     completedByUser<T extends OfflineWithdrawalRefund$completedByUserArgs<ExtArgs> = {}>(args?: Subset<T, OfflineWithdrawalRefund$completedByUserArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     allocations<T extends OfflineWithdrawalRefund$allocationsArgs<ExtArgs> = {}>(args?: Subset<T, OfflineWithdrawalRefund$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FeeRefundAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -69951,6 +70342,9 @@ export namespace Prisma {
     readonly studentId: FieldRef<"OfflineWithdrawalRefund", 'String'>
     readonly registrationId: FieldRef<"OfflineWithdrawalRefund", 'String'>
     readonly examSessionId: FieldRef<"OfflineWithdrawalRefund", 'String'>
+    readonly cieEntryAssignmentId: FieldRef<"OfflineWithdrawalRefund", 'String'>
+    readonly cieSyllabusCodeSnapshot: FieldRef<"OfflineWithdrawalRefund", 'String'>
+    readonly cieOptionCodeSnapshot: FieldRef<"OfflineWithdrawalRefund", 'String'>
     readonly paperCodeSnapshot: FieldRef<"OfflineWithdrawalRefund", 'String'>
     readonly subjectSnapshot: FieldRef<"OfflineWithdrawalRefund", 'String'>
     readonly feeStageCode: FieldRef<"OfflineWithdrawalRefund", 'FeeEntryType'>
@@ -70330,6 +70724,44 @@ export namespace Prisma {
      */
     include?: CandidateInclude<ExtArgs> | null
     where?: CandidateWhereInput
+  }
+
+  /**
+   * OfflineWithdrawalRefund.examSession
+   */
+  export type OfflineWithdrawalRefund$examSessionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExamSession
+     */
+    select?: ExamSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExamSession
+     */
+    omit?: ExamSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExamSessionInclude<ExtArgs> | null
+    where?: ExamSessionWhereInput
+  }
+
+  /**
+   * OfflineWithdrawalRefund.cieEntryAssignment
+   */
+  export type OfflineWithdrawalRefund$cieEntryAssignmentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieEntryAssignment
+     */
+    select?: CieEntryAssignmentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieEntryAssignment
+     */
+    omit?: CieEntryAssignmentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieEntryAssignmentInclude<ExtArgs> | null
+    where?: CieEntryAssignmentWhereInput
   }
 
   /**
@@ -85310,6 +85742,9 @@ export namespace Prisma {
     syllabusCode: 'syllabusCode',
     optionCode: 'optionCode',
     cashInRequested: 'cashInRequested',
+    entryType: 'entryType',
+    feeStageId: 'feeStageId',
+    lockedAt: 'lockedAt',
     status: 'status',
     confirmedByUserId: 'confirmedByUserId',
     confirmedAt: 'confirmedAt',
@@ -85786,6 +86221,9 @@ export namespace Prisma {
     subjectId: 'subjectId',
     paperId: 'paperId',
     examSessionId: 'examSessionId',
+    cieSyllabusCode: 'cieSyllabusCode',
+    cieOptionCode: 'cieOptionCode',
+    cieSyllabusOptionId: 'cieSyllabusOptionId',
     entryType: 'entryType',
     costCurrency: 'costCurrency',
     costAmount: 'costAmount',
@@ -85912,6 +86350,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot: 'feeScheduleVersionSnapshot',
     serviceNameSnapshot: 'serviceNameSnapshot',
     examSessionId: 'examSessionId',
+    cieEntryAssignmentId: 'cieEntryAssignmentId',
+    cieSyllabusCodeSnapshot: 'cieSyllabusCodeSnapshot',
+    cieOptionCodeSnapshot: 'cieOptionCodeSnapshot',
+    cieComponentListSnapshot: 'cieComponentListSnapshot',
     examBoardSnapshot: 'examBoardSnapshot',
     qualificationSnapshot: 'qualificationSnapshot',
     subjectSnapshot: 'subjectSnapshot',
@@ -85945,6 +86387,9 @@ export namespace Prisma {
     studentId: 'studentId',
     registrationId: 'registrationId',
     examSessionId: 'examSessionId',
+    cieEntryAssignmentId: 'cieEntryAssignmentId',
+    cieSyllabusCodeSnapshot: 'cieSyllabusCodeSnapshot',
+    cieOptionCodeSnapshot: 'cieOptionCodeSnapshot',
     paperCodeSnapshot: 'paperCodeSnapshot',
     subjectSnapshot: 'subjectSnapshot',
     feeStageCode: 'feeStageCode',
@@ -86509,6 +86954,7 @@ export namespace Prisma {
     subjectId: 'subjectId',
     syllabusCode: 'syllabusCode',
     optionCode: 'optionCode',
+    feeStageId: 'feeStageId',
     confirmedByUserId: 'confirmedByUserId',
     rejectedReason: 'rejectedReason'
   };
@@ -86849,6 +87295,9 @@ export namespace Prisma {
     subjectId: 'subjectId',
     paperId: 'paperId',
     examSessionId: 'examSessionId',
+    cieSyllabusCode: 'cieSyllabusCode',
+    cieOptionCode: 'cieOptionCode',
+    cieSyllabusOptionId: 'cieSyllabusOptionId',
     createdByUserId: 'createdByUserId'
   };
 
@@ -86923,6 +87372,10 @@ export namespace Prisma {
     feeScheduleId: 'feeScheduleId',
     serviceNameSnapshot: 'serviceNameSnapshot',
     examSessionId: 'examSessionId',
+    cieEntryAssignmentId: 'cieEntryAssignmentId',
+    cieSyllabusCodeSnapshot: 'cieSyllabusCodeSnapshot',
+    cieOptionCodeSnapshot: 'cieOptionCodeSnapshot',
+    cieComponentListSnapshot: 'cieComponentListSnapshot',
     examBoardSnapshot: 'examBoardSnapshot',
     qualificationSnapshot: 'qualificationSnapshot',
     subjectSnapshot: 'subjectSnapshot',
@@ -86941,6 +87394,9 @@ export namespace Prisma {
     studentId: 'studentId',
     registrationId: 'registrationId',
     examSessionId: 'examSessionId',
+    cieEntryAssignmentId: 'cieEntryAssignmentId',
+    cieSyllabusCodeSnapshot: 'cieSyllabusCodeSnapshot',
+    cieOptionCodeSnapshot: 'cieOptionCodeSnapshot',
     paperCodeSnapshot: 'paperCodeSnapshot',
     subjectSnapshot: 'subjectSnapshot',
     policyNotes: 'policyNotes',
@@ -87323,6 +87779,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'FeeEntryType'
+   */
+  export type EnumFeeEntryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FeeEntryType'>
+    
+
+
+  /**
    * Reference to a field of type 'RegistrationStatus'
    */
   export type EnumRegistrationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RegistrationStatus'>
@@ -87340,13 +87803,6 @@ export namespace Prisma {
    * Reference to a field of type 'CieCarryForwardVerificationStatus'
    */
   export type EnumCieCarryForwardVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CieCarryForwardVerificationStatus'>
-    
-
-
-  /**
-   * Reference to a field of type 'FeeEntryType'
-   */
-  export type EnumFeeEntryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FeeEntryType'>
     
 
 
@@ -89671,6 +90127,7 @@ export namespace Prisma {
     examBoard?: XOR<ExamBoardScalarRelationFilter, ExamBoardWhereInput>
     examSeries?: XOR<ExamSeriesScalarRelationFilter, ExamSeriesWhereInput>
     subject?: XOR<SubjectNullableScalarRelationFilter, SubjectWhereInput> | null
+    feeRules?: FeeRuleListRelationFilter
   }
 
   export type CieSyllabusOptionOrderByWithRelationInput = {
@@ -89695,6 +90152,7 @@ export namespace Prisma {
     examBoard?: ExamBoardOrderByWithRelationInput
     examSeries?: ExamSeriesOrderByWithRelationInput
     subject?: SubjectOrderByWithRelationInput
+    feeRules?: FeeRuleOrderByRelationAggregateInput
     _relevance?: CieSyllabusOptionOrderByRelevanceInput
   }
 
@@ -89724,6 +90182,7 @@ export namespace Prisma {
     examBoard?: XOR<ExamBoardScalarRelationFilter, ExamBoardWhereInput>
     examSeries?: XOR<ExamSeriesScalarRelationFilter, ExamSeriesWhereInput>
     subject?: XOR<SubjectNullableScalarRelationFilter, SubjectWhereInput> | null
+    feeRules?: FeeRuleListRelationFilter
   }, "id" | "examSeriesId_syllabusCode_optionCode">
 
   export type CieSyllabusOptionOrderByWithAggregationInput = {
@@ -89789,6 +90248,9 @@ export namespace Prisma {
     syllabusCode?: StringFilter<"CieEntryAssignment"> | string
     optionCode?: StringFilter<"CieEntryAssignment"> | string
     cashInRequested?: BoolFilter<"CieEntryAssignment"> | boolean
+    entryType?: EnumFeeEntryTypeFilter<"CieEntryAssignment"> | $Enums.FeeEntryType
+    feeStageId?: StringNullableFilter<"CieEntryAssignment"> | string | null
+    lockedAt?: DateTimeNullableFilter<"CieEntryAssignment"> | Date | string | null
     status?: EnumRegistrationStatusFilter<"CieEntryAssignment"> | $Enums.RegistrationStatus
     confirmedByUserId?: StringNullableFilter<"CieEntryAssignment"> | string | null
     confirmedAt?: DateTimeNullableFilter<"CieEntryAssignment"> | Date | string | null
@@ -89800,8 +90262,11 @@ export namespace Prisma {
     candidate?: XOR<CandidateScalarRelationFilter, CandidateWhereInput>
     student?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     subject?: XOR<SubjectScalarRelationFilter, SubjectWhereInput>
+    feeStage?: XOR<RegistrationFeeStageNullableScalarRelationFilter, RegistrationFeeStageWhereInput> | null
     confirmedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     carryForwardRecords?: CieStudentCarryForwardRecordListRelationFilter
+    feeStatementItems?: FeeStatementItemListRelationFilter
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundListRelationFilter
   }
 
   export type CieEntryAssignmentOrderByWithRelationInput = {
@@ -89814,6 +90279,9 @@ export namespace Prisma {
     syllabusCode?: SortOrder
     optionCode?: SortOrder
     cashInRequested?: SortOrder
+    entryType?: SortOrder
+    feeStageId?: SortOrderInput | SortOrder
+    lockedAt?: SortOrderInput | SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrderInput | SortOrder
     confirmedAt?: SortOrderInput | SortOrder
@@ -89825,8 +90293,11 @@ export namespace Prisma {
     candidate?: CandidateOrderByWithRelationInput
     student?: UserOrderByWithRelationInput
     subject?: SubjectOrderByWithRelationInput
+    feeStage?: RegistrationFeeStageOrderByWithRelationInput
     confirmedBy?: UserOrderByWithRelationInput
     carryForwardRecords?: CieStudentCarryForwardRecordOrderByRelationAggregateInput
+    feeStatementItems?: FeeStatementItemOrderByRelationAggregateInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundOrderByRelationAggregateInput
     _relevance?: CieEntryAssignmentOrderByRelevanceInput
   }
 
@@ -89844,6 +90315,9 @@ export namespace Prisma {
     syllabusCode?: StringFilter<"CieEntryAssignment"> | string
     optionCode?: StringFilter<"CieEntryAssignment"> | string
     cashInRequested?: BoolFilter<"CieEntryAssignment"> | boolean
+    entryType?: EnumFeeEntryTypeFilter<"CieEntryAssignment"> | $Enums.FeeEntryType
+    feeStageId?: StringNullableFilter<"CieEntryAssignment"> | string | null
+    lockedAt?: DateTimeNullableFilter<"CieEntryAssignment"> | Date | string | null
     status?: EnumRegistrationStatusFilter<"CieEntryAssignment"> | $Enums.RegistrationStatus
     confirmedByUserId?: StringNullableFilter<"CieEntryAssignment"> | string | null
     confirmedAt?: DateTimeNullableFilter<"CieEntryAssignment"> | Date | string | null
@@ -89855,8 +90329,11 @@ export namespace Prisma {
     candidate?: XOR<CandidateScalarRelationFilter, CandidateWhereInput>
     student?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     subject?: XOR<SubjectScalarRelationFilter, SubjectWhereInput>
+    feeStage?: XOR<RegistrationFeeStageNullableScalarRelationFilter, RegistrationFeeStageWhereInput> | null
     confirmedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     carryForwardRecords?: CieStudentCarryForwardRecordListRelationFilter
+    feeStatementItems?: FeeStatementItemListRelationFilter
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundListRelationFilter
   }, "id" | "candidateId_registrationWindowId_syllabusCode">
 
   export type CieEntryAssignmentOrderByWithAggregationInput = {
@@ -89869,6 +90346,9 @@ export namespace Prisma {
     syllabusCode?: SortOrder
     optionCode?: SortOrder
     cashInRequested?: SortOrder
+    entryType?: SortOrder
+    feeStageId?: SortOrderInput | SortOrder
+    lockedAt?: SortOrderInput | SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrderInput | SortOrder
     confirmedAt?: SortOrderInput | SortOrder
@@ -89893,6 +90373,9 @@ export namespace Prisma {
     syllabusCode?: StringWithAggregatesFilter<"CieEntryAssignment"> | string
     optionCode?: StringWithAggregatesFilter<"CieEntryAssignment"> | string
     cashInRequested?: BoolWithAggregatesFilter<"CieEntryAssignment"> | boolean
+    entryType?: EnumFeeEntryTypeWithAggregatesFilter<"CieEntryAssignment"> | $Enums.FeeEntryType
+    feeStageId?: StringNullableWithAggregatesFilter<"CieEntryAssignment"> | string | null
+    lockedAt?: DateTimeNullableWithAggregatesFilter<"CieEntryAssignment"> | Date | string | null
     status?: EnumRegistrationStatusWithAggregatesFilter<"CieEntryAssignment"> | $Enums.RegistrationStatus
     confirmedByUserId?: StringNullableWithAggregatesFilter<"CieEntryAssignment"> | string | null
     confirmedAt?: DateTimeNullableWithAggregatesFilter<"CieEntryAssignment"> | Date | string | null
@@ -90068,6 +90551,7 @@ export namespace Prisma {
     registrationWindow?: XOR<RegistrationWindowScalarRelationFilter, RegistrationWindowWhereInput>
     workspaces?: RegistrationWorkspaceListRelationFilter
     registrations?: StudentExamRegistrationListRelationFilter
+    cieEntryAssignments?: CieEntryAssignmentListRelationFilter
     auditLogs?: RegistrationAuditLogListRelationFilter
   }
 
@@ -90090,6 +90574,7 @@ export namespace Prisma {
     registrationWindow?: RegistrationWindowOrderByWithRelationInput
     workspaces?: RegistrationWorkspaceOrderByRelationAggregateInput
     registrations?: StudentExamRegistrationOrderByRelationAggregateInput
+    cieEntryAssignments?: CieEntryAssignmentOrderByRelationAggregateInput
     auditLogs?: RegistrationAuditLogOrderByRelationAggregateInput
     _relevance?: RegistrationFeeStageOrderByRelevanceInput
   }
@@ -90117,6 +90602,7 @@ export namespace Prisma {
     registrationWindow?: XOR<RegistrationWindowScalarRelationFilter, RegistrationWindowWhereInput>
     workspaces?: RegistrationWorkspaceListRelationFilter
     registrations?: StudentExamRegistrationListRelationFilter
+    cieEntryAssignments?: CieEntryAssignmentListRelationFilter
     auditLogs?: RegistrationAuditLogListRelationFilter
   }, "id" | "registrationWindowId_stageCode">
 
@@ -92695,6 +93181,9 @@ export namespace Prisma {
     subjectId?: StringNullableFilter<"FeeRule"> | string | null
     paperId?: StringNullableFilter<"FeeRule"> | string | null
     examSessionId?: StringNullableFilter<"FeeRule"> | string | null
+    cieSyllabusCode?: StringNullableFilter<"FeeRule"> | string | null
+    cieOptionCode?: StringNullableFilter<"FeeRule"> | string | null
+    cieSyllabusOptionId?: StringNullableFilter<"FeeRule"> | string | null
     entryType?: EnumFeeEntryTypeFilter<"FeeRule"> | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFilter<"FeeRule"> | $Enums.FeeCurrency
     costAmount?: DecimalFilter<"FeeRule"> | Decimal | DecimalJsLike | number | string
@@ -92714,6 +93203,7 @@ export namespace Prisma {
     subject?: XOR<SubjectNullableScalarRelationFilter, SubjectWhereInput> | null
     paper?: XOR<PaperNullableScalarRelationFilter, PaperWhereInput> | null
     examSession?: XOR<ExamSessionNullableScalarRelationFilter, ExamSessionWhereInput> | null
+    cieSyllabusOption?: XOR<CieSyllabusOptionNullableScalarRelationFilter, CieSyllabusOptionWhereInput> | null
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }
 
@@ -92726,6 +93216,9 @@ export namespace Prisma {
     subjectId?: SortOrderInput | SortOrder
     paperId?: SortOrderInput | SortOrder
     examSessionId?: SortOrderInput | SortOrder
+    cieSyllabusCode?: SortOrderInput | SortOrder
+    cieOptionCode?: SortOrderInput | SortOrder
+    cieSyllabusOptionId?: SortOrderInput | SortOrder
     entryType?: SortOrder
     costCurrency?: SortOrder
     costAmount?: SortOrder
@@ -92745,6 +93238,7 @@ export namespace Prisma {
     subject?: SubjectOrderByWithRelationInput
     paper?: PaperOrderByWithRelationInput
     examSession?: ExamSessionOrderByWithRelationInput
+    cieSyllabusOption?: CieSyllabusOptionOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
     _relevance?: FeeRuleOrderByRelevanceInput
   }
@@ -92761,6 +93255,9 @@ export namespace Prisma {
     subjectId?: StringNullableFilter<"FeeRule"> | string | null
     paperId?: StringNullableFilter<"FeeRule"> | string | null
     examSessionId?: StringNullableFilter<"FeeRule"> | string | null
+    cieSyllabusCode?: StringNullableFilter<"FeeRule"> | string | null
+    cieOptionCode?: StringNullableFilter<"FeeRule"> | string | null
+    cieSyllabusOptionId?: StringNullableFilter<"FeeRule"> | string | null
     entryType?: EnumFeeEntryTypeFilter<"FeeRule"> | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFilter<"FeeRule"> | $Enums.FeeCurrency
     costAmount?: DecimalFilter<"FeeRule"> | Decimal | DecimalJsLike | number | string
@@ -92780,6 +93277,7 @@ export namespace Prisma {
     subject?: XOR<SubjectNullableScalarRelationFilter, SubjectWhereInput> | null
     paper?: XOR<PaperNullableScalarRelationFilter, PaperWhereInput> | null
     examSession?: XOR<ExamSessionNullableScalarRelationFilter, ExamSessionWhereInput> | null
+    cieSyllabusOption?: XOR<CieSyllabusOptionNullableScalarRelationFilter, CieSyllabusOptionWhereInput> | null
     createdBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
   }, "id">
 
@@ -92792,6 +93290,9 @@ export namespace Prisma {
     subjectId?: SortOrderInput | SortOrder
     paperId?: SortOrderInput | SortOrder
     examSessionId?: SortOrderInput | SortOrder
+    cieSyllabusCode?: SortOrderInput | SortOrder
+    cieOptionCode?: SortOrderInput | SortOrder
+    cieSyllabusOptionId?: SortOrderInput | SortOrder
     entryType?: SortOrder
     costCurrency?: SortOrder
     costAmount?: SortOrder
@@ -92823,6 +93324,9 @@ export namespace Prisma {
     subjectId?: StringNullableWithAggregatesFilter<"FeeRule"> | string | null
     paperId?: StringNullableWithAggregatesFilter<"FeeRule"> | string | null
     examSessionId?: StringNullableWithAggregatesFilter<"FeeRule"> | string | null
+    cieSyllabusCode?: StringNullableWithAggregatesFilter<"FeeRule"> | string | null
+    cieOptionCode?: StringNullableWithAggregatesFilter<"FeeRule"> | string | null
+    cieSyllabusOptionId?: StringNullableWithAggregatesFilter<"FeeRule"> | string | null
     entryType?: EnumFeeEntryTypeWithAggregatesFilter<"FeeRule"> | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyWithAggregatesFilter<"FeeRule"> | $Enums.FeeCurrency
     costAmount?: DecimalWithAggregatesFilter<"FeeRule"> | Decimal | DecimalJsLike | number | string
@@ -93430,6 +93934,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: IntNullableFilter<"FeeStatementItem"> | number | null
     serviceNameSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
     examSessionId?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieEntryAssignmentId?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieSyllabusCodeSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieOptionCodeSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieComponentListSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
     examBoardSnapshot?: StringFilter<"FeeStatementItem"> | string
     qualificationSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
     subjectSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
@@ -93453,6 +93961,7 @@ export namespace Prisma {
     feeStatement?: XOR<FeeStatementScalarRelationFilter, FeeStatementWhereInput>
     feeSchedule?: XOR<FeeScheduleNullableScalarRelationFilter, FeeScheduleWhereInput> | null
     examSession?: XOR<ExamSessionNullableScalarRelationFilter, ExamSessionWhereInput> | null
+    cieEntryAssignment?: XOR<CieEntryAssignmentNullableScalarRelationFilter, CieEntryAssignmentWhereInput> | null
   }
 
   export type FeeStatementItemOrderByWithRelationInput = {
@@ -93463,6 +93972,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: SortOrderInput | SortOrder
     serviceNameSnapshot?: SortOrderInput | SortOrder
     examSessionId?: SortOrderInput | SortOrder
+    cieEntryAssignmentId?: SortOrderInput | SortOrder
+    cieSyllabusCodeSnapshot?: SortOrderInput | SortOrder
+    cieOptionCodeSnapshot?: SortOrderInput | SortOrder
+    cieComponentListSnapshot?: SortOrderInput | SortOrder
     examBoardSnapshot?: SortOrder
     qualificationSnapshot?: SortOrderInput | SortOrder
     subjectSnapshot?: SortOrderInput | SortOrder
@@ -93486,6 +93999,7 @@ export namespace Prisma {
     feeStatement?: FeeStatementOrderByWithRelationInput
     feeSchedule?: FeeScheduleOrderByWithRelationInput
     examSession?: ExamSessionOrderByWithRelationInput
+    cieEntryAssignment?: CieEntryAssignmentOrderByWithRelationInput
     _relevance?: FeeStatementItemOrderByRelevanceInput
   }
 
@@ -93500,6 +94014,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: IntNullableFilter<"FeeStatementItem"> | number | null
     serviceNameSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
     examSessionId?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieEntryAssignmentId?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieSyllabusCodeSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieOptionCodeSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieComponentListSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
     examBoardSnapshot?: StringFilter<"FeeStatementItem"> | string
     qualificationSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
     subjectSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
@@ -93523,6 +94041,7 @@ export namespace Prisma {
     feeStatement?: XOR<FeeStatementScalarRelationFilter, FeeStatementWhereInput>
     feeSchedule?: XOR<FeeScheduleNullableScalarRelationFilter, FeeScheduleWhereInput> | null
     examSession?: XOR<ExamSessionNullableScalarRelationFilter, ExamSessionWhereInput> | null
+    cieEntryAssignment?: XOR<CieEntryAssignmentNullableScalarRelationFilter, CieEntryAssignmentWhereInput> | null
   }, "id">
 
   export type FeeStatementItemOrderByWithAggregationInput = {
@@ -93533,6 +94052,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: SortOrderInput | SortOrder
     serviceNameSnapshot?: SortOrderInput | SortOrder
     examSessionId?: SortOrderInput | SortOrder
+    cieEntryAssignmentId?: SortOrderInput | SortOrder
+    cieSyllabusCodeSnapshot?: SortOrderInput | SortOrder
+    cieOptionCodeSnapshot?: SortOrderInput | SortOrder
+    cieComponentListSnapshot?: SortOrderInput | SortOrder
     examBoardSnapshot?: SortOrder
     qualificationSnapshot?: SortOrderInput | SortOrder
     subjectSnapshot?: SortOrderInput | SortOrder
@@ -93571,6 +94094,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: IntNullableWithAggregatesFilter<"FeeStatementItem"> | number | null
     serviceNameSnapshot?: StringNullableWithAggregatesFilter<"FeeStatementItem"> | string | null
     examSessionId?: StringNullableWithAggregatesFilter<"FeeStatementItem"> | string | null
+    cieEntryAssignmentId?: StringNullableWithAggregatesFilter<"FeeStatementItem"> | string | null
+    cieSyllabusCodeSnapshot?: StringNullableWithAggregatesFilter<"FeeStatementItem"> | string | null
+    cieOptionCodeSnapshot?: StringNullableWithAggregatesFilter<"FeeStatementItem"> | string | null
+    cieComponentListSnapshot?: StringNullableWithAggregatesFilter<"FeeStatementItem"> | string | null
     examBoardSnapshot?: StringWithAggregatesFilter<"FeeStatementItem"> | string
     qualificationSnapshot?: StringNullableWithAggregatesFilter<"FeeStatementItem"> | string | null
     subjectSnapshot?: StringNullableWithAggregatesFilter<"FeeStatementItem"> | string | null
@@ -93603,7 +94130,10 @@ export namespace Prisma {
     candidateId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
     studentId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
     registrationId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
-    examSessionId?: StringFilter<"OfflineWithdrawalRefund"> | string
+    examSessionId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
+    cieEntryAssignmentId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
+    cieSyllabusCodeSnapshot?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
+    cieOptionCodeSnapshot?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
     paperCodeSnapshot?: StringFilter<"OfflineWithdrawalRefund"> | string
     subjectSnapshot?: StringFilter<"OfflineWithdrawalRefund"> | string
     feeStageCode?: EnumFeeEntryTypeFilter<"OfflineWithdrawalRefund"> | $Enums.FeeEntryType
@@ -93627,7 +94157,8 @@ export namespace Prisma {
     registrationWorkspace?: XOR<RegistrationWorkspaceScalarRelationFilter, RegistrationWorkspaceWhereInput>
     registrationWindow?: XOR<RegistrationWindowScalarRelationFilter, RegistrationWindowWhereInput>
     candidate?: XOR<CandidateNullableScalarRelationFilter, CandidateWhereInput> | null
-    examSession?: XOR<ExamSessionScalarRelationFilter, ExamSessionWhereInput>
+    examSession?: XOR<ExamSessionNullableScalarRelationFilter, ExamSessionWhereInput> | null
+    cieEntryAssignment?: XOR<CieEntryAssignmentNullableScalarRelationFilter, CieEntryAssignmentWhereInput> | null
     createdByUser?: XOR<UserScalarRelationFilter, UserWhereInput>
     completedByUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     allocations?: FeeRefundAllocationListRelationFilter
@@ -93640,7 +94171,10 @@ export namespace Prisma {
     candidateId?: SortOrderInput | SortOrder
     studentId?: SortOrderInput | SortOrder
     registrationId?: SortOrderInput | SortOrder
-    examSessionId?: SortOrder
+    examSessionId?: SortOrderInput | SortOrder
+    cieEntryAssignmentId?: SortOrderInput | SortOrder
+    cieSyllabusCodeSnapshot?: SortOrderInput | SortOrder
+    cieOptionCodeSnapshot?: SortOrderInput | SortOrder
     paperCodeSnapshot?: SortOrder
     subjectSnapshot?: SortOrder
     feeStageCode?: SortOrder
@@ -93665,6 +94199,7 @@ export namespace Prisma {
     registrationWindow?: RegistrationWindowOrderByWithRelationInput
     candidate?: CandidateOrderByWithRelationInput
     examSession?: ExamSessionOrderByWithRelationInput
+    cieEntryAssignment?: CieEntryAssignmentOrderByWithRelationInput
     createdByUser?: UserOrderByWithRelationInput
     completedByUser?: UserOrderByWithRelationInput
     allocations?: FeeRefundAllocationOrderByRelationAggregateInput
@@ -93681,7 +94216,10 @@ export namespace Prisma {
     candidateId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
     studentId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
     registrationId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
-    examSessionId?: StringFilter<"OfflineWithdrawalRefund"> | string
+    examSessionId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
+    cieEntryAssignmentId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
+    cieSyllabusCodeSnapshot?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
+    cieOptionCodeSnapshot?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
     paperCodeSnapshot?: StringFilter<"OfflineWithdrawalRefund"> | string
     subjectSnapshot?: StringFilter<"OfflineWithdrawalRefund"> | string
     feeStageCode?: EnumFeeEntryTypeFilter<"OfflineWithdrawalRefund"> | $Enums.FeeEntryType
@@ -93705,7 +94243,8 @@ export namespace Prisma {
     registrationWorkspace?: XOR<RegistrationWorkspaceScalarRelationFilter, RegistrationWorkspaceWhereInput>
     registrationWindow?: XOR<RegistrationWindowScalarRelationFilter, RegistrationWindowWhereInput>
     candidate?: XOR<CandidateNullableScalarRelationFilter, CandidateWhereInput> | null
-    examSession?: XOR<ExamSessionScalarRelationFilter, ExamSessionWhereInput>
+    examSession?: XOR<ExamSessionNullableScalarRelationFilter, ExamSessionWhereInput> | null
+    cieEntryAssignment?: XOR<CieEntryAssignmentNullableScalarRelationFilter, CieEntryAssignmentWhereInput> | null
     createdByUser?: XOR<UserScalarRelationFilter, UserWhereInput>
     completedByUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     allocations?: FeeRefundAllocationListRelationFilter
@@ -93718,7 +94257,10 @@ export namespace Prisma {
     candidateId?: SortOrderInput | SortOrder
     studentId?: SortOrderInput | SortOrder
     registrationId?: SortOrderInput | SortOrder
-    examSessionId?: SortOrder
+    examSessionId?: SortOrderInput | SortOrder
+    cieEntryAssignmentId?: SortOrderInput | SortOrder
+    cieSyllabusCodeSnapshot?: SortOrderInput | SortOrder
+    cieOptionCodeSnapshot?: SortOrderInput | SortOrder
     paperCodeSnapshot?: SortOrder
     subjectSnapshot?: SortOrder
     feeStageCode?: SortOrder
@@ -93756,7 +94298,10 @@ export namespace Prisma {
     candidateId?: StringNullableWithAggregatesFilter<"OfflineWithdrawalRefund"> | string | null
     studentId?: StringNullableWithAggregatesFilter<"OfflineWithdrawalRefund"> | string | null
     registrationId?: StringNullableWithAggregatesFilter<"OfflineWithdrawalRefund"> | string | null
-    examSessionId?: StringWithAggregatesFilter<"OfflineWithdrawalRefund"> | string
+    examSessionId?: StringNullableWithAggregatesFilter<"OfflineWithdrawalRefund"> | string | null
+    cieEntryAssignmentId?: StringNullableWithAggregatesFilter<"OfflineWithdrawalRefund"> | string | null
+    cieSyllabusCodeSnapshot?: StringNullableWithAggregatesFilter<"OfflineWithdrawalRefund"> | string | null
+    cieOptionCodeSnapshot?: StringNullableWithAggregatesFilter<"OfflineWithdrawalRefund"> | string | null
     paperCodeSnapshot?: StringWithAggregatesFilter<"OfflineWithdrawalRefund"> | string
     subjectSnapshot?: StringWithAggregatesFilter<"OfflineWithdrawalRefund"> | string
     feeStageCode?: EnumFeeEntryTypeWithAggregatesFilter<"OfflineWithdrawalRefund"> | $Enums.FeeEntryType
@@ -97498,6 +98043,7 @@ export namespace Prisma {
     examBoard: ExamBoardCreateNestedOneWithoutCieSyllabusOptionsInput
     examSeries: ExamSeriesCreateNestedOneWithoutCieSyllabusOptionsInput
     subject?: SubjectCreateNestedOneWithoutCieSyllabusOptionsInput
+    feeRules?: FeeRuleCreateNestedManyWithoutCieSyllabusOptionInput
   }
 
   export type CieSyllabusOptionUncheckedCreateInput = {
@@ -97519,6 +98065,7 @@ export namespace Prisma {
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    feeRules?: FeeRuleUncheckedCreateNestedManyWithoutCieSyllabusOptionInput
   }
 
   export type CieSyllabusOptionUpdateInput = {
@@ -97540,6 +98087,7 @@ export namespace Prisma {
     examBoard?: ExamBoardUpdateOneRequiredWithoutCieSyllabusOptionsNestedInput
     examSeries?: ExamSeriesUpdateOneRequiredWithoutCieSyllabusOptionsNestedInput
     subject?: SubjectUpdateOneWithoutCieSyllabusOptionsNestedInput
+    feeRules?: FeeRuleUpdateManyWithoutCieSyllabusOptionNestedInput
   }
 
   export type CieSyllabusOptionUncheckedUpdateInput = {
@@ -97561,6 +98109,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    feeRules?: FeeRuleUncheckedUpdateManyWithoutCieSyllabusOptionNestedInput
   }
 
   export type CieSyllabusOptionCreateManyInput = {
@@ -97628,6 +98177,8 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -97638,8 +98189,11 @@ export namespace Prisma {
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
     carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateInput = {
@@ -97652,6 +98206,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -97659,6 +98216,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUpdateInput = {
@@ -97666,6 +98225,8 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97676,8 +98237,11 @@ export namespace Prisma {
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
     carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateInput = {
@@ -97690,6 +98254,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -97697,6 +98264,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentCreateManyInput = {
@@ -97709,6 +98278,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -97722,6 +98294,8 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97739,6 +98313,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -97908,6 +98485,7 @@ export namespace Prisma {
     registrationWindow: RegistrationWindowCreateNestedOneWithoutFeeStagesInput
     workspaces?: RegistrationWorkspaceCreateNestedManyWithoutFeeStageInput
     registrations?: StudentExamRegistrationCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutFeeStageInput
     auditLogs?: RegistrationAuditLogCreateNestedManyWithoutFeeStageInput
   }
 
@@ -97929,6 +98507,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     workspaces?: RegistrationWorkspaceUncheckedCreateNestedManyWithoutFeeStageInput
     registrations?: StudentExamRegistrationUncheckedCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutFeeStageInput
     auditLogs?: RegistrationAuditLogUncheckedCreateNestedManyWithoutFeeStageInput
   }
 
@@ -97950,6 +98529,7 @@ export namespace Prisma {
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutFeeStagesNestedInput
     workspaces?: RegistrationWorkspaceUpdateManyWithoutFeeStageNestedInput
     registrations?: StudentExamRegistrationUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutFeeStageNestedInput
     auditLogs?: RegistrationAuditLogUpdateManyWithoutFeeStageNestedInput
   }
 
@@ -97971,6 +98551,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     workspaces?: RegistrationWorkspaceUncheckedUpdateManyWithoutFeeStageNestedInput
     registrations?: StudentExamRegistrationUncheckedUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutFeeStageNestedInput
     auditLogs?: RegistrationAuditLogUncheckedUpdateManyWithoutFeeStageNestedInput
   }
 
@@ -100767,6 +101348,8 @@ export namespace Prisma {
 
   export type FeeRuleCreateInput = {
     id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -100785,6 +101368,7 @@ export namespace Prisma {
     subject?: SubjectCreateNestedOneWithoutFeeRulesInput
     paper?: PaperCreateNestedOneWithoutFeeRulesInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeRulesInput
+    cieSyllabusOption?: CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput
     createdBy?: UserCreateNestedOneWithoutFeeRulesCreatedInput
   }
 
@@ -100797,6 +101381,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -100813,6 +101400,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -100831,6 +101420,7 @@ export namespace Prisma {
     subject?: SubjectUpdateOneWithoutFeeRulesNestedInput
     paper?: PaperUpdateOneWithoutFeeRulesNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeRulesNestedInput
+    cieSyllabusOption?: CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput
     createdBy?: UserUpdateOneWithoutFeeRulesCreatedNestedInput
   }
 
@@ -100843,6 +101433,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -100866,6 +101459,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -100882,6 +101478,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -100904,6 +101502,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -101575,6 +102176,9 @@ export namespace Prisma {
     serviceType?: $Enums.FeeScheduleServiceType | null
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -101598,6 +102202,7 @@ export namespace Prisma {
     feeStatement: FeeStatementCreateNestedOneWithoutItemsInput
     feeSchedule?: FeeScheduleCreateNestedOneWithoutFeeStatementItemsInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeStatementItemsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutFeeStatementItemsInput
   }
 
   export type FeeStatementItemUncheckedCreateInput = {
@@ -101608,6 +102213,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
     examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -101635,6 +102244,9 @@ export namespace Prisma {
     serviceType?: NullableEnumFeeScheduleServiceTypeFieldUpdateOperationsInput | $Enums.FeeScheduleServiceType | null
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -101658,6 +102270,7 @@ export namespace Prisma {
     feeStatement?: FeeStatementUpdateOneRequiredWithoutItemsNestedInput
     feeSchedule?: FeeScheduleUpdateOneWithoutFeeStatementItemsNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeStatementItemsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutFeeStatementItemsNestedInput
   }
 
   export type FeeStatementItemUncheckedUpdateInput = {
@@ -101668,6 +102281,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -101698,6 +102315,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
     examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -101725,6 +102346,9 @@ export namespace Prisma {
     serviceType?: NullableEnumFeeScheduleServiceTypeFieldUpdateOperationsInput | $Enums.FeeScheduleServiceType | null
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -101755,6 +102379,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -101781,6 +102409,8 @@ export namespace Prisma {
     id?: string
     studentId?: string | null
     registrationId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -101802,7 +102432,8 @@ export namespace Prisma {
     registrationWorkspace: RegistrationWorkspaceCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     registrationWindow: RegistrationWindowCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     candidate?: CandidateCreateNestedOneWithoutOfflineWithdrawalRefundsInput
-    examSession: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    examSession?: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     createdByUser: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCreatedInput
     completedByUser?: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCompletedInput
     allocations?: FeeRefundAllocationCreateNestedManyWithoutOfflineWithdrawalRefundInput
@@ -101815,7 +102446,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -101843,6 +102477,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -101864,7 +102500,8 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     candidate?: CandidateUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
-    examSession?: ExamSessionUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
+    examSession?: ExamSessionUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
     createdByUser?: UserUpdateOneRequiredWithoutOfflineWithdrawalRefundsCreatedNestedInput
     completedByUser?: UserUpdateOneWithoutOfflineWithdrawalRefundsCompletedNestedInput
     allocations?: FeeRefundAllocationUpdateManyWithoutOfflineWithdrawalRefundNestedInput
@@ -101877,7 +102514,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -101908,7 +102548,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -101935,6 +102578,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -101962,7 +102607,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -105676,6 +106324,13 @@ export namespace Prisma {
     _max?: NestedJsonFilter<$PrismaModel>
   }
 
+  export type EnumFeeEntryTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.FeeEntryType | EnumFeeEntryTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.FeeEntryType[]
+    notIn?: $Enums.FeeEntryType[]
+    not?: NestedEnumFeeEntryTypeFilter<$PrismaModel> | $Enums.FeeEntryType
+  }
+
   export type EnumRegistrationStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.RegistrationStatus | EnumRegistrationStatusFieldRefInput<$PrismaModel>
     in?: $Enums.RegistrationStatus[]
@@ -105686,6 +106341,21 @@ export namespace Prisma {
   export type RegistrationWorkspaceNullableScalarRelationFilter = {
     is?: RegistrationWorkspaceWhereInput | null
     isNot?: RegistrationWorkspaceWhereInput | null
+  }
+
+  export type RegistrationFeeStageNullableScalarRelationFilter = {
+    is?: RegistrationFeeStageWhereInput | null
+    isNot?: RegistrationFeeStageWhereInput | null
+  }
+
+  export type FeeStatementItemListRelationFilter = {
+    every?: FeeStatementItemWhereInput
+    some?: FeeStatementItemWhereInput
+    none?: FeeStatementItemWhereInput
+  }
+
+  export type FeeStatementItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type CieEntryAssignmentOrderByRelevanceInput = {
@@ -105710,6 +106380,9 @@ export namespace Prisma {
     syllabusCode?: SortOrder
     optionCode?: SortOrder
     cashInRequested?: SortOrder
+    entryType?: SortOrder
+    feeStageId?: SortOrder
+    lockedAt?: SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrder
     confirmedAt?: SortOrder
@@ -105728,6 +106401,9 @@ export namespace Prisma {
     syllabusCode?: SortOrder
     optionCode?: SortOrder
     cashInRequested?: SortOrder
+    entryType?: SortOrder
+    feeStageId?: SortOrder
+    lockedAt?: SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrder
     confirmedAt?: SortOrder
@@ -105746,12 +106422,25 @@ export namespace Prisma {
     syllabusCode?: SortOrder
     optionCode?: SortOrder
     cashInRequested?: SortOrder
+    entryType?: SortOrder
+    feeStageId?: SortOrder
+    lockedAt?: SortOrder
     status?: SortOrder
     confirmedByUserId?: SortOrder
     confirmedAt?: SortOrder
     rejectedReason?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type EnumFeeEntryTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FeeEntryType | EnumFeeEntryTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.FeeEntryType[]
+    notIn?: $Enums.FeeEntryType[]
+    not?: NestedEnumFeeEntryTypeWithAggregatesFilter<$PrismaModel> | $Enums.FeeEntryType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumFeeEntryTypeFilter<$PrismaModel>
+    _max?: NestedEnumFeeEntryTypeFilter<$PrismaModel>
   }
 
   export type EnumRegistrationStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -105890,13 +106579,6 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
-  export type EnumFeeEntryTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.FeeEntryType | EnumFeeEntryTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.FeeEntryType[]
-    notIn?: $Enums.FeeEntryType[]
-    not?: NestedEnumFeeEntryTypeFilter<$PrismaModel> | $Enums.FeeEntryType
-  }
-
   export type EnumWithdrawalRefundBasisFilter<$PrismaModel = never> = {
     equals?: $Enums.WithdrawalRefundBasis | EnumWithdrawalRefundBasisFieldRefInput<$PrismaModel>
     in?: $Enums.WithdrawalRefundBasis[]
@@ -105979,16 +106661,6 @@ export namespace Prisma {
     withdrawalRefundPercent?: SortOrder
   }
 
-  export type EnumFeeEntryTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.FeeEntryType | EnumFeeEntryTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.FeeEntryType[]
-    notIn?: $Enums.FeeEntryType[]
-    not?: NestedEnumFeeEntryTypeWithAggregatesFilter<$PrismaModel> | $Enums.FeeEntryType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumFeeEntryTypeFilter<$PrismaModel>
-    _max?: NestedEnumFeeEntryTypeFilter<$PrismaModel>
-  }
-
   export type EnumWithdrawalRefundBasisWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.WithdrawalRefundBasis | EnumWithdrawalRefundBasisFieldRefInput<$PrismaModel>
     in?: $Enums.WithdrawalRefundBasis[]
@@ -106025,11 +106697,6 @@ export namespace Prisma {
     in?: $Enums.RegistrationType[]
     notIn?: $Enums.RegistrationType[]
     not?: NestedEnumRegistrationTypeFilter<$PrismaModel> | $Enums.RegistrationType
-  }
-
-  export type RegistrationFeeStageNullableScalarRelationFilter = {
-    is?: RegistrationFeeStageWhereInput | null
-    isNot?: RegistrationFeeStageWhereInput | null
   }
 
   export type RegistrationWorkspaceOrderByRelevanceInput = {
@@ -107477,16 +108144,6 @@ export namespace Prisma {
     year?: SortOrder
   }
 
-  export type FeeStatementItemListRelationFilter = {
-    every?: FeeStatementItemWhereInput
-    some?: FeeStatementItemWhereInput
-    none?: FeeStatementItemWhereInput
-  }
-
-  export type FeeStatementItemOrderByRelationAggregateInput = {
-    _count?: SortOrder
-  }
-
   export type ExamSessionOrderByRelevanceInput = {
     fields: ExamSessionOrderByRelevanceFieldEnum | ExamSessionOrderByRelevanceFieldEnum[]
     sort: SortOrder
@@ -107799,6 +108456,11 @@ export namespace Prisma {
     not?: NestedEnumFeeMarkupTypeFilter<$PrismaModel> | $Enums.FeeMarkupType
   }
 
+  export type CieSyllabusOptionNullableScalarRelationFilter = {
+    is?: CieSyllabusOptionWhereInput | null
+    isNot?: CieSyllabusOptionWhereInput | null
+  }
+
   export type FeeRuleOrderByRelevanceInput = {
     fields: FeeRuleOrderByRelevanceFieldEnum | FeeRuleOrderByRelevanceFieldEnum[]
     sort: SortOrder
@@ -107814,6 +108476,9 @@ export namespace Prisma {
     subjectId?: SortOrder
     paperId?: SortOrder
     examSessionId?: SortOrder
+    cieSyllabusCode?: SortOrder
+    cieOptionCode?: SortOrder
+    cieSyllabusOptionId?: SortOrder
     entryType?: SortOrder
     costCurrency?: SortOrder
     costAmount?: SortOrder
@@ -107844,6 +108509,9 @@ export namespace Prisma {
     subjectId?: SortOrder
     paperId?: SortOrder
     examSessionId?: SortOrder
+    cieSyllabusCode?: SortOrder
+    cieOptionCode?: SortOrder
+    cieSyllabusOptionId?: SortOrder
     entryType?: SortOrder
     costCurrency?: SortOrder
     costAmount?: SortOrder
@@ -107867,6 +108535,9 @@ export namespace Prisma {
     subjectId?: SortOrder
     paperId?: SortOrder
     examSessionId?: SortOrder
+    cieSyllabusCode?: SortOrder
+    cieOptionCode?: SortOrder
+    cieSyllabusOptionId?: SortOrder
     entryType?: SortOrder
     costCurrency?: SortOrder
     costAmount?: SortOrder
@@ -108429,6 +109100,11 @@ export namespace Prisma {
     isNot?: FeeScheduleWhereInput | null
   }
 
+  export type CieEntryAssignmentNullableScalarRelationFilter = {
+    is?: CieEntryAssignmentWhereInput | null
+    isNot?: CieEntryAssignmentWhereInput | null
+  }
+
   export type FeeStatementItemOrderByRelevanceInput = {
     fields: FeeStatementItemOrderByRelevanceFieldEnum | FeeStatementItemOrderByRelevanceFieldEnum[]
     sort: SortOrder
@@ -108443,6 +109119,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: SortOrder
     serviceNameSnapshot?: SortOrder
     examSessionId?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    cieSyllabusCodeSnapshot?: SortOrder
+    cieOptionCodeSnapshot?: SortOrder
+    cieComponentListSnapshot?: SortOrder
     examBoardSnapshot?: SortOrder
     qualificationSnapshot?: SortOrder
     subjectSnapshot?: SortOrder
@@ -108486,6 +109166,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: SortOrder
     serviceNameSnapshot?: SortOrder
     examSessionId?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    cieSyllabusCodeSnapshot?: SortOrder
+    cieOptionCodeSnapshot?: SortOrder
+    cieComponentListSnapshot?: SortOrder
     examBoardSnapshot?: SortOrder
     qualificationSnapshot?: SortOrder
     subjectSnapshot?: SortOrder
@@ -108516,6 +109200,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: SortOrder
     serviceNameSnapshot?: SortOrder
     examSessionId?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    cieSyllabusCodeSnapshot?: SortOrder
+    cieOptionCodeSnapshot?: SortOrder
+    cieComponentListSnapshot?: SortOrder
     examBoardSnapshot?: SortOrder
     qualificationSnapshot?: SortOrder
     subjectSnapshot?: SortOrder
@@ -108612,6 +109300,9 @@ export namespace Prisma {
     studentId?: SortOrder
     registrationId?: SortOrder
     examSessionId?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    cieSyllabusCodeSnapshot?: SortOrder
+    cieOptionCodeSnapshot?: SortOrder
     paperCodeSnapshot?: SortOrder
     subjectSnapshot?: SortOrder
     feeStageCode?: SortOrder
@@ -108652,6 +109343,9 @@ export namespace Prisma {
     studentId?: SortOrder
     registrationId?: SortOrder
     examSessionId?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    cieSyllabusCodeSnapshot?: SortOrder
+    cieOptionCodeSnapshot?: SortOrder
     paperCodeSnapshot?: SortOrder
     subjectSnapshot?: SortOrder
     feeStageCode?: SortOrder
@@ -108682,6 +109376,9 @@ export namespace Prisma {
     studentId?: SortOrder
     registrationId?: SortOrder
     examSessionId?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    cieSyllabusCodeSnapshot?: SortOrder
+    cieOptionCodeSnapshot?: SortOrder
     paperCodeSnapshot?: SortOrder
     subjectSnapshot?: SortOrder
     feeStageCode?: SortOrder
@@ -114271,6 +114968,20 @@ export namespace Prisma {
     connect?: SubjectWhereUniqueInput
   }
 
+  export type FeeRuleCreateNestedManyWithoutCieSyllabusOptionInput = {
+    create?: XOR<FeeRuleCreateWithoutCieSyllabusOptionInput, FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput> | FeeRuleCreateWithoutCieSyllabusOptionInput[] | FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput[]
+    connectOrCreate?: FeeRuleCreateOrConnectWithoutCieSyllabusOptionInput | FeeRuleCreateOrConnectWithoutCieSyllabusOptionInput[]
+    createMany?: FeeRuleCreateManyCieSyllabusOptionInputEnvelope
+    connect?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+  }
+
+  export type FeeRuleUncheckedCreateNestedManyWithoutCieSyllabusOptionInput = {
+    create?: XOR<FeeRuleCreateWithoutCieSyllabusOptionInput, FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput> | FeeRuleCreateWithoutCieSyllabusOptionInput[] | FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput[]
+    connectOrCreate?: FeeRuleCreateOrConnectWithoutCieSyllabusOptionInput | FeeRuleCreateOrConnectWithoutCieSyllabusOptionInput[]
+    createMany?: FeeRuleCreateManyCieSyllabusOptionInputEnvelope
+    connect?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+  }
+
   export type ExamBoardUpdateOneRequiredWithoutCieSyllabusOptionsNestedInput = {
     create?: XOR<ExamBoardCreateWithoutCieSyllabusOptionsInput, ExamBoardUncheckedCreateWithoutCieSyllabusOptionsInput>
     connectOrCreate?: ExamBoardCreateOrConnectWithoutCieSyllabusOptionsInput
@@ -114295,6 +115006,34 @@ export namespace Prisma {
     delete?: SubjectWhereInput | boolean
     connect?: SubjectWhereUniqueInput
     update?: XOR<XOR<SubjectUpdateToOneWithWhereWithoutCieSyllabusOptionsInput, SubjectUpdateWithoutCieSyllabusOptionsInput>, SubjectUncheckedUpdateWithoutCieSyllabusOptionsInput>
+  }
+
+  export type FeeRuleUpdateManyWithoutCieSyllabusOptionNestedInput = {
+    create?: XOR<FeeRuleCreateWithoutCieSyllabusOptionInput, FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput> | FeeRuleCreateWithoutCieSyllabusOptionInput[] | FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput[]
+    connectOrCreate?: FeeRuleCreateOrConnectWithoutCieSyllabusOptionInput | FeeRuleCreateOrConnectWithoutCieSyllabusOptionInput[]
+    upsert?: FeeRuleUpsertWithWhereUniqueWithoutCieSyllabusOptionInput | FeeRuleUpsertWithWhereUniqueWithoutCieSyllabusOptionInput[]
+    createMany?: FeeRuleCreateManyCieSyllabusOptionInputEnvelope
+    set?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+    disconnect?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+    delete?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+    connect?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+    update?: FeeRuleUpdateWithWhereUniqueWithoutCieSyllabusOptionInput | FeeRuleUpdateWithWhereUniqueWithoutCieSyllabusOptionInput[]
+    updateMany?: FeeRuleUpdateManyWithWhereWithoutCieSyllabusOptionInput | FeeRuleUpdateManyWithWhereWithoutCieSyllabusOptionInput[]
+    deleteMany?: FeeRuleScalarWhereInput | FeeRuleScalarWhereInput[]
+  }
+
+  export type FeeRuleUncheckedUpdateManyWithoutCieSyllabusOptionNestedInput = {
+    create?: XOR<FeeRuleCreateWithoutCieSyllabusOptionInput, FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput> | FeeRuleCreateWithoutCieSyllabusOptionInput[] | FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput[]
+    connectOrCreate?: FeeRuleCreateOrConnectWithoutCieSyllabusOptionInput | FeeRuleCreateOrConnectWithoutCieSyllabusOptionInput[]
+    upsert?: FeeRuleUpsertWithWhereUniqueWithoutCieSyllabusOptionInput | FeeRuleUpsertWithWhereUniqueWithoutCieSyllabusOptionInput[]
+    createMany?: FeeRuleCreateManyCieSyllabusOptionInputEnvelope
+    set?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+    disconnect?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+    delete?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+    connect?: FeeRuleWhereUniqueInput | FeeRuleWhereUniqueInput[]
+    update?: FeeRuleUpdateWithWhereUniqueWithoutCieSyllabusOptionInput | FeeRuleUpdateWithWhereUniqueWithoutCieSyllabusOptionInput[]
+    updateMany?: FeeRuleUpdateManyWithWhereWithoutCieSyllabusOptionInput | FeeRuleUpdateManyWithWhereWithoutCieSyllabusOptionInput[]
+    deleteMany?: FeeRuleScalarWhereInput | FeeRuleScalarWhereInput[]
   }
 
   export type RegistrationWindowCreateNestedOneWithoutCieEntryAssignmentsInput = {
@@ -114327,6 +115066,12 @@ export namespace Prisma {
     connect?: SubjectWhereUniqueInput
   }
 
+  export type RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput = {
+    create?: XOR<RegistrationFeeStageCreateWithoutCieEntryAssignmentsInput, RegistrationFeeStageUncheckedCreateWithoutCieEntryAssignmentsInput>
+    connectOrCreate?: RegistrationFeeStageCreateOrConnectWithoutCieEntryAssignmentsInput
+    connect?: RegistrationFeeStageWhereUniqueInput
+  }
+
   export type UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput = {
     create?: XOR<UserCreateWithoutCieEntryAssignmentsConfirmedInput, UserUncheckedCreateWithoutCieEntryAssignmentsConfirmedInput>
     connectOrCreate?: UserCreateOrConnectWithoutCieEntryAssignmentsConfirmedInput
@@ -114340,11 +115085,43 @@ export namespace Prisma {
     connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
   }
 
+  export type FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput = {
+    create?: XOR<FeeStatementItemCreateWithoutCieEntryAssignmentInput, FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput> | FeeStatementItemCreateWithoutCieEntryAssignmentInput[] | FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: FeeStatementItemCreateOrConnectWithoutCieEntryAssignmentInput | FeeStatementItemCreateOrConnectWithoutCieEntryAssignmentInput[]
+    createMany?: FeeStatementItemCreateManyCieEntryAssignmentInputEnvelope
+    connect?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+  }
+
+  export type OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput = {
+    create?: XOR<OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput, OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput> | OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput[] | OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: OfflineWithdrawalRefundCreateOrConnectWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundCreateOrConnectWithoutCieEntryAssignmentInput[]
+    createMany?: OfflineWithdrawalRefundCreateManyCieEntryAssignmentInputEnvelope
+    connect?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+  }
+
   export type CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput = {
     create?: XOR<CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput> | CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput[]
     connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput[]
     createMany?: CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInputEnvelope
     connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+  }
+
+  export type FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput = {
+    create?: XOR<FeeStatementItemCreateWithoutCieEntryAssignmentInput, FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput> | FeeStatementItemCreateWithoutCieEntryAssignmentInput[] | FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: FeeStatementItemCreateOrConnectWithoutCieEntryAssignmentInput | FeeStatementItemCreateOrConnectWithoutCieEntryAssignmentInput[]
+    createMany?: FeeStatementItemCreateManyCieEntryAssignmentInputEnvelope
+    connect?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+  }
+
+  export type OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput = {
+    create?: XOR<OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput, OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput> | OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput[] | OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: OfflineWithdrawalRefundCreateOrConnectWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundCreateOrConnectWithoutCieEntryAssignmentInput[]
+    createMany?: OfflineWithdrawalRefundCreateManyCieEntryAssignmentInputEnvelope
+    connect?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+  }
+
+  export type EnumFeeEntryTypeFieldUpdateOperationsInput = {
+    set?: $Enums.FeeEntryType
   }
 
   export type EnumRegistrationStatusFieldUpdateOperationsInput = {
@@ -114395,6 +115172,16 @@ export namespace Prisma {
     update?: XOR<XOR<SubjectUpdateToOneWithWhereWithoutCieEntryAssignmentsInput, SubjectUpdateWithoutCieEntryAssignmentsInput>, SubjectUncheckedUpdateWithoutCieEntryAssignmentsInput>
   }
 
+  export type RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput = {
+    create?: XOR<RegistrationFeeStageCreateWithoutCieEntryAssignmentsInput, RegistrationFeeStageUncheckedCreateWithoutCieEntryAssignmentsInput>
+    connectOrCreate?: RegistrationFeeStageCreateOrConnectWithoutCieEntryAssignmentsInput
+    upsert?: RegistrationFeeStageUpsertWithoutCieEntryAssignmentsInput
+    disconnect?: RegistrationFeeStageWhereInput | boolean
+    delete?: RegistrationFeeStageWhereInput | boolean
+    connect?: RegistrationFeeStageWhereUniqueInput
+    update?: XOR<XOR<RegistrationFeeStageUpdateToOneWithWhereWithoutCieEntryAssignmentsInput, RegistrationFeeStageUpdateWithoutCieEntryAssignmentsInput>, RegistrationFeeStageUncheckedUpdateWithoutCieEntryAssignmentsInput>
+  }
+
   export type UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput = {
     create?: XOR<UserCreateWithoutCieEntryAssignmentsConfirmedInput, UserUncheckedCreateWithoutCieEntryAssignmentsConfirmedInput>
     connectOrCreate?: UserCreateOrConnectWithoutCieEntryAssignmentsConfirmedInput
@@ -114419,6 +115206,34 @@ export namespace Prisma {
     deleteMany?: CieStudentCarryForwardRecordScalarWhereInput | CieStudentCarryForwardRecordScalarWhereInput[]
   }
 
+  export type FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput = {
+    create?: XOR<FeeStatementItemCreateWithoutCieEntryAssignmentInput, FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput> | FeeStatementItemCreateWithoutCieEntryAssignmentInput[] | FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: FeeStatementItemCreateOrConnectWithoutCieEntryAssignmentInput | FeeStatementItemCreateOrConnectWithoutCieEntryAssignmentInput[]
+    upsert?: FeeStatementItemUpsertWithWhereUniqueWithoutCieEntryAssignmentInput | FeeStatementItemUpsertWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    createMany?: FeeStatementItemCreateManyCieEntryAssignmentInputEnvelope
+    set?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+    disconnect?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+    delete?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+    connect?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+    update?: FeeStatementItemUpdateWithWhereUniqueWithoutCieEntryAssignmentInput | FeeStatementItemUpdateWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    updateMany?: FeeStatementItemUpdateManyWithWhereWithoutCieEntryAssignmentInput | FeeStatementItemUpdateManyWithWhereWithoutCieEntryAssignmentInput[]
+    deleteMany?: FeeStatementItemScalarWhereInput | FeeStatementItemScalarWhereInput[]
+  }
+
+  export type OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput = {
+    create?: XOR<OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput, OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput> | OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput[] | OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: OfflineWithdrawalRefundCreateOrConnectWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundCreateOrConnectWithoutCieEntryAssignmentInput[]
+    upsert?: OfflineWithdrawalRefundUpsertWithWhereUniqueWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundUpsertWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    createMany?: OfflineWithdrawalRefundCreateManyCieEntryAssignmentInputEnvelope
+    set?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+    disconnect?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+    delete?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+    connect?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+    update?: OfflineWithdrawalRefundUpdateWithWhereUniqueWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundUpdateWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    updateMany?: OfflineWithdrawalRefundUpdateManyWithWhereWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundUpdateManyWithWhereWithoutCieEntryAssignmentInput[]
+    deleteMany?: OfflineWithdrawalRefundScalarWhereInput | OfflineWithdrawalRefundScalarWhereInput[]
+  }
+
   export type CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput = {
     create?: XOR<CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput> | CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput[]
     connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput[]
@@ -114431,6 +115246,34 @@ export namespace Prisma {
     update?: CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutCieEntryAssignmentInput[]
     updateMany?: CieStudentCarryForwardRecordUpdateManyWithWhereWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordUpdateManyWithWhereWithoutCieEntryAssignmentInput[]
     deleteMany?: CieStudentCarryForwardRecordScalarWhereInput | CieStudentCarryForwardRecordScalarWhereInput[]
+  }
+
+  export type FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput = {
+    create?: XOR<FeeStatementItemCreateWithoutCieEntryAssignmentInput, FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput> | FeeStatementItemCreateWithoutCieEntryAssignmentInput[] | FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: FeeStatementItemCreateOrConnectWithoutCieEntryAssignmentInput | FeeStatementItemCreateOrConnectWithoutCieEntryAssignmentInput[]
+    upsert?: FeeStatementItemUpsertWithWhereUniqueWithoutCieEntryAssignmentInput | FeeStatementItemUpsertWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    createMany?: FeeStatementItemCreateManyCieEntryAssignmentInputEnvelope
+    set?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+    disconnect?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+    delete?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+    connect?: FeeStatementItemWhereUniqueInput | FeeStatementItemWhereUniqueInput[]
+    update?: FeeStatementItemUpdateWithWhereUniqueWithoutCieEntryAssignmentInput | FeeStatementItemUpdateWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    updateMany?: FeeStatementItemUpdateManyWithWhereWithoutCieEntryAssignmentInput | FeeStatementItemUpdateManyWithWhereWithoutCieEntryAssignmentInput[]
+    deleteMany?: FeeStatementItemScalarWhereInput | FeeStatementItemScalarWhereInput[]
+  }
+
+  export type OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput = {
+    create?: XOR<OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput, OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput> | OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput[] | OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: OfflineWithdrawalRefundCreateOrConnectWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundCreateOrConnectWithoutCieEntryAssignmentInput[]
+    upsert?: OfflineWithdrawalRefundUpsertWithWhereUniqueWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundUpsertWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    createMany?: OfflineWithdrawalRefundCreateManyCieEntryAssignmentInputEnvelope
+    set?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+    disconnect?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+    delete?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+    connect?: OfflineWithdrawalRefundWhereUniqueInput | OfflineWithdrawalRefundWhereUniqueInput[]
+    update?: OfflineWithdrawalRefundUpdateWithWhereUniqueWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundUpdateWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    updateMany?: OfflineWithdrawalRefundUpdateManyWithWhereWithoutCieEntryAssignmentInput | OfflineWithdrawalRefundUpdateManyWithWhereWithoutCieEntryAssignmentInput[]
+    deleteMany?: OfflineWithdrawalRefundScalarWhereInput | OfflineWithdrawalRefundScalarWhereInput[]
   }
 
   export type CieEntryAssignmentCreateNestedOneWithoutCarryForwardRecordsInput = {
@@ -114519,6 +115362,13 @@ export namespace Prisma {
     connect?: StudentExamRegistrationWhereUniqueInput | StudentExamRegistrationWhereUniqueInput[]
   }
 
+  export type CieEntryAssignmentCreateNestedManyWithoutFeeStageInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutFeeStageInput, CieEntryAssignmentUncheckedCreateWithoutFeeStageInput> | CieEntryAssignmentCreateWithoutFeeStageInput[] | CieEntryAssignmentUncheckedCreateWithoutFeeStageInput[]
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutFeeStageInput | CieEntryAssignmentCreateOrConnectWithoutFeeStageInput[]
+    createMany?: CieEntryAssignmentCreateManyFeeStageInputEnvelope
+    connect?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+  }
+
   export type RegistrationAuditLogCreateNestedManyWithoutFeeStageInput = {
     create?: XOR<RegistrationAuditLogCreateWithoutFeeStageInput, RegistrationAuditLogUncheckedCreateWithoutFeeStageInput> | RegistrationAuditLogCreateWithoutFeeStageInput[] | RegistrationAuditLogUncheckedCreateWithoutFeeStageInput[]
     connectOrCreate?: RegistrationAuditLogCreateOrConnectWithoutFeeStageInput | RegistrationAuditLogCreateOrConnectWithoutFeeStageInput[]
@@ -114540,15 +115390,18 @@ export namespace Prisma {
     connect?: StudentExamRegistrationWhereUniqueInput | StudentExamRegistrationWhereUniqueInput[]
   }
 
+  export type CieEntryAssignmentUncheckedCreateNestedManyWithoutFeeStageInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutFeeStageInput, CieEntryAssignmentUncheckedCreateWithoutFeeStageInput> | CieEntryAssignmentCreateWithoutFeeStageInput[] | CieEntryAssignmentUncheckedCreateWithoutFeeStageInput[]
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutFeeStageInput | CieEntryAssignmentCreateOrConnectWithoutFeeStageInput[]
+    createMany?: CieEntryAssignmentCreateManyFeeStageInputEnvelope
+    connect?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+  }
+
   export type RegistrationAuditLogUncheckedCreateNestedManyWithoutFeeStageInput = {
     create?: XOR<RegistrationAuditLogCreateWithoutFeeStageInput, RegistrationAuditLogUncheckedCreateWithoutFeeStageInput> | RegistrationAuditLogCreateWithoutFeeStageInput[] | RegistrationAuditLogUncheckedCreateWithoutFeeStageInput[]
     connectOrCreate?: RegistrationAuditLogCreateOrConnectWithoutFeeStageInput | RegistrationAuditLogCreateOrConnectWithoutFeeStageInput[]
     createMany?: RegistrationAuditLogCreateManyFeeStageInputEnvelope
     connect?: RegistrationAuditLogWhereUniqueInput | RegistrationAuditLogWhereUniqueInput[]
-  }
-
-  export type EnumFeeEntryTypeFieldUpdateOperationsInput = {
-    set?: $Enums.FeeEntryType
   }
 
   export type EnumWithdrawalRefundBasisFieldUpdateOperationsInput = {
@@ -114591,6 +115444,20 @@ export namespace Prisma {
     deleteMany?: StudentExamRegistrationScalarWhereInput | StudentExamRegistrationScalarWhereInput[]
   }
 
+  export type CieEntryAssignmentUpdateManyWithoutFeeStageNestedInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutFeeStageInput, CieEntryAssignmentUncheckedCreateWithoutFeeStageInput> | CieEntryAssignmentCreateWithoutFeeStageInput[] | CieEntryAssignmentUncheckedCreateWithoutFeeStageInput[]
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutFeeStageInput | CieEntryAssignmentCreateOrConnectWithoutFeeStageInput[]
+    upsert?: CieEntryAssignmentUpsertWithWhereUniqueWithoutFeeStageInput | CieEntryAssignmentUpsertWithWhereUniqueWithoutFeeStageInput[]
+    createMany?: CieEntryAssignmentCreateManyFeeStageInputEnvelope
+    set?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+    disconnect?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+    delete?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+    connect?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+    update?: CieEntryAssignmentUpdateWithWhereUniqueWithoutFeeStageInput | CieEntryAssignmentUpdateWithWhereUniqueWithoutFeeStageInput[]
+    updateMany?: CieEntryAssignmentUpdateManyWithWhereWithoutFeeStageInput | CieEntryAssignmentUpdateManyWithWhereWithoutFeeStageInput[]
+    deleteMany?: CieEntryAssignmentScalarWhereInput | CieEntryAssignmentScalarWhereInput[]
+  }
+
   export type RegistrationAuditLogUpdateManyWithoutFeeStageNestedInput = {
     create?: XOR<RegistrationAuditLogCreateWithoutFeeStageInput, RegistrationAuditLogUncheckedCreateWithoutFeeStageInput> | RegistrationAuditLogCreateWithoutFeeStageInput[] | RegistrationAuditLogUncheckedCreateWithoutFeeStageInput[]
     connectOrCreate?: RegistrationAuditLogCreateOrConnectWithoutFeeStageInput | RegistrationAuditLogCreateOrConnectWithoutFeeStageInput[]
@@ -114631,6 +115498,20 @@ export namespace Prisma {
     update?: StudentExamRegistrationUpdateWithWhereUniqueWithoutFeeStageInput | StudentExamRegistrationUpdateWithWhereUniqueWithoutFeeStageInput[]
     updateMany?: StudentExamRegistrationUpdateManyWithWhereWithoutFeeStageInput | StudentExamRegistrationUpdateManyWithWhereWithoutFeeStageInput[]
     deleteMany?: StudentExamRegistrationScalarWhereInput | StudentExamRegistrationScalarWhereInput[]
+  }
+
+  export type CieEntryAssignmentUncheckedUpdateManyWithoutFeeStageNestedInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutFeeStageInput, CieEntryAssignmentUncheckedCreateWithoutFeeStageInput> | CieEntryAssignmentCreateWithoutFeeStageInput[] | CieEntryAssignmentUncheckedCreateWithoutFeeStageInput[]
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutFeeStageInput | CieEntryAssignmentCreateOrConnectWithoutFeeStageInput[]
+    upsert?: CieEntryAssignmentUpsertWithWhereUniqueWithoutFeeStageInput | CieEntryAssignmentUpsertWithWhereUniqueWithoutFeeStageInput[]
+    createMany?: CieEntryAssignmentCreateManyFeeStageInputEnvelope
+    set?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+    disconnect?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+    delete?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+    connect?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+    update?: CieEntryAssignmentUpdateWithWhereUniqueWithoutFeeStageInput | CieEntryAssignmentUpdateWithWhereUniqueWithoutFeeStageInput[]
+    updateMany?: CieEntryAssignmentUpdateManyWithWhereWithoutFeeStageInput | CieEntryAssignmentUpdateManyWithWhereWithoutFeeStageInput[]
+    deleteMany?: CieEntryAssignmentScalarWhereInput | CieEntryAssignmentScalarWhereInput[]
   }
 
   export type RegistrationAuditLogUncheckedUpdateManyWithoutFeeStageNestedInput = {
@@ -119829,6 +120710,12 @@ export namespace Prisma {
     connect?: ExamSessionWhereUniqueInput
   }
 
+  export type CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput = {
+    create?: XOR<CieSyllabusOptionCreateWithoutFeeRulesInput, CieSyllabusOptionUncheckedCreateWithoutFeeRulesInput>
+    connectOrCreate?: CieSyllabusOptionCreateOrConnectWithoutFeeRulesInput
+    connect?: CieSyllabusOptionWhereUniqueInput
+  }
+
   export type UserCreateNestedOneWithoutFeeRulesCreatedInput = {
     create?: XOR<UserCreateWithoutFeeRulesCreatedInput, UserUncheckedCreateWithoutFeeRulesCreatedInput>
     connectOrCreate?: UserCreateOrConnectWithoutFeeRulesCreatedInput
@@ -119911,6 +120798,16 @@ export namespace Prisma {
     delete?: ExamSessionWhereInput | boolean
     connect?: ExamSessionWhereUniqueInput
     update?: XOR<XOR<ExamSessionUpdateToOneWithWhereWithoutFeeRulesInput, ExamSessionUpdateWithoutFeeRulesInput>, ExamSessionUncheckedUpdateWithoutFeeRulesInput>
+  }
+
+  export type CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput = {
+    create?: XOR<CieSyllabusOptionCreateWithoutFeeRulesInput, CieSyllabusOptionUncheckedCreateWithoutFeeRulesInput>
+    connectOrCreate?: CieSyllabusOptionCreateOrConnectWithoutFeeRulesInput
+    upsert?: CieSyllabusOptionUpsertWithoutFeeRulesInput
+    disconnect?: CieSyllabusOptionWhereInput | boolean
+    delete?: CieSyllabusOptionWhereInput | boolean
+    connect?: CieSyllabusOptionWhereUniqueInput
+    update?: XOR<XOR<CieSyllabusOptionUpdateToOneWithWhereWithoutFeeRulesInput, CieSyllabusOptionUpdateWithoutFeeRulesInput>, CieSyllabusOptionUncheckedUpdateWithoutFeeRulesInput>
   }
 
   export type UserUpdateOneWithoutFeeRulesCreatedNestedInput = {
@@ -120667,6 +121564,12 @@ export namespace Prisma {
     connect?: ExamSessionWhereUniqueInput
   }
 
+  export type CieEntryAssignmentCreateNestedOneWithoutFeeStatementItemsInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutFeeStatementItemsInput, CieEntryAssignmentUncheckedCreateWithoutFeeStatementItemsInput>
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutFeeStatementItemsInput
+    connect?: CieEntryAssignmentWhereUniqueInput
+  }
+
   export type NullableEnumFeeScheduleServiceTypeFieldUpdateOperationsInput = {
     set?: $Enums.FeeScheduleServiceType | null
   }
@@ -120707,6 +121610,16 @@ export namespace Prisma {
     update?: XOR<XOR<ExamSessionUpdateToOneWithWhereWithoutFeeStatementItemsInput, ExamSessionUpdateWithoutFeeStatementItemsInput>, ExamSessionUncheckedUpdateWithoutFeeStatementItemsInput>
   }
 
+  export type CieEntryAssignmentUpdateOneWithoutFeeStatementItemsNestedInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutFeeStatementItemsInput, CieEntryAssignmentUncheckedCreateWithoutFeeStatementItemsInput>
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutFeeStatementItemsInput
+    upsert?: CieEntryAssignmentUpsertWithoutFeeStatementItemsInput
+    disconnect?: CieEntryAssignmentWhereInput | boolean
+    delete?: CieEntryAssignmentWhereInput | boolean
+    connect?: CieEntryAssignmentWhereUniqueInput
+    update?: XOR<XOR<CieEntryAssignmentUpdateToOneWithWhereWithoutFeeStatementItemsInput, CieEntryAssignmentUpdateWithoutFeeStatementItemsInput>, CieEntryAssignmentUncheckedUpdateWithoutFeeStatementItemsInput>
+  }
+
   export type RegistrationWorkspaceCreateNestedOneWithoutOfflineWithdrawalRefundsInput = {
     create?: XOR<RegistrationWorkspaceCreateWithoutOfflineWithdrawalRefundsInput, RegistrationWorkspaceUncheckedCreateWithoutOfflineWithdrawalRefundsInput>
     connectOrCreate?: RegistrationWorkspaceCreateOrConnectWithoutOfflineWithdrawalRefundsInput
@@ -120729,6 +121642,12 @@ export namespace Prisma {
     create?: XOR<ExamSessionCreateWithoutOfflineWithdrawalRefundsInput, ExamSessionUncheckedCreateWithoutOfflineWithdrawalRefundsInput>
     connectOrCreate?: ExamSessionCreateOrConnectWithoutOfflineWithdrawalRefundsInput
     connect?: ExamSessionWhereUniqueInput
+  }
+
+  export type CieEntryAssignmentCreateNestedOneWithoutOfflineWithdrawalRefundsInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutOfflineWithdrawalRefundsInput, CieEntryAssignmentUncheckedCreateWithoutOfflineWithdrawalRefundsInput>
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutOfflineWithdrawalRefundsInput
+    connect?: CieEntryAssignmentWhereUniqueInput
   }
 
   export type UserCreateNestedOneWithoutOfflineWithdrawalRefundsCreatedInput = {
@@ -120787,12 +121706,24 @@ export namespace Prisma {
     update?: XOR<XOR<CandidateUpdateToOneWithWhereWithoutOfflineWithdrawalRefundsInput, CandidateUpdateWithoutOfflineWithdrawalRefundsInput>, CandidateUncheckedUpdateWithoutOfflineWithdrawalRefundsInput>
   }
 
-  export type ExamSessionUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput = {
+  export type ExamSessionUpdateOneWithoutOfflineWithdrawalRefundsNestedInput = {
     create?: XOR<ExamSessionCreateWithoutOfflineWithdrawalRefundsInput, ExamSessionUncheckedCreateWithoutOfflineWithdrawalRefundsInput>
     connectOrCreate?: ExamSessionCreateOrConnectWithoutOfflineWithdrawalRefundsInput
     upsert?: ExamSessionUpsertWithoutOfflineWithdrawalRefundsInput
+    disconnect?: ExamSessionWhereInput | boolean
+    delete?: ExamSessionWhereInput | boolean
     connect?: ExamSessionWhereUniqueInput
     update?: XOR<XOR<ExamSessionUpdateToOneWithWhereWithoutOfflineWithdrawalRefundsInput, ExamSessionUpdateWithoutOfflineWithdrawalRefundsInput>, ExamSessionUncheckedUpdateWithoutOfflineWithdrawalRefundsInput>
+  }
+
+  export type CieEntryAssignmentUpdateOneWithoutOfflineWithdrawalRefundsNestedInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutOfflineWithdrawalRefundsInput, CieEntryAssignmentUncheckedCreateWithoutOfflineWithdrawalRefundsInput>
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutOfflineWithdrawalRefundsInput
+    upsert?: CieEntryAssignmentUpsertWithoutOfflineWithdrawalRefundsInput
+    disconnect?: CieEntryAssignmentWhereInput | boolean
+    delete?: CieEntryAssignmentWhereInput | boolean
+    connect?: CieEntryAssignmentWhereUniqueInput
+    update?: XOR<XOR<CieEntryAssignmentUpdateToOneWithWhereWithoutOfflineWithdrawalRefundsInput, CieEntryAssignmentUpdateWithoutOfflineWithdrawalRefundsInput>, CieEntryAssignmentUncheckedUpdateWithoutOfflineWithdrawalRefundsInput>
   }
 
   export type UserUpdateOneRequiredWithoutOfflineWithdrawalRefundsCreatedNestedInput = {
@@ -122890,11 +123821,28 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedEnumFeeEntryTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.FeeEntryType | EnumFeeEntryTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.FeeEntryType[]
+    notIn?: $Enums.FeeEntryType[]
+    not?: NestedEnumFeeEntryTypeFilter<$PrismaModel> | $Enums.FeeEntryType
+  }
+
   export type NestedEnumRegistrationStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.RegistrationStatus | EnumRegistrationStatusFieldRefInput<$PrismaModel>
     in?: $Enums.RegistrationStatus[]
     notIn?: $Enums.RegistrationStatus[]
     not?: NestedEnumRegistrationStatusFilter<$PrismaModel> | $Enums.RegistrationStatus
+  }
+
+  export type NestedEnumFeeEntryTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.FeeEntryType | EnumFeeEntryTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.FeeEntryType[]
+    notIn?: $Enums.FeeEntryType[]
+    not?: NestedEnumFeeEntryTypeWithAggregatesFilter<$PrismaModel> | $Enums.FeeEntryType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumFeeEntryTypeFilter<$PrismaModel>
+    _max?: NestedEnumFeeEntryTypeFilter<$PrismaModel>
   }
 
   export type NestedEnumRegistrationStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -122941,28 +123889,11 @@ export namespace Prisma {
     _max?: NestedEnumCieCarryForwardVerificationStatusFilter<$PrismaModel>
   }
 
-  export type NestedEnumFeeEntryTypeFilter<$PrismaModel = never> = {
-    equals?: $Enums.FeeEntryType | EnumFeeEntryTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.FeeEntryType[]
-    notIn?: $Enums.FeeEntryType[]
-    not?: NestedEnumFeeEntryTypeFilter<$PrismaModel> | $Enums.FeeEntryType
-  }
-
   export type NestedEnumWithdrawalRefundBasisFilter<$PrismaModel = never> = {
     equals?: $Enums.WithdrawalRefundBasis | EnumWithdrawalRefundBasisFieldRefInput<$PrismaModel>
     in?: $Enums.WithdrawalRefundBasis[]
     notIn?: $Enums.WithdrawalRefundBasis[]
     not?: NestedEnumWithdrawalRefundBasisFilter<$PrismaModel> | $Enums.WithdrawalRefundBasis
-  }
-
-  export type NestedEnumFeeEntryTypeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.FeeEntryType | EnumFeeEntryTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.FeeEntryType[]
-    notIn?: $Enums.FeeEntryType[]
-    not?: NestedEnumFeeEntryTypeWithAggregatesFilter<$PrismaModel> | $Enums.FeeEntryType
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumFeeEntryTypeFilter<$PrismaModel>
-    _max?: NestedEnumFeeEntryTypeFilter<$PrismaModel>
   }
 
   export type NestedEnumWithdrawalRefundBasisWithAggregatesFilter<$PrismaModel = never> = {
@@ -124679,6 +125610,8 @@ export namespace Prisma {
 
   export type FeeRuleCreateWithoutCreatedByInput = {
     id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -124697,6 +125630,7 @@ export namespace Prisma {
     subject?: SubjectCreateNestedOneWithoutFeeRulesInput
     paper?: PaperCreateNestedOneWithoutFeeRulesInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeRulesInput
+    cieSyllabusOption?: CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput
   }
 
   export type FeeRuleUncheckedCreateWithoutCreatedByInput = {
@@ -124708,6 +125642,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -126425,6 +127362,8 @@ export namespace Prisma {
     id?: string
     studentId?: string | null
     registrationId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -126446,7 +127385,8 @@ export namespace Prisma {
     registrationWorkspace: RegistrationWorkspaceCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     registrationWindow: RegistrationWindowCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     candidate?: CandidateCreateNestedOneWithoutOfflineWithdrawalRefundsInput
-    examSession: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    examSession?: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     completedByUser?: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCompletedInput
     allocations?: FeeRefundAllocationCreateNestedManyWithoutOfflineWithdrawalRefundInput
   }
@@ -126458,7 +127398,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -126495,6 +127438,8 @@ export namespace Prisma {
     id?: string
     studentId?: string | null
     registrationId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -126516,7 +127461,8 @@ export namespace Prisma {
     registrationWorkspace: RegistrationWorkspaceCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     registrationWindow: RegistrationWindowCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     candidate?: CandidateCreateNestedOneWithoutOfflineWithdrawalRefundsInput
-    examSession: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    examSession?: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     createdByUser: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCreatedInput
     allocations?: FeeRefundAllocationCreateNestedManyWithoutOfflineWithdrawalRefundInput
   }
@@ -126528,7 +127474,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -126636,6 +127585,8 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -126645,8 +127596,11 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceCreateNestedOneWithoutCieEntryAssignmentsInput
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
     carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutStudentInput = {
@@ -126658,6 +127612,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -126665,6 +127622,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutStudentInput = {
@@ -126682,6 +127641,8 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -126692,7 +127653,10 @@ export namespace Prisma {
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
     carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutConfirmedByInput = {
@@ -126705,12 +127669,17 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutConfirmedByInput = {
@@ -127566,6 +128535,9 @@ export namespace Prisma {
     subjectId?: StringNullableFilter<"FeeRule"> | string | null
     paperId?: StringNullableFilter<"FeeRule"> | string | null
     examSessionId?: StringNullableFilter<"FeeRule"> | string | null
+    cieSyllabusCode?: StringNullableFilter<"FeeRule"> | string | null
+    cieOptionCode?: StringNullableFilter<"FeeRule"> | string | null
+    cieSyllabusOptionId?: StringNullableFilter<"FeeRule"> | string | null
     entryType?: EnumFeeEntryTypeFilter<"FeeRule"> | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFilter<"FeeRule"> | $Enums.FeeCurrency
     costAmount?: DecimalFilter<"FeeRule"> | Decimal | DecimalJsLike | number | string
@@ -128604,7 +129576,10 @@ export namespace Prisma {
     candidateId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
     studentId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
     registrationId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
-    examSessionId?: StringFilter<"OfflineWithdrawalRefund"> | string
+    examSessionId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
+    cieEntryAssignmentId?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
+    cieSyllabusCodeSnapshot?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
+    cieOptionCodeSnapshot?: StringNullableFilter<"OfflineWithdrawalRefund"> | string | null
     paperCodeSnapshot?: StringFilter<"OfflineWithdrawalRefund"> | string
     subjectSnapshot?: StringFilter<"OfflineWithdrawalRefund"> | string
     feeStageCode?: EnumFeeEntryTypeFilter<"OfflineWithdrawalRefund"> | $Enums.FeeEntryType
@@ -128737,6 +129712,9 @@ export namespace Prisma {
     syllabusCode?: StringFilter<"CieEntryAssignment"> | string
     optionCode?: StringFilter<"CieEntryAssignment"> | string
     cashInRequested?: BoolFilter<"CieEntryAssignment"> | boolean
+    entryType?: EnumFeeEntryTypeFilter<"CieEntryAssignment"> | $Enums.FeeEntryType
+    feeStageId?: StringNullableFilter<"CieEntryAssignment"> | string | null
+    lockedAt?: DateTimeNullableFilter<"CieEntryAssignment"> | Date | string | null
     status?: EnumRegistrationStatusFilter<"CieEntryAssignment"> | $Enums.RegistrationStatus
     confirmedByUserId?: StringNullableFilter<"CieEntryAssignment"> | string | null
     confirmedAt?: DateTimeNullableFilter<"CieEntryAssignment"> | Date | string | null
@@ -133058,6 +134036,8 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -133067,8 +134047,11 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceCreateNestedOneWithoutCieEntryAssignmentsInput
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
     carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutCandidateInput = {
@@ -133080,6 +134063,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -133087,6 +134073,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutCandidateInput = {
@@ -133687,6 +134675,8 @@ export namespace Prisma {
     id?: string
     studentId?: string | null
     registrationId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -133707,7 +134697,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     registrationWorkspace: RegistrationWorkspaceCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     registrationWindow: RegistrationWindowCreateNestedOneWithoutOfflineWithdrawalRefundsInput
-    examSession: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    examSession?: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     createdByUser: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCreatedInput
     completedByUser?: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCompletedInput
     allocations?: FeeRefundAllocationCreateNestedManyWithoutOfflineWithdrawalRefundInput
@@ -133719,7 +134710,10 @@ export namespace Prisma {
     registrationWindowId: string
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -137072,6 +138066,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     workspaces?: RegistrationWorkspaceCreateNestedManyWithoutFeeStageInput
     registrations?: StudentExamRegistrationCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutFeeStageInput
     auditLogs?: RegistrationAuditLogCreateNestedManyWithoutFeeStageInput
   }
 
@@ -137092,6 +138087,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     workspaces?: RegistrationWorkspaceUncheckedCreateNestedManyWithoutFeeStageInput
     registrations?: StudentExamRegistrationUncheckedCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutFeeStageInput
     auditLogs?: RegistrationAuditLogUncheckedCreateNestedManyWithoutFeeStageInput
   }
 
@@ -137175,6 +138171,8 @@ export namespace Prisma {
 
   export type FeeRuleCreateWithoutRegistrationWindowInput = {
     id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -137192,6 +138190,7 @@ export namespace Prisma {
     subject?: SubjectCreateNestedOneWithoutFeeRulesInput
     paper?: PaperCreateNestedOneWithoutFeeRulesInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeRulesInput
+    cieSyllabusOption?: CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput
     createdBy?: UserCreateNestedOneWithoutFeeRulesCreatedInput
   }
 
@@ -137203,6 +138202,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -137503,6 +138505,8 @@ export namespace Prisma {
     id?: string
     studentId?: string | null
     registrationId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -137523,7 +138527,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     registrationWorkspace: RegistrationWorkspaceCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     candidate?: CandidateCreateNestedOneWithoutOfflineWithdrawalRefundsInput
-    examSession: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    examSession?: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     createdByUser: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCreatedInput
     completedByUser?: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCompletedInput
     allocations?: FeeRefundAllocationCreateNestedManyWithoutOfflineWithdrawalRefundInput
@@ -137535,7 +138540,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -137686,6 +138694,8 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -137695,8 +138705,11 @@ export namespace Prisma {
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
     carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutRegistrationWindowInput = {
@@ -137708,6 +138721,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -137715,6 +138731,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutRegistrationWindowInput = {
@@ -139582,6 +140600,66 @@ export namespace Prisma {
     create: XOR<SubjectCreateWithoutCieSyllabusOptionsInput, SubjectUncheckedCreateWithoutCieSyllabusOptionsInput>
   }
 
+  export type FeeRuleCreateWithoutCieSyllabusOptionInput = {
+    id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    entryType?: $Enums.FeeEntryType
+    costCurrency: $Enums.FeeCurrency
+    costAmount: Decimal | DecimalJsLike | number | string
+    exchangeRateToCny?: Decimal | DecimalJsLike | number | string | null
+    markupType: $Enums.FeeMarkupType
+    markupValue?: Decimal | DecimalJsLike | number | string | null
+    salesCurrency: $Enums.FeeCurrency
+    salesAmount?: Decimal | DecimalJsLike | number | string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    registrationWindow: RegistrationWindowCreateNestedOneWithoutFeeRulesInput
+    examBoard: ExamBoardCreateNestedOneWithoutFeeRulesInput
+    examSeries: ExamSeriesCreateNestedOneWithoutFeeRulesInput
+    qualification: QualificationCreateNestedOneWithoutFeeRulesInput
+    subject?: SubjectCreateNestedOneWithoutFeeRulesInput
+    paper?: PaperCreateNestedOneWithoutFeeRulesInput
+    examSession?: ExamSessionCreateNestedOneWithoutFeeRulesInput
+    createdBy?: UserCreateNestedOneWithoutFeeRulesCreatedInput
+  }
+
+  export type FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput = {
+    id?: string
+    registrationWindowId: string
+    examBoardId: string
+    examSeriesId: string
+    qualificationId: string
+    subjectId?: string | null
+    paperId?: string | null
+    examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    entryType?: $Enums.FeeEntryType
+    costCurrency: $Enums.FeeCurrency
+    costAmount: Decimal | DecimalJsLike | number | string
+    exchangeRateToCny?: Decimal | DecimalJsLike | number | string | null
+    markupType: $Enums.FeeMarkupType
+    markupValue?: Decimal | DecimalJsLike | number | string | null
+    salesCurrency: $Enums.FeeCurrency
+    salesAmount?: Decimal | DecimalJsLike | number | string | null
+    isActive?: boolean
+    createdByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FeeRuleCreateOrConnectWithoutCieSyllabusOptionInput = {
+    where: FeeRuleWhereUniqueInput
+    create: XOR<FeeRuleCreateWithoutCieSyllabusOptionInput, FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput>
+  }
+
+  export type FeeRuleCreateManyCieSyllabusOptionInputEnvelope = {
+    data: FeeRuleCreateManyCieSyllabusOptionInput | FeeRuleCreateManyCieSyllabusOptionInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ExamBoardUpsertWithoutCieSyllabusOptionsInput = {
     update: XOR<ExamBoardUpdateWithoutCieSyllabusOptionsInput, ExamBoardUncheckedUpdateWithoutCieSyllabusOptionsInput>
     create: XOR<ExamBoardCreateWithoutCieSyllabusOptionsInput, ExamBoardUncheckedCreateWithoutCieSyllabusOptionsInput>
@@ -139795,6 +140873,22 @@ export namespace Prisma {
     cashInCodes?: CashInCodeUncheckedUpdateManyWithoutSubjectNestedInput
     accessToScriptRequests?: AccessToScriptRequestUncheckedUpdateManyWithoutSubjectNestedInput
     cieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutSubjectNestedInput
+  }
+
+  export type FeeRuleUpsertWithWhereUniqueWithoutCieSyllabusOptionInput = {
+    where: FeeRuleWhereUniqueInput
+    update: XOR<FeeRuleUpdateWithoutCieSyllabusOptionInput, FeeRuleUncheckedUpdateWithoutCieSyllabusOptionInput>
+    create: XOR<FeeRuleCreateWithoutCieSyllabusOptionInput, FeeRuleUncheckedCreateWithoutCieSyllabusOptionInput>
+  }
+
+  export type FeeRuleUpdateWithWhereUniqueWithoutCieSyllabusOptionInput = {
+    where: FeeRuleWhereUniqueInput
+    data: XOR<FeeRuleUpdateWithoutCieSyllabusOptionInput, FeeRuleUncheckedUpdateWithoutCieSyllabusOptionInput>
+  }
+
+  export type FeeRuleUpdateManyWithWhereWithoutCieSyllabusOptionInput = {
+    where: FeeRuleScalarWhereInput
+    data: XOR<FeeRuleUpdateManyMutationInput, FeeRuleUncheckedUpdateManyWithoutCieSyllabusOptionInput>
   }
 
   export type RegistrationWindowCreateWithoutCieEntryAssignmentsInput = {
@@ -140300,6 +141394,53 @@ export namespace Prisma {
     create: XOR<SubjectCreateWithoutCieEntryAssignmentsInput, SubjectUncheckedCreateWithoutCieEntryAssignmentsInput>
   }
 
+  export type RegistrationFeeStageCreateWithoutCieEntryAssignmentsInput = {
+    id?: string
+    stageCode: $Enums.FeeEntryType
+    stageName: string
+    sequence: number
+    startAt: Date | string
+    endAt: Date | string
+    enabled?: boolean
+    notes?: string | null
+    withdrawalRefundEnabled?: boolean
+    withdrawalRefundPercent?: Decimal | DecimalJsLike | number | string
+    withdrawalRefundBasis?: $Enums.WithdrawalRefundBasis
+    withdrawalNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    registrationWindow: RegistrationWindowCreateNestedOneWithoutFeeStagesInput
+    workspaces?: RegistrationWorkspaceCreateNestedManyWithoutFeeStageInput
+    registrations?: StudentExamRegistrationCreateNestedManyWithoutFeeStageInput
+    auditLogs?: RegistrationAuditLogCreateNestedManyWithoutFeeStageInput
+  }
+
+  export type RegistrationFeeStageUncheckedCreateWithoutCieEntryAssignmentsInput = {
+    id?: string
+    registrationWindowId: string
+    stageCode: $Enums.FeeEntryType
+    stageName: string
+    sequence: number
+    startAt: Date | string
+    endAt: Date | string
+    enabled?: boolean
+    notes?: string | null
+    withdrawalRefundEnabled?: boolean
+    withdrawalRefundPercent?: Decimal | DecimalJsLike | number | string
+    withdrawalRefundBasis?: $Enums.WithdrawalRefundBasis
+    withdrawalNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    workspaces?: RegistrationWorkspaceUncheckedCreateNestedManyWithoutFeeStageInput
+    registrations?: StudentExamRegistrationUncheckedCreateNestedManyWithoutFeeStageInput
+    auditLogs?: RegistrationAuditLogUncheckedCreateNestedManyWithoutFeeStageInput
+  }
+
+  export type RegistrationFeeStageCreateOrConnectWithoutCieEntryAssignmentsInput = {
+    where: RegistrationFeeStageWhereUniqueInput
+    create: XOR<RegistrationFeeStageCreateWithoutCieEntryAssignmentsInput, RegistrationFeeStageUncheckedCreateWithoutCieEntryAssignmentsInput>
+  }
+
   export type UserCreateWithoutCieEntryAssignmentsConfirmedInput = {
     id?: string
     name: string
@@ -140482,6 +141623,158 @@ export namespace Prisma {
 
   export type CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInputEnvelope = {
     data: CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInput | CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type FeeStatementItemCreateWithoutCieEntryAssignmentInput = {
+    id?: string
+    serviceType?: $Enums.FeeScheduleServiceType | null
+    feeScheduleVersionSnapshot?: number | null
+    serviceNameSnapshot?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
+    examBoardSnapshot: string
+    qualificationSnapshot?: string | null
+    subjectSnapshot?: string | null
+    paperCodeSnapshot?: string | null
+    paperTitleSnapshot?: string | null
+    entryTypeSnapshot?: $Enums.FeeEntryType | null
+    costCurrencySnapshot: $Enums.FeeCurrency
+    costAmountSnapshot: Decimal | DecimalJsLike | number | string
+    exchangeRateSnapshot?: Decimal | DecimalJsLike | number | string | null
+    markupTypeSnapshot?: $Enums.FeeMarkupType | null
+    markupValueSnapshot?: Decimal | DecimalJsLike | number | string | null
+    salesCurrencySnapshot?: $Enums.FeeCurrency | null
+    salesAmountSnapshot?: Decimal | DecimalJsLike | number | string | null
+    salesGbpAmountSnapshot?: Decimal | DecimalJsLike | number | string | null
+    salesCnyAmountSnapshot?: Decimal | DecimalJsLike | number | string | null
+    displayCurrencySnapshot: $Enums.FeeStatementDisplayCurrency
+    lineTotalGbp: Decimal | DecimalJsLike | number | string
+    lineTotalCny: Decimal | DecimalJsLike | number | string
+    quantity?: number
+    createdAt?: Date | string
+    feeStatement: FeeStatementCreateNestedOneWithoutItemsInput
+    feeSchedule?: FeeScheduleCreateNestedOneWithoutFeeStatementItemsInput
+    examSession?: ExamSessionCreateNestedOneWithoutFeeStatementItemsInput
+  }
+
+  export type FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput = {
+    id?: string
+    feeStatementId: string
+    serviceType?: $Enums.FeeScheduleServiceType | null
+    feeScheduleId?: string | null
+    feeScheduleVersionSnapshot?: number | null
+    serviceNameSnapshot?: string | null
+    examSessionId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
+    examBoardSnapshot: string
+    qualificationSnapshot?: string | null
+    subjectSnapshot?: string | null
+    paperCodeSnapshot?: string | null
+    paperTitleSnapshot?: string | null
+    entryTypeSnapshot?: $Enums.FeeEntryType | null
+    costCurrencySnapshot: $Enums.FeeCurrency
+    costAmountSnapshot: Decimal | DecimalJsLike | number | string
+    exchangeRateSnapshot?: Decimal | DecimalJsLike | number | string | null
+    markupTypeSnapshot?: $Enums.FeeMarkupType | null
+    markupValueSnapshot?: Decimal | DecimalJsLike | number | string | null
+    salesCurrencySnapshot?: $Enums.FeeCurrency | null
+    salesAmountSnapshot?: Decimal | DecimalJsLike | number | string | null
+    salesGbpAmountSnapshot?: Decimal | DecimalJsLike | number | string | null
+    salesCnyAmountSnapshot?: Decimal | DecimalJsLike | number | string | null
+    displayCurrencySnapshot: $Enums.FeeStatementDisplayCurrency
+    lineTotalGbp: Decimal | DecimalJsLike | number | string
+    lineTotalCny: Decimal | DecimalJsLike | number | string
+    quantity?: number
+    createdAt?: Date | string
+  }
+
+  export type FeeStatementItemCreateOrConnectWithoutCieEntryAssignmentInput = {
+    where: FeeStatementItemWhereUniqueInput
+    create: XOR<FeeStatementItemCreateWithoutCieEntryAssignmentInput, FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput>
+  }
+
+  export type FeeStatementItemCreateManyCieEntryAssignmentInputEnvelope = {
+    data: FeeStatementItemCreateManyCieEntryAssignmentInput | FeeStatementItemCreateManyCieEntryAssignmentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput = {
+    id?: string
+    studentId?: string | null
+    registrationId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    paperCodeSnapshot: string
+    subjectSnapshot: string
+    feeStageCode: $Enums.FeeEntryType
+    salesAmountGbp: Decimal | DecimalJsLike | number | string
+    salesAmountCny?: Decimal | DecimalJsLike | number | string | null
+    configuredRefundPercent: Decimal | DecimalJsLike | number | string
+    paymentFeePercent: Decimal | DecimalJsLike | number | string
+    effectiveRefundPercent: Decimal | DecimalJsLike | number | string
+    creditGbp: Decimal | DecimalJsLike | number | string
+    creditCny?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.OfflineWithdrawalRefundStatus
+    policyNotes?: string | null
+    calculationNotes?: string | null
+    completedAt?: Date | string | null
+    offlineReference?: string | null
+    offlineNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    registrationWorkspace: RegistrationWorkspaceCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    registrationWindow: RegistrationWindowCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    candidate?: CandidateCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    examSession?: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    createdByUser: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCreatedInput
+    completedByUser?: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCompletedInput
+    allocations?: FeeRefundAllocationCreateNestedManyWithoutOfflineWithdrawalRefundInput
+  }
+
+  export type OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput = {
+    id?: string
+    registrationWorkspaceId: string
+    registrationWindowId: string
+    candidateId?: string | null
+    studentId?: string | null
+    registrationId?: string | null
+    examSessionId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    paperCodeSnapshot: string
+    subjectSnapshot: string
+    feeStageCode: $Enums.FeeEntryType
+    salesAmountGbp: Decimal | DecimalJsLike | number | string
+    salesAmountCny?: Decimal | DecimalJsLike | number | string | null
+    configuredRefundPercent: Decimal | DecimalJsLike | number | string
+    paymentFeePercent: Decimal | DecimalJsLike | number | string
+    effectiveRefundPercent: Decimal | DecimalJsLike | number | string
+    creditGbp: Decimal | DecimalJsLike | number | string
+    creditCny?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.OfflineWithdrawalRefundStatus
+    policyNotes?: string | null
+    calculationNotes?: string | null
+    createdByUserId: string
+    completedAt?: Date | string | null
+    completedByUserId?: string | null
+    offlineReference?: string | null
+    offlineNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    allocations?: FeeRefundAllocationUncheckedCreateNestedManyWithoutOfflineWithdrawalRefundInput
+  }
+
+  export type OfflineWithdrawalRefundCreateOrConnectWithoutCieEntryAssignmentInput = {
+    where: OfflineWithdrawalRefundWhereUniqueInput
+    create: XOR<OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput, OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput>
+  }
+
+  export type OfflineWithdrawalRefundCreateManyCieEntryAssignmentInputEnvelope = {
+    data: OfflineWithdrawalRefundCreateManyCieEntryAssignmentInput | OfflineWithdrawalRefundCreateManyCieEntryAssignmentInput[]
     skipDuplicates?: boolean
   }
 
@@ -141018,6 +142311,59 @@ export namespace Prisma {
     cieSyllabusOptions?: CieSyllabusOptionUncheckedUpdateManyWithoutSubjectNestedInput
   }
 
+  export type RegistrationFeeStageUpsertWithoutCieEntryAssignmentsInput = {
+    update: XOR<RegistrationFeeStageUpdateWithoutCieEntryAssignmentsInput, RegistrationFeeStageUncheckedUpdateWithoutCieEntryAssignmentsInput>
+    create: XOR<RegistrationFeeStageCreateWithoutCieEntryAssignmentsInput, RegistrationFeeStageUncheckedCreateWithoutCieEntryAssignmentsInput>
+    where?: RegistrationFeeStageWhereInput
+  }
+
+  export type RegistrationFeeStageUpdateToOneWithWhereWithoutCieEntryAssignmentsInput = {
+    where?: RegistrationFeeStageWhereInput
+    data: XOR<RegistrationFeeStageUpdateWithoutCieEntryAssignmentsInput, RegistrationFeeStageUncheckedUpdateWithoutCieEntryAssignmentsInput>
+  }
+
+  export type RegistrationFeeStageUpdateWithoutCieEntryAssignmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    stageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    stageName?: StringFieldUpdateOperationsInput | string
+    sequence?: IntFieldUpdateOperationsInput | number
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    withdrawalRefundEnabled?: BoolFieldUpdateOperationsInput | boolean
+    withdrawalRefundPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    withdrawalRefundBasis?: EnumWithdrawalRefundBasisFieldUpdateOperationsInput | $Enums.WithdrawalRefundBasis
+    withdrawalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutFeeStagesNestedInput
+    workspaces?: RegistrationWorkspaceUpdateManyWithoutFeeStageNestedInput
+    registrations?: StudentExamRegistrationUpdateManyWithoutFeeStageNestedInput
+    auditLogs?: RegistrationAuditLogUpdateManyWithoutFeeStageNestedInput
+  }
+
+  export type RegistrationFeeStageUncheckedUpdateWithoutCieEntryAssignmentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    stageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    stageName?: StringFieldUpdateOperationsInput | string
+    sequence?: IntFieldUpdateOperationsInput | number
+    startAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    enabled?: BoolFieldUpdateOperationsInput | boolean
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    withdrawalRefundEnabled?: BoolFieldUpdateOperationsInput | boolean
+    withdrawalRefundPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    withdrawalRefundBasis?: EnumWithdrawalRefundBasisFieldUpdateOperationsInput | $Enums.WithdrawalRefundBasis
+    withdrawalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    workspaces?: RegistrationWorkspaceUncheckedUpdateManyWithoutFeeStageNestedInput
+    registrations?: StudentExamRegistrationUncheckedUpdateManyWithoutFeeStageNestedInput
+    auditLogs?: RegistrationAuditLogUncheckedUpdateManyWithoutFeeStageNestedInput
+  }
+
   export type UserUpsertWithoutCieEntryAssignmentsConfirmedInput = {
     update: XOR<UserUpdateWithoutCieEntryAssignmentsConfirmedInput, UserUncheckedUpdateWithoutCieEntryAssignmentsConfirmedInput>
     create: XOR<UserCreateWithoutCieEntryAssignmentsConfirmedInput, UserUncheckedCreateWithoutCieEntryAssignmentsConfirmedInput>
@@ -141189,11 +142535,82 @@ export namespace Prisma {
     data: XOR<CieStudentCarryForwardRecordUpdateManyMutationInput, CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentInput>
   }
 
+  export type FeeStatementItemUpsertWithWhereUniqueWithoutCieEntryAssignmentInput = {
+    where: FeeStatementItemWhereUniqueInput
+    update: XOR<FeeStatementItemUpdateWithoutCieEntryAssignmentInput, FeeStatementItemUncheckedUpdateWithoutCieEntryAssignmentInput>
+    create: XOR<FeeStatementItemCreateWithoutCieEntryAssignmentInput, FeeStatementItemUncheckedCreateWithoutCieEntryAssignmentInput>
+  }
+
+  export type FeeStatementItemUpdateWithWhereUniqueWithoutCieEntryAssignmentInput = {
+    where: FeeStatementItemWhereUniqueInput
+    data: XOR<FeeStatementItemUpdateWithoutCieEntryAssignmentInput, FeeStatementItemUncheckedUpdateWithoutCieEntryAssignmentInput>
+  }
+
+  export type FeeStatementItemUpdateManyWithWhereWithoutCieEntryAssignmentInput = {
+    where: FeeStatementItemScalarWhereInput
+    data: XOR<FeeStatementItemUpdateManyMutationInput, FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentInput>
+  }
+
+  export type FeeStatementItemScalarWhereInput = {
+    AND?: FeeStatementItemScalarWhereInput | FeeStatementItemScalarWhereInput[]
+    OR?: FeeStatementItemScalarWhereInput[]
+    NOT?: FeeStatementItemScalarWhereInput | FeeStatementItemScalarWhereInput[]
+    id?: StringFilter<"FeeStatementItem"> | string
+    feeStatementId?: StringFilter<"FeeStatementItem"> | string
+    serviceType?: EnumFeeScheduleServiceTypeNullableFilter<"FeeStatementItem"> | $Enums.FeeScheduleServiceType | null
+    feeScheduleId?: StringNullableFilter<"FeeStatementItem"> | string | null
+    feeScheduleVersionSnapshot?: IntNullableFilter<"FeeStatementItem"> | number | null
+    serviceNameSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    examSessionId?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieEntryAssignmentId?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieSyllabusCodeSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieOptionCodeSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    cieComponentListSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    examBoardSnapshot?: StringFilter<"FeeStatementItem"> | string
+    qualificationSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    subjectSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    paperCodeSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    paperTitleSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
+    entryTypeSnapshot?: EnumFeeEntryTypeNullableFilter<"FeeStatementItem"> | $Enums.FeeEntryType | null
+    costCurrencySnapshot?: EnumFeeCurrencyFilter<"FeeStatementItem"> | $Enums.FeeCurrency
+    costAmountSnapshot?: DecimalFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string
+    exchangeRateSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
+    markupTypeSnapshot?: EnumFeeMarkupTypeNullableFilter<"FeeStatementItem"> | $Enums.FeeMarkupType | null
+    markupValueSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
+    salesCurrencySnapshot?: EnumFeeCurrencyNullableFilter<"FeeStatementItem"> | $Enums.FeeCurrency | null
+    salesAmountSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
+    salesGbpAmountSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
+    salesCnyAmountSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
+    displayCurrencySnapshot?: EnumFeeStatementDisplayCurrencyFilter<"FeeStatementItem"> | $Enums.FeeStatementDisplayCurrency
+    lineTotalGbp?: DecimalFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string
+    lineTotalCny?: DecimalFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string
+    quantity?: IntFilter<"FeeStatementItem"> | number
+    createdAt?: DateTimeFilter<"FeeStatementItem"> | Date | string
+  }
+
+  export type OfflineWithdrawalRefundUpsertWithWhereUniqueWithoutCieEntryAssignmentInput = {
+    where: OfflineWithdrawalRefundWhereUniqueInput
+    update: XOR<OfflineWithdrawalRefundUpdateWithoutCieEntryAssignmentInput, OfflineWithdrawalRefundUncheckedUpdateWithoutCieEntryAssignmentInput>
+    create: XOR<OfflineWithdrawalRefundCreateWithoutCieEntryAssignmentInput, OfflineWithdrawalRefundUncheckedCreateWithoutCieEntryAssignmentInput>
+  }
+
+  export type OfflineWithdrawalRefundUpdateWithWhereUniqueWithoutCieEntryAssignmentInput = {
+    where: OfflineWithdrawalRefundWhereUniqueInput
+    data: XOR<OfflineWithdrawalRefundUpdateWithoutCieEntryAssignmentInput, OfflineWithdrawalRefundUncheckedUpdateWithoutCieEntryAssignmentInput>
+  }
+
+  export type OfflineWithdrawalRefundUpdateManyWithWhereWithoutCieEntryAssignmentInput = {
+    where: OfflineWithdrawalRefundScalarWhereInput
+    data: XOR<OfflineWithdrawalRefundUpdateManyMutationInput, OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentInput>
+  }
+
   export type CieEntryAssignmentCreateWithoutCarryForwardRecordsInput = {
     id?: string
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -141204,7 +142621,10 @@ export namespace Prisma {
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutCarryForwardRecordsInput = {
@@ -141217,12 +142637,17 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutCarryForwardRecordsInput = {
@@ -141395,6 +142820,8 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -141405,7 +142832,10 @@ export namespace Prisma {
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutCarryForwardRecordsInput = {
@@ -141418,12 +142848,17 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type UserUpsertWithoutCieCarryForwardRecordsVerifiedInput = {
@@ -142180,6 +143615,62 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type CieEntryAssignmentCreateWithoutFeeStageInput = {
+    id?: string
+    syllabusCode: string
+    optionCode: string
+    cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
+    status?: $Enums.RegistrationStatus
+    confirmedAt?: Date | string | null
+    rejectedReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    registrationWindow: RegistrationWindowCreateNestedOneWithoutCieEntryAssignmentsInput
+    registrationWorkspace?: RegistrationWorkspaceCreateNestedOneWithoutCieEntryAssignmentsInput
+    candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
+    student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
+    subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
+  }
+
+  export type CieEntryAssignmentUncheckedCreateWithoutFeeStageInput = {
+    id?: string
+    registrationWindowId: string
+    registrationWorkspaceId?: string | null
+    candidateId: string
+    studentId?: string | null
+    subjectId: string
+    syllabusCode: string
+    optionCode: string
+    cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
+    status?: $Enums.RegistrationStatus
+    confirmedByUserId?: string | null
+    confirmedAt?: Date | string | null
+    rejectedReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+  }
+
+  export type CieEntryAssignmentCreateOrConnectWithoutFeeStageInput = {
+    where: CieEntryAssignmentWhereUniqueInput
+    create: XOR<CieEntryAssignmentCreateWithoutFeeStageInput, CieEntryAssignmentUncheckedCreateWithoutFeeStageInput>
+  }
+
+  export type CieEntryAssignmentCreateManyFeeStageInputEnvelope = {
+    data: CieEntryAssignmentCreateManyFeeStageInput | CieEntryAssignmentCreateManyFeeStageInput[]
+    skipDuplicates?: boolean
+  }
+
   export type RegistrationAuditLogCreateWithoutFeeStageInput = {
     id?: string
     action: $Enums.RegistrationAuditAction
@@ -142371,6 +143862,22 @@ export namespace Prisma {
   export type StudentExamRegistrationUpdateManyWithWhereWithoutFeeStageInput = {
     where: StudentExamRegistrationScalarWhereInput
     data: XOR<StudentExamRegistrationUpdateManyMutationInput, StudentExamRegistrationUncheckedUpdateManyWithoutFeeStageInput>
+  }
+
+  export type CieEntryAssignmentUpsertWithWhereUniqueWithoutFeeStageInput = {
+    where: CieEntryAssignmentWhereUniqueInput
+    update: XOR<CieEntryAssignmentUpdateWithoutFeeStageInput, CieEntryAssignmentUncheckedUpdateWithoutFeeStageInput>
+    create: XOR<CieEntryAssignmentCreateWithoutFeeStageInput, CieEntryAssignmentUncheckedCreateWithoutFeeStageInput>
+  }
+
+  export type CieEntryAssignmentUpdateWithWhereUniqueWithoutFeeStageInput = {
+    where: CieEntryAssignmentWhereUniqueInput
+    data: XOR<CieEntryAssignmentUpdateWithoutFeeStageInput, CieEntryAssignmentUncheckedUpdateWithoutFeeStageInput>
+  }
+
+  export type CieEntryAssignmentUpdateManyWithWhereWithoutFeeStageInput = {
+    where: CieEntryAssignmentScalarWhereInput
+    data: XOR<CieEntryAssignmentUpdateManyMutationInput, CieEntryAssignmentUncheckedUpdateManyWithoutFeeStageInput>
   }
 
   export type RegistrationAuditLogUpsertWithWhereUniqueWithoutFeeStageInput = {
@@ -142904,6 +144411,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     registrationWindow: RegistrationWindowCreateNestedOneWithoutFeeStagesInput
     registrations?: StudentExamRegistrationCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutFeeStageInput
     auditLogs?: RegistrationAuditLogCreateNestedManyWithoutFeeStageInput
   }
 
@@ -142924,6 +144432,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     registrations?: StudentExamRegistrationUncheckedCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutFeeStageInput
     auditLogs?: RegistrationAuditLogUncheckedCreateNestedManyWithoutFeeStageInput
   }
 
@@ -143624,6 +145133,8 @@ export namespace Prisma {
     id?: string
     studentId?: string | null
     registrationId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -143644,7 +145155,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     registrationWindow: RegistrationWindowCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     candidate?: CandidateCreateNestedOneWithoutOfflineWithdrawalRefundsInput
-    examSession: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    examSession?: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     createdByUser: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCreatedInput
     completedByUser?: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCompletedInput
     allocations?: FeeRefundAllocationCreateNestedManyWithoutOfflineWithdrawalRefundInput
@@ -143656,7 +145168,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -143737,6 +145252,8 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -143746,8 +145263,11 @@ export namespace Prisma {
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
     carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutRegistrationWorkspaceInput = {
@@ -143759,6 +145279,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -143766,6 +145289,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutRegistrationWorkspaceInput = {
@@ -144328,6 +145853,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutFeeStagesNestedInput
     registrations?: StudentExamRegistrationUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutFeeStageNestedInput
     auditLogs?: RegistrationAuditLogUpdateManyWithoutFeeStageNestedInput
   }
 
@@ -144348,6 +145874,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     registrations?: StudentExamRegistrationUncheckedUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutFeeStageNestedInput
     auditLogs?: RegistrationAuditLogUncheckedUpdateManyWithoutFeeStageNestedInput
   }
 
@@ -145704,6 +147231,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     registrationWindow: RegistrationWindowCreateNestedOneWithoutFeeStagesInput
     workspaces?: RegistrationWorkspaceCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutFeeStageInput
     auditLogs?: RegistrationAuditLogCreateNestedManyWithoutFeeStageInput
   }
 
@@ -145724,6 +147252,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     workspaces?: RegistrationWorkspaceUncheckedCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutFeeStageInput
     auditLogs?: RegistrationAuditLogUncheckedCreateNestedManyWithoutFeeStageInput
   }
 
@@ -146886,6 +148415,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutFeeStagesNestedInput
     workspaces?: RegistrationWorkspaceUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutFeeStageNestedInput
     auditLogs?: RegistrationAuditLogUpdateManyWithoutFeeStageNestedInput
   }
 
@@ -146906,6 +148436,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     workspaces?: RegistrationWorkspaceUncheckedUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutFeeStageNestedInput
     auditLogs?: RegistrationAuditLogUncheckedUpdateManyWithoutFeeStageNestedInput
   }
 
@@ -147526,6 +149057,7 @@ export namespace Prisma {
     registrationWindow: RegistrationWindowCreateNestedOneWithoutFeeStagesInput
     workspaces?: RegistrationWorkspaceCreateNestedManyWithoutFeeStageInput
     registrations?: StudentExamRegistrationCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutFeeStageInput
   }
 
   export type RegistrationFeeStageUncheckedCreateWithoutAuditLogsInput = {
@@ -147546,6 +149078,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     workspaces?: RegistrationWorkspaceUncheckedCreateNestedManyWithoutFeeStageInput
     registrations?: StudentExamRegistrationUncheckedCreateNestedManyWithoutFeeStageInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutFeeStageInput
   }
 
   export type RegistrationFeeStageCreateOrConnectWithoutAuditLogsInput = {
@@ -148369,6 +149902,7 @@ export namespace Prisma {
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutFeeStagesNestedInput
     workspaces?: RegistrationWorkspaceUpdateManyWithoutFeeStageNestedInput
     registrations?: StudentExamRegistrationUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutFeeStageNestedInput
   }
 
   export type RegistrationFeeStageUncheckedUpdateWithoutAuditLogsInput = {
@@ -148389,6 +149923,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     workspaces?: RegistrationWorkspaceUncheckedUpdateManyWithoutFeeStageNestedInput
     registrations?: StudentExamRegistrationUncheckedUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutFeeStageNestedInput
   }
 
   export type ExamSessionUpsertWithoutRegistrationAuditLogsInput = {
@@ -153256,6 +154791,8 @@ export namespace Prisma {
 
   export type FeeRuleCreateWithoutExamBoardInput = {
     id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -153273,6 +154810,7 @@ export namespace Prisma {
     subject?: SubjectCreateNestedOneWithoutFeeRulesInput
     paper?: PaperCreateNestedOneWithoutFeeRulesInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeRulesInput
+    cieSyllabusOption?: CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput
     createdBy?: UserCreateNestedOneWithoutFeeRulesCreatedInput
   }
 
@@ -153284,6 +154822,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -153783,6 +155324,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     examSeries: ExamSeriesCreateNestedOneWithoutCieSyllabusOptionsInput
     subject?: SubjectCreateNestedOneWithoutCieSyllabusOptionsInput
+    feeRules?: FeeRuleCreateNestedManyWithoutCieSyllabusOptionInput
   }
 
   export type CieSyllabusOptionUncheckedCreateWithoutExamBoardInput = {
@@ -153803,6 +155345,7 @@ export namespace Prisma {
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    feeRules?: FeeRuleUncheckedCreateNestedManyWithoutCieSyllabusOptionInput
   }
 
   export type CieSyllabusOptionCreateOrConnectWithoutExamBoardInput = {
@@ -154681,6 +156224,8 @@ export namespace Prisma {
 
   export type FeeRuleCreateWithoutQualificationInput = {
     id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -154698,6 +156243,7 @@ export namespace Prisma {
     subject?: SubjectCreateNestedOneWithoutFeeRulesInput
     paper?: PaperCreateNestedOneWithoutFeeRulesInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeRulesInput
+    cieSyllabusOption?: CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput
     createdBy?: UserCreateNestedOneWithoutFeeRulesCreatedInput
   }
 
@@ -154709,6 +156255,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -155403,6 +156952,8 @@ export namespace Prisma {
 
   export type FeeRuleCreateWithoutSubjectInput = {
     id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -155420,6 +156971,7 @@ export namespace Prisma {
     qualification: QualificationCreateNestedOneWithoutFeeRulesInput
     paper?: PaperCreateNestedOneWithoutFeeRulesInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeRulesInput
+    cieSyllabusOption?: CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput
     createdBy?: UserCreateNestedOneWithoutFeeRulesCreatedInput
   }
 
@@ -155431,6 +156983,9 @@ export namespace Prisma {
     qualificationId: string
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -155725,6 +157280,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     examBoard: ExamBoardCreateNestedOneWithoutCieSyllabusOptionsInput
     examSeries: ExamSeriesCreateNestedOneWithoutCieSyllabusOptionsInput
+    feeRules?: FeeRuleCreateNestedManyWithoutCieSyllabusOptionInput
   }
 
   export type CieSyllabusOptionUncheckedCreateWithoutSubjectInput = {
@@ -155745,6 +157301,7 @@ export namespace Prisma {
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    feeRules?: FeeRuleUncheckedCreateNestedManyWithoutCieSyllabusOptionInput
   }
 
   export type CieSyllabusOptionCreateOrConnectWithoutSubjectInput = {
@@ -155762,6 +157319,8 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -155771,8 +157330,11 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceCreateNestedOneWithoutCieEntryAssignmentsInput
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
     carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutSubjectInput = {
@@ -155784,6 +157346,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -155791,6 +157356,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutSubjectInput = {
@@ -157322,6 +158889,8 @@ export namespace Prisma {
 
   export type FeeRuleCreateWithoutPaperInput = {
     id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -157339,6 +158908,7 @@ export namespace Prisma {
     qualification: QualificationCreateNestedOneWithoutFeeRulesInput
     subject?: SubjectCreateNestedOneWithoutFeeRulesInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeRulesInput
+    cieSyllabusOption?: CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput
     createdBy?: UserCreateNestedOneWithoutFeeRulesCreatedInput
   }
 
@@ -157350,6 +158920,9 @@ export namespace Prisma {
     qualificationId: string
     subjectId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -158310,6 +159883,8 @@ export namespace Prisma {
 
   export type FeeRuleCreateWithoutExamSeriesInput = {
     id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -158327,6 +159902,7 @@ export namespace Prisma {
     subject?: SubjectCreateNestedOneWithoutFeeRulesInput
     paper?: PaperCreateNestedOneWithoutFeeRulesInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeRulesInput
+    cieSyllabusOption?: CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput
     createdBy?: UserCreateNestedOneWithoutFeeRulesCreatedInput
   }
 
@@ -158338,6 +159914,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -158730,6 +160309,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     examBoard: ExamBoardCreateNestedOneWithoutCieSyllabusOptionsInput
     subject?: SubjectCreateNestedOneWithoutCieSyllabusOptionsInput
+    feeRules?: FeeRuleCreateNestedManyWithoutCieSyllabusOptionInput
   }
 
   export type CieSyllabusOptionUncheckedCreateWithoutExamSeriesInput = {
@@ -158750,6 +160330,7 @@ export namespace Prisma {
     active?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    feeRules?: FeeRuleUncheckedCreateNestedManyWithoutCieSyllabusOptionInput
   }
 
   export type CieSyllabusOptionCreateOrConnectWithoutExamSeriesInput = {
@@ -159619,6 +161200,8 @@ export namespace Prisma {
 
   export type FeeRuleCreateWithoutExamSessionInput = {
     id?: string
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -159636,6 +161219,7 @@ export namespace Prisma {
     qualification: QualificationCreateNestedOneWithoutFeeRulesInput
     subject?: SubjectCreateNestedOneWithoutFeeRulesInput
     paper?: PaperCreateNestedOneWithoutFeeRulesInput
+    cieSyllabusOption?: CieSyllabusOptionCreateNestedOneWithoutFeeRulesInput
     createdBy?: UserCreateNestedOneWithoutFeeRulesCreatedInput
   }
 
@@ -159647,6 +161231,9 @@ export namespace Prisma {
     qualificationId: string
     subjectId?: string | null
     paperId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -159676,6 +161263,9 @@ export namespace Prisma {
     serviceType?: $Enums.FeeScheduleServiceType | null
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -159698,6 +161288,7 @@ export namespace Prisma {
     createdAt?: Date | string
     feeStatement: FeeStatementCreateNestedOneWithoutItemsInput
     feeSchedule?: FeeScheduleCreateNestedOneWithoutFeeStatementItemsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutFeeStatementItemsInput
   }
 
   export type FeeStatementItemUncheckedCreateWithoutExamSessionInput = {
@@ -159707,6 +161298,10 @@ export namespace Prisma {
     feeScheduleId?: string | null
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -159879,6 +161474,8 @@ export namespace Prisma {
     id?: string
     studentId?: string | null
     registrationId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -159900,6 +161497,7 @@ export namespace Prisma {
     registrationWorkspace: RegistrationWorkspaceCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     registrationWindow: RegistrationWindowCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     candidate?: CandidateCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     createdByUser: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCreatedInput
     completedByUser?: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCompletedInput
     allocations?: FeeRefundAllocationCreateNestedManyWithoutOfflineWithdrawalRefundInput
@@ -159912,6 +161510,9 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -160232,39 +161833,6 @@ export namespace Prisma {
   export type FeeStatementItemUpdateManyWithWhereWithoutExamSessionInput = {
     where: FeeStatementItemScalarWhereInput
     data: XOR<FeeStatementItemUpdateManyMutationInput, FeeStatementItemUncheckedUpdateManyWithoutExamSessionInput>
-  }
-
-  export type FeeStatementItemScalarWhereInput = {
-    AND?: FeeStatementItemScalarWhereInput | FeeStatementItemScalarWhereInput[]
-    OR?: FeeStatementItemScalarWhereInput[]
-    NOT?: FeeStatementItemScalarWhereInput | FeeStatementItemScalarWhereInput[]
-    id?: StringFilter<"FeeStatementItem"> | string
-    feeStatementId?: StringFilter<"FeeStatementItem"> | string
-    serviceType?: EnumFeeScheduleServiceTypeNullableFilter<"FeeStatementItem"> | $Enums.FeeScheduleServiceType | null
-    feeScheduleId?: StringNullableFilter<"FeeStatementItem"> | string | null
-    feeScheduleVersionSnapshot?: IntNullableFilter<"FeeStatementItem"> | number | null
-    serviceNameSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
-    examSessionId?: StringNullableFilter<"FeeStatementItem"> | string | null
-    examBoardSnapshot?: StringFilter<"FeeStatementItem"> | string
-    qualificationSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
-    subjectSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
-    paperCodeSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
-    paperTitleSnapshot?: StringNullableFilter<"FeeStatementItem"> | string | null
-    entryTypeSnapshot?: EnumFeeEntryTypeNullableFilter<"FeeStatementItem"> | $Enums.FeeEntryType | null
-    costCurrencySnapshot?: EnumFeeCurrencyFilter<"FeeStatementItem"> | $Enums.FeeCurrency
-    costAmountSnapshot?: DecimalFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string
-    exchangeRateSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
-    markupTypeSnapshot?: EnumFeeMarkupTypeNullableFilter<"FeeStatementItem"> | $Enums.FeeMarkupType | null
-    markupValueSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
-    salesCurrencySnapshot?: EnumFeeCurrencyNullableFilter<"FeeStatementItem"> | $Enums.FeeCurrency | null
-    salesAmountSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
-    salesGbpAmountSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
-    salesCnyAmountSnapshot?: DecimalNullableFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string | null
-    displayCurrencySnapshot?: EnumFeeStatementDisplayCurrencyFilter<"FeeStatementItem"> | $Enums.FeeStatementDisplayCurrency
-    lineTotalGbp?: DecimalFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string
-    lineTotalCny?: DecimalFilter<"FeeStatementItem"> | Decimal | DecimalJsLike | number | string
-    quantity?: IntFilter<"FeeStatementItem"> | number
-    createdAt?: DateTimeFilter<"FeeStatementItem"> | Date | string
   }
 
   export type ExamDocumentAuditLogUpsertWithWhereUniqueWithoutExamSessionInput = {
@@ -162752,6 +164320,53 @@ export namespace Prisma {
     create: XOR<ExamSessionCreateWithoutFeeRulesInput, ExamSessionUncheckedCreateWithoutFeeRulesInput>
   }
 
+  export type CieSyllabusOptionCreateWithoutFeeRulesInput = {
+    id?: string
+    syllabusCode: string
+    syllabusTitle?: string | null
+    optionCode: string
+    componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
+    disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
+    notes?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    examBoard: ExamBoardCreateNestedOneWithoutCieSyllabusOptionsInput
+    examSeries: ExamSeriesCreateNestedOneWithoutCieSyllabusOptionsInput
+    subject?: SubjectCreateNestedOneWithoutCieSyllabusOptionsInput
+  }
+
+  export type CieSyllabusOptionUncheckedCreateWithoutFeeRulesInput = {
+    id?: string
+    examBoardId: string
+    examSeriesId: string
+    syllabusCode: string
+    syllabusTitle?: string | null
+    optionCode: string
+    componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
+    disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
+    subjectId?: string | null
+    notes?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CieSyllabusOptionCreateOrConnectWithoutFeeRulesInput = {
+    where: CieSyllabusOptionWhereUniqueInput
+    create: XOR<CieSyllabusOptionCreateWithoutFeeRulesInput, CieSyllabusOptionUncheckedCreateWithoutFeeRulesInput>
+  }
+
   export type UserCreateWithoutFeeRulesCreatedInput = {
     id?: string
     name: string
@@ -163358,6 +164973,59 @@ export namespace Prisma {
     reviewRequests?: ReviewRequestUncheckedUpdateManyWithoutExamSessionNestedInput
     accessToScriptRequests?: AccessToScriptRequestUncheckedUpdateManyWithoutExamSessionNestedInput
     offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutExamSessionNestedInput
+  }
+
+  export type CieSyllabusOptionUpsertWithoutFeeRulesInput = {
+    update: XOR<CieSyllabusOptionUpdateWithoutFeeRulesInput, CieSyllabusOptionUncheckedUpdateWithoutFeeRulesInput>
+    create: XOR<CieSyllabusOptionCreateWithoutFeeRulesInput, CieSyllabusOptionUncheckedCreateWithoutFeeRulesInput>
+    where?: CieSyllabusOptionWhereInput
+  }
+
+  export type CieSyllabusOptionUpdateToOneWithWhereWithoutFeeRulesInput = {
+    where?: CieSyllabusOptionWhereInput
+    data: XOR<CieSyllabusOptionUpdateWithoutFeeRulesInput, CieSyllabusOptionUncheckedUpdateWithoutFeeRulesInput>
+  }
+
+  export type CieSyllabusOptionUpdateWithoutFeeRulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    optionCode?: StringFieldUpdateOperationsInput | string
+    componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
+    disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    examBoard?: ExamBoardUpdateOneRequiredWithoutCieSyllabusOptionsNestedInput
+    examSeries?: ExamSeriesUpdateOneRequiredWithoutCieSyllabusOptionsNestedInput
+    subject?: SubjectUpdateOneWithoutCieSyllabusOptionsNestedInput
+  }
+
+  export type CieSyllabusOptionUncheckedUpdateWithoutFeeRulesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    examBoardId?: StringFieldUpdateOperationsInput | string
+    examSeriesId?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    optionCode?: StringFieldUpdateOperationsInput | string
+    componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
+    disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
+    subjectId?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type UserUpsertWithoutFeeRulesCreatedInput = {
@@ -165249,6 +166917,9 @@ export namespace Prisma {
     serviceType?: $Enums.FeeScheduleServiceType | null
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -165271,6 +166942,7 @@ export namespace Prisma {
     createdAt?: Date | string
     feeSchedule?: FeeScheduleCreateNestedOneWithoutFeeStatementItemsInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeStatementItemsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutFeeStatementItemsInput
   }
 
   export type FeeStatementItemUncheckedCreateWithoutFeeStatementInput = {
@@ -165280,6 +166952,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
     examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -168202,6 +169878,57 @@ export namespace Prisma {
     create: XOR<ExamSessionCreateWithoutFeeStatementItemsInput, ExamSessionUncheckedCreateWithoutFeeStatementItemsInput>
   }
 
+  export type CieEntryAssignmentCreateWithoutFeeStatementItemsInput = {
+    id?: string
+    syllabusCode: string
+    optionCode: string
+    cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
+    status?: $Enums.RegistrationStatus
+    confirmedAt?: Date | string | null
+    rejectedReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    registrationWindow: RegistrationWindowCreateNestedOneWithoutCieEntryAssignmentsInput
+    registrationWorkspace?: RegistrationWorkspaceCreateNestedOneWithoutCieEntryAssignmentsInput
+    candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
+    student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
+    subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
+    confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundCreateNestedManyWithoutCieEntryAssignmentInput
+  }
+
+  export type CieEntryAssignmentUncheckedCreateWithoutFeeStatementItemsInput = {
+    id?: string
+    registrationWindowId: string
+    registrationWorkspaceId?: string | null
+    candidateId: string
+    studentId?: string | null
+    subjectId: string
+    syllabusCode: string
+    optionCode: string
+    cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
+    status?: $Enums.RegistrationStatus
+    confirmedByUserId?: string | null
+    confirmedAt?: Date | string | null
+    rejectedReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+  }
+
+  export type CieEntryAssignmentCreateOrConnectWithoutFeeStatementItemsInput = {
+    where: CieEntryAssignmentWhereUniqueInput
+    create: XOR<CieEntryAssignmentCreateWithoutFeeStatementItemsInput, CieEntryAssignmentUncheckedCreateWithoutFeeStatementItemsInput>
+  }
+
   export type FeeStatementUpsertWithoutItemsInput = {
     update: XOR<FeeStatementUpdateWithoutItemsInput, FeeStatementUncheckedUpdateWithoutItemsInput>
     create: XOR<FeeStatementCreateWithoutItemsInput, FeeStatementUncheckedCreateWithoutItemsInput>
@@ -168443,6 +170170,63 @@ export namespace Prisma {
     reviewRequests?: ReviewRequestUncheckedUpdateManyWithoutExamSessionNestedInput
     accessToScriptRequests?: AccessToScriptRequestUncheckedUpdateManyWithoutExamSessionNestedInput
     offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutExamSessionNestedInput
+  }
+
+  export type CieEntryAssignmentUpsertWithoutFeeStatementItemsInput = {
+    update: XOR<CieEntryAssignmentUpdateWithoutFeeStatementItemsInput, CieEntryAssignmentUncheckedUpdateWithoutFeeStatementItemsInput>
+    create: XOR<CieEntryAssignmentCreateWithoutFeeStatementItemsInput, CieEntryAssignmentUncheckedCreateWithoutFeeStatementItemsInput>
+    where?: CieEntryAssignmentWhereInput
+  }
+
+  export type CieEntryAssignmentUpdateToOneWithWhereWithoutFeeStatementItemsInput = {
+    where?: CieEntryAssignmentWhereInput
+    data: XOR<CieEntryAssignmentUpdateWithoutFeeStatementItemsInput, CieEntryAssignmentUncheckedUpdateWithoutFeeStatementItemsInput>
+  }
+
+  export type CieEntryAssignmentUpdateWithoutFeeStatementItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+    confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    registrationWorkspace?: RegistrationWorkspaceUpdateOneWithoutCieEntryAssignmentsNestedInput
+    candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
+    subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
+    confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
+  }
+
+  export type CieEntryAssignmentUncheckedUpdateWithoutFeeStatementItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    registrationWorkspaceId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: StringFieldUpdateOperationsInput | string
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectId?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+    confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type RegistrationWorkspaceCreateWithoutOfflineWithdrawalRefundsInput = {
@@ -168805,6 +170589,57 @@ export namespace Prisma {
   export type ExamSessionCreateOrConnectWithoutOfflineWithdrawalRefundsInput = {
     where: ExamSessionWhereUniqueInput
     create: XOR<ExamSessionCreateWithoutOfflineWithdrawalRefundsInput, ExamSessionUncheckedCreateWithoutOfflineWithdrawalRefundsInput>
+  }
+
+  export type CieEntryAssignmentCreateWithoutOfflineWithdrawalRefundsInput = {
+    id?: string
+    syllabusCode: string
+    optionCode: string
+    cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
+    status?: $Enums.RegistrationStatus
+    confirmedAt?: Date | string | null
+    rejectedReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    registrationWindow: RegistrationWindowCreateNestedOneWithoutCieEntryAssignmentsInput
+    registrationWorkspace?: RegistrationWorkspaceCreateNestedOneWithoutCieEntryAssignmentsInput
+    candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
+    student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
+    subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    feeStage?: RegistrationFeeStageCreateNestedOneWithoutCieEntryAssignmentsInput
+    confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemCreateNestedManyWithoutCieEntryAssignmentInput
+  }
+
+  export type CieEntryAssignmentUncheckedCreateWithoutOfflineWithdrawalRefundsInput = {
+    id?: string
+    registrationWindowId: string
+    registrationWorkspaceId?: string | null
+    candidateId: string
+    studentId?: string | null
+    subjectId: string
+    syllabusCode: string
+    optionCode: string
+    cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
+    status?: $Enums.RegistrationStatus
+    confirmedByUserId?: string | null
+    confirmedAt?: Date | string | null
+    rejectedReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+    feeStatementItems?: FeeStatementItemUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
+  }
+
+  export type CieEntryAssignmentCreateOrConnectWithoutOfflineWithdrawalRefundsInput = {
+    where: CieEntryAssignmentWhereUniqueInput
+    create: XOR<CieEntryAssignmentCreateWithoutOfflineWithdrawalRefundsInput, CieEntryAssignmentUncheckedCreateWithoutOfflineWithdrawalRefundsInput>
   }
 
   export type UserCreateWithoutOfflineWithdrawalRefundsCreatedInput = {
@@ -169511,6 +171346,63 @@ export namespace Prisma {
     examDocumentAuditLogs?: ExamDocumentAuditLogUncheckedUpdateManyWithoutExamSessionNestedInput
     reviewRequests?: ReviewRequestUncheckedUpdateManyWithoutExamSessionNestedInput
     accessToScriptRequests?: AccessToScriptRequestUncheckedUpdateManyWithoutExamSessionNestedInput
+  }
+
+  export type CieEntryAssignmentUpsertWithoutOfflineWithdrawalRefundsInput = {
+    update: XOR<CieEntryAssignmentUpdateWithoutOfflineWithdrawalRefundsInput, CieEntryAssignmentUncheckedUpdateWithoutOfflineWithdrawalRefundsInput>
+    create: XOR<CieEntryAssignmentCreateWithoutOfflineWithdrawalRefundsInput, CieEntryAssignmentUncheckedCreateWithoutOfflineWithdrawalRefundsInput>
+    where?: CieEntryAssignmentWhereInput
+  }
+
+  export type CieEntryAssignmentUpdateToOneWithWhereWithoutOfflineWithdrawalRefundsInput = {
+    where?: CieEntryAssignmentWhereInput
+    data: XOR<CieEntryAssignmentUpdateWithoutOfflineWithdrawalRefundsInput, CieEntryAssignmentUncheckedUpdateWithoutOfflineWithdrawalRefundsInput>
+  }
+
+  export type CieEntryAssignmentUpdateWithoutOfflineWithdrawalRefundsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+    confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    registrationWorkspace?: RegistrationWorkspaceUpdateOneWithoutCieEntryAssignmentsNestedInput
+    candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
+    subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
+    confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+  }
+
+  export type CieEntryAssignmentUncheckedUpdateWithoutOfflineWithdrawalRefundsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    registrationWorkspaceId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: StringFieldUpdateOperationsInput | string
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectId?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+    confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type UserUpsertWithoutOfflineWithdrawalRefundsCreatedInput = {
@@ -170852,6 +172744,8 @@ export namespace Prisma {
     id?: string
     studentId?: string | null
     registrationId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -170873,7 +172767,8 @@ export namespace Prisma {
     registrationWorkspace: RegistrationWorkspaceCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     registrationWindow: RegistrationWindowCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     candidate?: CandidateCreateNestedOneWithoutOfflineWithdrawalRefundsInput
-    examSession: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    examSession?: ExamSessionCreateNestedOneWithoutOfflineWithdrawalRefundsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutOfflineWithdrawalRefundsInput
     createdByUser: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCreatedInput
     completedByUser?: UserCreateNestedOneWithoutOfflineWithdrawalRefundsCompletedInput
   }
@@ -170885,7 +172780,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -170971,6 +172869,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -170992,7 +172892,8 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     candidate?: CandidateUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
-    examSession?: ExamSessionUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
+    examSession?: ExamSessionUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
     createdByUser?: UserUpdateOneRequiredWithoutOfflineWithdrawalRefundsCreatedNestedInput
     completedByUser?: UserUpdateOneWithoutOfflineWithdrawalRefundsCompletedNestedInput
   }
@@ -171004,7 +172905,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -179455,6 +181359,9 @@ export namespace Prisma {
     serviceType?: $Enums.FeeScheduleServiceType | null
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -179477,6 +181384,7 @@ export namespace Prisma {
     createdAt?: Date | string
     feeStatement: FeeStatementCreateNestedOneWithoutItemsInput
     examSession?: ExamSessionCreateNestedOneWithoutFeeStatementItemsInput
+    cieEntryAssignment?: CieEntryAssignmentCreateNestedOneWithoutFeeStatementItemsInput
   }
 
   export type FeeStatementItemUncheckedCreateWithoutFeeScheduleInput = {
@@ -179486,6 +181394,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
     examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -182102,6 +184014,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -182695,7 +184610,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -182724,7 +184642,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -182780,6 +184701,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -182798,6 +184722,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
@@ -183924,6 +185851,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateWithoutCreatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -183942,6 +185871,7 @@ export namespace Prisma {
     subject?: SubjectUpdateOneWithoutFeeRulesNestedInput
     paper?: PaperUpdateOneWithoutFeeRulesNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeRulesNestedInput
+    cieSyllabusOption?: CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput
   }
 
   export type FeeRuleUncheckedUpdateWithoutCreatedByInput = {
@@ -183953,6 +185883,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -183975,6 +185908,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -185835,6 +187771,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -185856,7 +187794,8 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     candidate?: CandidateUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
-    examSession?: ExamSessionUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
+    examSession?: ExamSessionUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
     completedByUser?: UserUpdateOneWithoutOfflineWithdrawalRefundsCompletedNestedInput
     allocations?: FeeRefundAllocationUpdateManyWithoutOfflineWithdrawalRefundNestedInput
   }
@@ -185868,7 +187807,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -185898,7 +187840,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -185924,6 +187869,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -185945,7 +187892,8 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     candidate?: CandidateUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
-    examSession?: ExamSessionUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
+    examSession?: ExamSessionUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
     createdByUser?: UserUpdateOneRequiredWithoutOfflineWithdrawalRefundsCreatedNestedInput
     allocations?: FeeRefundAllocationUpdateManyWithoutOfflineWithdrawalRefundNestedInput
   }
@@ -185957,7 +187905,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -185987,7 +187938,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -186089,6 +188043,8 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -186098,8 +188054,11 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceUpdateOneWithoutCieEntryAssignmentsNestedInput
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
     carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutStudentInput = {
@@ -186111,6 +188070,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -186118,6 +188080,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutStudentInput = {
@@ -186129,6 +188093,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -186142,6 +188109,8 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -186152,7 +188121,10 @@ export namespace Prisma {
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
     carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutConfirmedByInput = {
@@ -186165,12 +188137,17 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByInput = {
@@ -186183,6 +188160,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -186709,6 +188689,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -186947,7 +188930,10 @@ export namespace Prisma {
     registrationWindowId: string
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -187297,6 +189283,8 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -187306,8 +189294,11 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceUpdateOneWithoutCieEntryAssignmentsNestedInput
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
     carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutCandidateInput = {
@@ -187319,6 +189310,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -187326,6 +189320,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutCandidateInput = {
@@ -187337,6 +189333,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -188047,6 +190046,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -188067,7 +190068,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     registrationWorkspace?: RegistrationWorkspaceUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
-    examSession?: ExamSessionUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
+    examSession?: ExamSessionUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
     createdByUser?: UserUpdateOneRequiredWithoutOfflineWithdrawalRefundsCreatedNestedInput
     completedByUser?: UserUpdateOneWithoutOfflineWithdrawalRefundsCompletedNestedInput
     allocations?: FeeRefundAllocationUpdateManyWithoutOfflineWithdrawalRefundNestedInput
@@ -188079,7 +190081,10 @@ export namespace Prisma {
     registrationWindowId?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -188109,7 +190114,10 @@ export namespace Prisma {
     registrationWindowId?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -188312,6 +190320,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -188427,7 +190438,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -188499,6 +190513,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -188943,6 +190960,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     workspaces?: RegistrationWorkspaceUpdateManyWithoutFeeStageNestedInput
     registrations?: StudentExamRegistrationUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutFeeStageNestedInput
     auditLogs?: RegistrationAuditLogUpdateManyWithoutFeeStageNestedInput
   }
 
@@ -188963,6 +190981,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     workspaces?: RegistrationWorkspaceUncheckedUpdateManyWithoutFeeStageNestedInput
     registrations?: StudentExamRegistrationUncheckedUpdateManyWithoutFeeStageNestedInput
+    cieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutFeeStageNestedInput
     auditLogs?: RegistrationAuditLogUncheckedUpdateManyWithoutFeeStageNestedInput
   }
 
@@ -189072,6 +191091,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateWithoutRegistrationWindowInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -189089,6 +191110,7 @@ export namespace Prisma {
     subject?: SubjectUpdateOneWithoutFeeRulesNestedInput
     paper?: PaperUpdateOneWithoutFeeRulesNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeRulesNestedInput
+    cieSyllabusOption?: CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput
     createdBy?: UserUpdateOneWithoutFeeRulesCreatedNestedInput
   }
 
@@ -189100,6 +191122,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -189122,6 +191147,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -189447,6 +191475,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -189467,7 +191497,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     registrationWorkspace?: RegistrationWorkspaceUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     candidate?: CandidateUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
-    examSession?: ExamSessionUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
+    examSession?: ExamSessionUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
     createdByUser?: UserUpdateOneRequiredWithoutOfflineWithdrawalRefundsCreatedNestedInput
     completedByUser?: UserUpdateOneWithoutOfflineWithdrawalRefundsCompletedNestedInput
     allocations?: FeeRefundAllocationUpdateManyWithoutOfflineWithdrawalRefundNestedInput
@@ -189479,7 +191510,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -189509,7 +191543,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -189659,6 +191696,8 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -189668,8 +191707,11 @@ export namespace Prisma {
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
     carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutRegistrationWindowInput = {
@@ -189681,6 +191723,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -189688,6 +191733,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutRegistrationWindowInput = {
@@ -189699,6 +191746,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -189752,6 +191802,106 @@ export namespace Prisma {
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type FeeRuleCreateManyCieSyllabusOptionInput = {
+    id?: string
+    registrationWindowId: string
+    examBoardId: string
+    examSeriesId: string
+    qualificationId: string
+    subjectId?: string | null
+    paperId?: string | null
+    examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    entryType?: $Enums.FeeEntryType
+    costCurrency: $Enums.FeeCurrency
+    costAmount: Decimal | DecimalJsLike | number | string
+    exchangeRateToCny?: Decimal | DecimalJsLike | number | string | null
+    markupType: $Enums.FeeMarkupType
+    markupValue?: Decimal | DecimalJsLike | number | string | null
+    salesCurrency: $Enums.FeeCurrency
+    salesAmount?: Decimal | DecimalJsLike | number | string | null
+    isActive?: boolean
+    createdByUserId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FeeRuleUpdateWithoutCieSyllabusOptionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
+    costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exchangeRateToCny?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    markupType?: EnumFeeMarkupTypeFieldUpdateOperationsInput | $Enums.FeeMarkupType
+    markupValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
+    salesAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutFeeRulesNestedInput
+    examBoard?: ExamBoardUpdateOneRequiredWithoutFeeRulesNestedInput
+    examSeries?: ExamSeriesUpdateOneRequiredWithoutFeeRulesNestedInput
+    qualification?: QualificationUpdateOneRequiredWithoutFeeRulesNestedInput
+    subject?: SubjectUpdateOneWithoutFeeRulesNestedInput
+    paper?: PaperUpdateOneWithoutFeeRulesNestedInput
+    examSession?: ExamSessionUpdateOneWithoutFeeRulesNestedInput
+    createdBy?: UserUpdateOneWithoutFeeRulesCreatedNestedInput
+  }
+
+  export type FeeRuleUncheckedUpdateWithoutCieSyllabusOptionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    examBoardId?: StringFieldUpdateOperationsInput | string
+    examSeriesId?: StringFieldUpdateOperationsInput | string
+    qualificationId?: StringFieldUpdateOperationsInput | string
+    subjectId?: NullableStringFieldUpdateOperationsInput | string | null
+    paperId?: NullableStringFieldUpdateOperationsInput | string | null
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
+    costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exchangeRateToCny?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    markupType?: EnumFeeMarkupTypeFieldUpdateOperationsInput | $Enums.FeeMarkupType
+    markupValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
+    salesAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FeeRuleUncheckedUpdateManyWithoutCieSyllabusOptionInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    examBoardId?: StringFieldUpdateOperationsInput | string
+    examSeriesId?: StringFieldUpdateOperationsInput | string
+    qualificationId?: StringFieldUpdateOperationsInput | string
+    subjectId?: NullableStringFieldUpdateOperationsInput | string | null
+    paperId?: NullableStringFieldUpdateOperationsInput | string | null
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
+    costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exchangeRateToCny?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    markupType?: EnumFeeMarkupTypeFieldUpdateOperationsInput | $Enums.FeeMarkupType
+    markupValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
+    salesAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInput = {
     id?: string
     previousCentreNumber: string
@@ -189761,6 +191911,71 @@ export namespace Prisma {
     verifiedByUserId?: string | null
     verifiedAt?: Date | string | null
     verificationRemarks?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type FeeStatementItemCreateManyCieEntryAssignmentInput = {
+    id?: string
+    feeStatementId: string
+    serviceType?: $Enums.FeeScheduleServiceType | null
+    feeScheduleId?: string | null
+    feeScheduleVersionSnapshot?: number | null
+    serviceNameSnapshot?: string | null
+    examSessionId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
+    examBoardSnapshot: string
+    qualificationSnapshot?: string | null
+    subjectSnapshot?: string | null
+    paperCodeSnapshot?: string | null
+    paperTitleSnapshot?: string | null
+    entryTypeSnapshot?: $Enums.FeeEntryType | null
+    costCurrencySnapshot: $Enums.FeeCurrency
+    costAmountSnapshot: Decimal | DecimalJsLike | number | string
+    exchangeRateSnapshot?: Decimal | DecimalJsLike | number | string | null
+    markupTypeSnapshot?: $Enums.FeeMarkupType | null
+    markupValueSnapshot?: Decimal | DecimalJsLike | number | string | null
+    salesCurrencySnapshot?: $Enums.FeeCurrency | null
+    salesAmountSnapshot?: Decimal | DecimalJsLike | number | string | null
+    salesGbpAmountSnapshot?: Decimal | DecimalJsLike | number | string | null
+    salesCnyAmountSnapshot?: Decimal | DecimalJsLike | number | string | null
+    displayCurrencySnapshot: $Enums.FeeStatementDisplayCurrency
+    lineTotalGbp: Decimal | DecimalJsLike | number | string
+    lineTotalCny: Decimal | DecimalJsLike | number | string
+    quantity?: number
+    createdAt?: Date | string
+  }
+
+  export type OfflineWithdrawalRefundCreateManyCieEntryAssignmentInput = {
+    id?: string
+    registrationWorkspaceId: string
+    registrationWindowId: string
+    candidateId?: string | null
+    studentId?: string | null
+    registrationId?: string | null
+    examSessionId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    paperCodeSnapshot: string
+    subjectSnapshot: string
+    feeStageCode: $Enums.FeeEntryType
+    salesAmountGbp: Decimal | DecimalJsLike | number | string
+    salesAmountCny?: Decimal | DecimalJsLike | number | string | null
+    configuredRefundPercent: Decimal | DecimalJsLike | number | string
+    paymentFeePercent: Decimal | DecimalJsLike | number | string
+    effectiveRefundPercent: Decimal | DecimalJsLike | number | string
+    creditGbp: Decimal | DecimalJsLike | number | string
+    creditCny?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.OfflineWithdrawalRefundStatus
+    policyNotes?: string | null
+    calculationNotes?: string | null
+    createdByUserId: string
+    completedAt?: Date | string | null
+    completedByUserId?: string | null
+    offlineReference?: string | null
+    offlineNote?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -189800,6 +192015,203 @@ export namespace Prisma {
     verifiedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FeeStatementItemUpdateWithoutCieEntryAssignmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    serviceType?: NullableEnumFeeScheduleServiceTypeFieldUpdateOperationsInput | $Enums.FeeScheduleServiceType | null
+    feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
+    serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    examBoardSnapshot?: StringFieldUpdateOperationsInput | string
+    qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    paperCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    paperTitleSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    entryTypeSnapshot?: NullableEnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType | null
+    costCurrencySnapshot?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
+    costAmountSnapshot?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exchangeRateSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    markupTypeSnapshot?: NullableEnumFeeMarkupTypeFieldUpdateOperationsInput | $Enums.FeeMarkupType | null
+    markupValueSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesCurrencySnapshot?: NullableEnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency | null
+    salesAmountSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesGbpAmountSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesCnyAmountSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    displayCurrencySnapshot?: EnumFeeStatementDisplayCurrencyFieldUpdateOperationsInput | $Enums.FeeStatementDisplayCurrency
+    lineTotalGbp?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lineTotalCny?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    feeStatement?: FeeStatementUpdateOneRequiredWithoutItemsNestedInput
+    feeSchedule?: FeeScheduleUpdateOneWithoutFeeStatementItemsNestedInput
+    examSession?: ExamSessionUpdateOneWithoutFeeStatementItemsNestedInput
+  }
+
+  export type FeeStatementItemUncheckedUpdateWithoutCieEntryAssignmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    feeStatementId?: StringFieldUpdateOperationsInput | string
+    serviceType?: NullableEnumFeeScheduleServiceTypeFieldUpdateOperationsInput | $Enums.FeeScheduleServiceType | null
+    feeScheduleId?: NullableStringFieldUpdateOperationsInput | string | null
+    feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
+    serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    examBoardSnapshot?: StringFieldUpdateOperationsInput | string
+    qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    paperCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    paperTitleSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    entryTypeSnapshot?: NullableEnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType | null
+    costCurrencySnapshot?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
+    costAmountSnapshot?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exchangeRateSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    markupTypeSnapshot?: NullableEnumFeeMarkupTypeFieldUpdateOperationsInput | $Enums.FeeMarkupType | null
+    markupValueSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesCurrencySnapshot?: NullableEnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency | null
+    salesAmountSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesGbpAmountSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesCnyAmountSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    displayCurrencySnapshot?: EnumFeeStatementDisplayCurrencyFieldUpdateOperationsInput | $Enums.FeeStatementDisplayCurrency
+    lineTotalGbp?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lineTotalCny?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    feeStatementId?: StringFieldUpdateOperationsInput | string
+    serviceType?: NullableEnumFeeScheduleServiceTypeFieldUpdateOperationsInput | $Enums.FeeScheduleServiceType | null
+    feeScheduleId?: NullableStringFieldUpdateOperationsInput | string | null
+    feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
+    serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    examBoardSnapshot?: StringFieldUpdateOperationsInput | string
+    qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    paperCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    paperTitleSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    entryTypeSnapshot?: NullableEnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType | null
+    costCurrencySnapshot?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
+    costAmountSnapshot?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exchangeRateSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    markupTypeSnapshot?: NullableEnumFeeMarkupTypeFieldUpdateOperationsInput | $Enums.FeeMarkupType | null
+    markupValueSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesCurrencySnapshot?: NullableEnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency | null
+    salesAmountSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesGbpAmountSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    salesCnyAmountSnapshot?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    displayCurrencySnapshot?: EnumFeeStatementDisplayCurrencyFieldUpdateOperationsInput | $Enums.FeeStatementDisplayCurrency
+    lineTotalGbp?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lineTotalCny?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OfflineWithdrawalRefundUpdateWithoutCieEntryAssignmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
+    subjectSnapshot?: StringFieldUpdateOperationsInput | string
+    feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    salesAmountGbp?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    salesAmountCny?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    configuredRefundPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentFeePercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    effectiveRefundPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    creditGbp?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    creditCny?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumOfflineWithdrawalRefundStatusFieldUpdateOperationsInput | $Enums.OfflineWithdrawalRefundStatus
+    policyNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    calculationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    offlineReference?: NullableStringFieldUpdateOperationsInput | string | null
+    offlineNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrationWorkspace?: RegistrationWorkspaceUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
+    registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
+    candidate?: CandidateUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    examSession?: ExamSessionUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    createdByUser?: UserUpdateOneRequiredWithoutOfflineWithdrawalRefundsCreatedNestedInput
+    completedByUser?: UserUpdateOneWithoutOfflineWithdrawalRefundsCompletedNestedInput
+    allocations?: FeeRefundAllocationUpdateManyWithoutOfflineWithdrawalRefundNestedInput
+  }
+
+  export type OfflineWithdrawalRefundUncheckedUpdateWithoutCieEntryAssignmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWorkspaceId?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
+    subjectSnapshot?: StringFieldUpdateOperationsInput | string
+    feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    salesAmountGbp?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    salesAmountCny?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    configuredRefundPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentFeePercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    effectiveRefundPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    creditGbp?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    creditCny?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumOfflineWithdrawalRefundStatusFieldUpdateOperationsInput | $Enums.OfflineWithdrawalRefundStatus
+    policyNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    calculationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    offlineReference?: NullableStringFieldUpdateOperationsInput | string | null
+    offlineNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    allocations?: FeeRefundAllocationUncheckedUpdateManyWithoutOfflineWithdrawalRefundNestedInput
+  }
+
+  export type OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWorkspaceId?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    candidateId?: NullableStringFieldUpdateOperationsInput | string | null
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
+    subjectSnapshot?: StringFieldUpdateOperationsInput | string
+    feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    salesAmountGbp?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    salesAmountCny?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    configuredRefundPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    paymentFeePercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    effectiveRefundPercent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    creditGbp?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    creditCny?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumOfflineWithdrawalRefundStatusFieldUpdateOperationsInput | $Enums.OfflineWithdrawalRefundStatus
+    policyNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    calculationNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdByUserId?: StringFieldUpdateOperationsInput | string
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    offlineReference?: NullableStringFieldUpdateOperationsInput | string | null
+    offlineNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -189885,6 +192297,26 @@ export namespace Prisma {
     entryType?: $Enums.FeeEntryType
     entryTypeOverridden?: boolean
     entryTypeOverrideReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CieEntryAssignmentCreateManyFeeStageInput = {
+    id?: string
+    registrationWindowId: string
+    registrationWorkspaceId?: string | null
+    candidateId: string
+    studentId?: string | null
+    subjectId: string
+    syllabusCode: string
+    optionCode: string
+    cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    lockedAt?: Date | string | null
+    status?: $Enums.RegistrationStatus
+    confirmedByUserId?: string | null
+    confirmedAt?: Date | string | null
+    rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -190195,6 +192627,72 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CieEntryAssignmentUpdateWithoutFeeStageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+    confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    registrationWorkspace?: RegistrationWorkspaceUpdateOneWithoutCieEntryAssignmentsNestedInput
+    candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
+    subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
+  }
+
+  export type CieEntryAssignmentUncheckedUpdateWithoutFeeStageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    registrationWorkspaceId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: StringFieldUpdateOperationsInput | string
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectId?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+    confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+  }
+
+  export type CieEntryAssignmentUncheckedUpdateManyWithoutFeeStageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    registrationWorkspaceId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: StringFieldUpdateOperationsInput | string
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectId?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+    confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type RegistrationAuditLogUpdateWithoutFeeStageInput = {
     id?: StringFieldUpdateOperationsInput | string
     action?: EnumRegistrationAuditActionFieldUpdateOperationsInput | $Enums.RegistrationAuditAction
@@ -190442,7 +192940,10 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
-    examSessionId: string
+    examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -190489,6 +192990,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -190995,6 +193499,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -191015,7 +193521,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     candidate?: CandidateUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
-    examSession?: ExamSessionUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
+    examSession?: ExamSessionUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
     createdByUser?: UserUpdateOneRequiredWithoutOfflineWithdrawalRefundsCreatedNestedInput
     completedByUser?: UserUpdateOneWithoutOfflineWithdrawalRefundsCompletedNestedInput
     allocations?: FeeRefundAllocationUpdateManyWithoutOfflineWithdrawalRefundNestedInput
@@ -191027,7 +193534,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -191057,7 +193567,10 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
-    examSessionId?: StringFieldUpdateOperationsInput | string
+    examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -191132,6 +193645,8 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -191141,8 +193656,11 @@ export namespace Prisma {
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
     carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutRegistrationWorkspaceInput = {
@@ -191154,6 +193672,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -191161,6 +193682,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutRegistrationWorkspaceInput = {
@@ -191172,6 +193695,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -191667,6 +194193,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -192385,6 +194914,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateWithoutExamBoardInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -192402,6 +194933,7 @@ export namespace Prisma {
     subject?: SubjectUpdateOneWithoutFeeRulesNestedInput
     paper?: PaperUpdateOneWithoutFeeRulesNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeRulesNestedInput
+    cieSyllabusOption?: CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput
     createdBy?: UserUpdateOneWithoutFeeRulesCreatedNestedInput
   }
 
@@ -192413,6 +194945,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -192435,6 +194970,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -192956,6 +195494,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     examSeries?: ExamSeriesUpdateOneRequiredWithoutCieSyllabusOptionsNestedInput
     subject?: SubjectUpdateOneWithoutCieSyllabusOptionsNestedInput
+    feeRules?: FeeRuleUpdateManyWithoutCieSyllabusOptionNestedInput
   }
 
   export type CieSyllabusOptionUncheckedUpdateWithoutExamBoardInput = {
@@ -192976,6 +195515,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    feeRules?: FeeRuleUncheckedUpdateManyWithoutCieSyllabusOptionNestedInput
   }
 
   export type CieSyllabusOptionUncheckedUpdateManyWithoutExamBoardInput = {
@@ -193031,6 +195571,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -193209,6 +195752,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateWithoutQualificationInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -193226,6 +195771,7 @@ export namespace Prisma {
     subject?: SubjectUpdateOneWithoutFeeRulesNestedInput
     paper?: PaperUpdateOneWithoutFeeRulesNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeRulesNestedInput
+    cieSyllabusOption?: CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput
     createdBy?: UserUpdateOneWithoutFeeRulesCreatedNestedInput
   }
 
@@ -193237,6 +195783,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -193259,6 +195808,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -193559,6 +196111,9 @@ export namespace Prisma {
     qualificationId: string
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -193701,6 +196256,9 @@ export namespace Prisma {
     syllabusCode: string
     optionCode: string
     cashInRequested?: boolean
+    entryType?: $Enums.FeeEntryType
+    feeStageId?: string | null
+    lockedAt?: Date | string | null
     status?: $Enums.RegistrationStatus
     confirmedByUserId?: string | null
     confirmedAt?: Date | string | null
@@ -194024,6 +196582,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateWithoutSubjectInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -194041,6 +196601,7 @@ export namespace Prisma {
     qualification?: QualificationUpdateOneRequiredWithoutFeeRulesNestedInput
     paper?: PaperUpdateOneWithoutFeeRulesNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeRulesNestedInput
+    cieSyllabusOption?: CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput
     createdBy?: UserUpdateOneWithoutFeeRulesCreatedNestedInput
   }
 
@@ -194052,6 +196613,9 @@ export namespace Prisma {
     qualificationId?: StringFieldUpdateOperationsInput | string
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -194074,6 +196638,9 @@ export namespace Prisma {
     qualificationId?: StringFieldUpdateOperationsInput | string
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -194407,6 +196974,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     examBoard?: ExamBoardUpdateOneRequiredWithoutCieSyllabusOptionsNestedInput
     examSeries?: ExamSeriesUpdateOneRequiredWithoutCieSyllabusOptionsNestedInput
+    feeRules?: FeeRuleUpdateManyWithoutCieSyllabusOptionNestedInput
   }
 
   export type CieSyllabusOptionUncheckedUpdateWithoutSubjectInput = {
@@ -194427,6 +196995,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    feeRules?: FeeRuleUncheckedUpdateManyWithoutCieSyllabusOptionNestedInput
   }
 
   export type CieSyllabusOptionUncheckedUpdateManyWithoutSubjectInput = {
@@ -194454,6 +197023,8 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
@@ -194463,8 +197034,11 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceUpdateOneWithoutCieEntryAssignmentsNestedInput
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
+    feeStage?: RegistrationFeeStageUpdateOneWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
     carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutSubjectInput = {
@@ -194476,6 +197050,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -194483,6 +197060,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    feeStatementItems?: FeeStatementItemUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
+    offlineWithdrawalRefunds?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutSubjectInput = {
@@ -194494,6 +197073,9 @@ export namespace Prisma {
     syllabusCode?: StringFieldUpdateOperationsInput | string
     optionCode?: StringFieldUpdateOperationsInput | string
     cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
+    feeStageId?: NullableStringFieldUpdateOperationsInput | string | null
+    lockedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -194584,6 +197166,9 @@ export namespace Prisma {
     qualificationId: string
     subjectId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -194923,6 +197508,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateWithoutPaperInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -194940,6 +197527,7 @@ export namespace Prisma {
     qualification?: QualificationUpdateOneRequiredWithoutFeeRulesNestedInput
     subject?: SubjectUpdateOneWithoutFeeRulesNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeRulesNestedInput
+    cieSyllabusOption?: CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput
     createdBy?: UserUpdateOneWithoutFeeRulesCreatedNestedInput
   }
 
@@ -194951,6 +197539,9 @@ export namespace Prisma {
     qualificationId?: StringFieldUpdateOperationsInput | string
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -194973,6 +197564,9 @@ export namespace Prisma {
     qualificationId?: StringFieldUpdateOperationsInput | string
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -195328,6 +197922,9 @@ export namespace Prisma {
     subjectId?: string | null
     paperId?: string | null
     examSessionId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -195911,6 +198508,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateWithoutExamSeriesInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -195928,6 +198527,7 @@ export namespace Prisma {
     subject?: SubjectUpdateOneWithoutFeeRulesNestedInput
     paper?: PaperUpdateOneWithoutFeeRulesNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeRulesNestedInput
+    cieSyllabusOption?: CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput
     createdBy?: UserUpdateOneWithoutFeeRulesCreatedNestedInput
   }
 
@@ -195939,6 +198539,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -195961,6 +198564,9 @@ export namespace Prisma {
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -196404,6 +199010,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     examBoard?: ExamBoardUpdateOneRequiredWithoutCieSyllabusOptionsNestedInput
     subject?: SubjectUpdateOneWithoutCieSyllabusOptionsNestedInput
+    feeRules?: FeeRuleUpdateManyWithoutCieSyllabusOptionNestedInput
   }
 
   export type CieSyllabusOptionUncheckedUpdateWithoutExamSeriesInput = {
@@ -196424,6 +199031,7 @@ export namespace Prisma {
     active?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    feeRules?: FeeRuleUncheckedUpdateManyWithoutCieSyllabusOptionNestedInput
   }
 
   export type CieSyllabusOptionUncheckedUpdateManyWithoutExamSeriesInput = {
@@ -196581,6 +199189,9 @@ export namespace Prisma {
     qualificationId: string
     subjectId?: string | null
     paperId?: string | null
+    cieSyllabusCode?: string | null
+    cieOptionCode?: string | null
+    cieSyllabusOptionId?: string | null
     entryType?: $Enums.FeeEntryType
     costCurrency: $Enums.FeeCurrency
     costAmount: Decimal | DecimalJsLike | number | string
@@ -196602,6 +199213,10 @@ export namespace Prisma {
     feeScheduleId?: string | null
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -196684,6 +199299,9 @@ export namespace Prisma {
     candidateId?: string | null
     studentId?: string | null
     registrationId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
     paperCodeSnapshot: string
     subjectSnapshot: string
     feeStageCode: $Enums.FeeEntryType
@@ -197099,6 +199717,8 @@ export namespace Prisma {
 
   export type FeeRuleUpdateWithoutExamSessionInput = {
     id?: StringFieldUpdateOperationsInput | string
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -197116,6 +199736,7 @@ export namespace Prisma {
     qualification?: QualificationUpdateOneRequiredWithoutFeeRulesNestedInput
     subject?: SubjectUpdateOneWithoutFeeRulesNestedInput
     paper?: PaperUpdateOneWithoutFeeRulesNestedInput
+    cieSyllabusOption?: CieSyllabusOptionUpdateOneWithoutFeeRulesNestedInput
     createdBy?: UserUpdateOneWithoutFeeRulesCreatedNestedInput
   }
 
@@ -197127,6 +199748,9 @@ export namespace Prisma {
     qualificationId?: StringFieldUpdateOperationsInput | string
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -197149,6 +199773,9 @@ export namespace Prisma {
     qualificationId?: StringFieldUpdateOperationsInput | string
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     paperId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCode?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusOptionId?: NullableStringFieldUpdateOperationsInput | string | null
     entryType?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
     costCurrency?: EnumFeeCurrencyFieldUpdateOperationsInput | $Enums.FeeCurrency
     costAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -197168,6 +199795,9 @@ export namespace Prisma {
     serviceType?: NullableEnumFeeScheduleServiceTypeFieldUpdateOperationsInput | $Enums.FeeScheduleServiceType | null
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -197190,6 +199820,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     feeStatement?: FeeStatementUpdateOneRequiredWithoutItemsNestedInput
     feeSchedule?: FeeScheduleUpdateOneWithoutFeeStatementItemsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutFeeStatementItemsNestedInput
   }
 
   export type FeeStatementItemUncheckedUpdateWithoutExamSessionInput = {
@@ -197199,6 +199830,10 @@ export namespace Prisma {
     feeScheduleId?: NullableStringFieldUpdateOperationsInput | string | null
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -197228,6 +199863,10 @@ export namespace Prisma {
     feeScheduleId?: NullableStringFieldUpdateOperationsInput | string | null
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -197413,6 +200052,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -197434,6 +200075,7 @@ export namespace Prisma {
     registrationWorkspace?: RegistrationWorkspaceUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutOfflineWithdrawalRefundsNestedInput
     candidate?: CandidateUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutOfflineWithdrawalRefundsNestedInput
     createdByUser?: UserUpdateOneRequiredWithoutOfflineWithdrawalRefundsCreatedNestedInput
     completedByUser?: UserUpdateOneWithoutOfflineWithdrawalRefundsCompletedNestedInput
     allocations?: FeeRefundAllocationUpdateManyWithoutOfflineWithdrawalRefundNestedInput
@@ -197446,6 +200088,9 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -197476,6 +200121,9 @@ export namespace Prisma {
     candidateId?: NullableStringFieldUpdateOperationsInput | string | null
     studentId?: NullableStringFieldUpdateOperationsInput | string | null
     registrationId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     paperCodeSnapshot?: StringFieldUpdateOperationsInput | string
     subjectSnapshot?: StringFieldUpdateOperationsInput | string
     feeStageCode?: EnumFeeEntryTypeFieldUpdateOperationsInput | $Enums.FeeEntryType
@@ -197921,6 +200569,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
     examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -198378,6 +201030,9 @@ export namespace Prisma {
     serviceType?: NullableEnumFeeScheduleServiceTypeFieldUpdateOperationsInput | $Enums.FeeScheduleServiceType | null
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -198400,6 +201055,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     feeSchedule?: FeeScheduleUpdateOneWithoutFeeStatementItemsNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeStatementItemsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutFeeStatementItemsNestedInput
   }
 
   export type FeeStatementItemUncheckedUpdateWithoutFeeStatementInput = {
@@ -198409,6 +201065,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -198438,6 +201098,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -199527,6 +202191,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: number | null
     serviceNameSnapshot?: string | null
     examSessionId?: string | null
+    cieEntryAssignmentId?: string | null
+    cieSyllabusCodeSnapshot?: string | null
+    cieOptionCodeSnapshot?: string | null
+    cieComponentListSnapshot?: string | null
     examBoardSnapshot: string
     qualificationSnapshot?: string | null
     subjectSnapshot?: string | null
@@ -199577,6 +202245,9 @@ export namespace Prisma {
     serviceType?: NullableEnumFeeScheduleServiceTypeFieldUpdateOperationsInput | $Enums.FeeScheduleServiceType | null
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -199599,6 +202270,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     feeStatement?: FeeStatementUpdateOneRequiredWithoutItemsNestedInput
     examSession?: ExamSessionUpdateOneWithoutFeeStatementItemsNestedInput
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneWithoutFeeStatementItemsNestedInput
   }
 
   export type FeeStatementItemUncheckedUpdateWithoutFeeScheduleInput = {
@@ -199608,6 +202280,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
@@ -199637,6 +202313,10 @@ export namespace Prisma {
     feeScheduleVersionSnapshot?: NullableIntFieldUpdateOperationsInput | number | null
     serviceNameSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieEntryAssignmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    cieSyllabusCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieOptionCodeSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    cieComponentListSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     examBoardSnapshot?: StringFieldUpdateOperationsInput | string
     qualificationSnapshot?: NullableStringFieldUpdateOperationsInput | string | null
     subjectSnapshot?: NullableStringFieldUpdateOperationsInput | string | null

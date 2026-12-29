@@ -160,6 +160,9 @@ export async function applyPostLockAdjustment(
     );
   }
 
+  const { assertNotCiePaperLevelChange } = await import("@/lib/cie/assert-option-level");
+  await assertNotCiePaperLevelChange(workspace.registrationWindowId);
+
   const registrationNumberBefore = workspace.registrationNumber;
   const confirmationNumberBefore = workspace.confirmationNumber;
 

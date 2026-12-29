@@ -80,13 +80,30 @@ export async function ensureWorkspaceLockedForBilling(workspaceId: string) {
     select: { lockedAt: true },
   });
 
-  if (!lockedRegistration?.lockedAt) {
+  if (lockedRegistration?.lockedAt) {
+    return prisma.registrationWorkspace.update({
+      where: { id: workspaceId },
+      data: { lockedAt: lockedRegistration.lockedAt },
+      select: { id: true, lockedAt: true },
+    });
+  }
+
+  const lockedAssignment = await prisma.cieEntryAssignment.findFirst({
+    where: {
+      registrationWorkspaceId: workspaceId,
+      status: "LOCKED",
+      lockedAt: { not: null },
+    },
+    orderBy: { lockedAt: "desc" },
+    select: { lockedAt: true },
+  });
+  if (!lockedAssignment?.lockedAt) {
     throw new FeeError("Registration workspace is not locked");
   }
 
   return prisma.registrationWorkspace.update({
     where: { id: workspaceId },
-    data: { lockedAt: lockedRegistration.lockedAt },
+    data: { lockedAt: lockedAssignment.lockedAt },
     select: { id: true, lockedAt: true },
   });
 }
@@ -129,6 +146,18 @@ export async function validateWorkspaceFees(workspaceId: string): Promise<{
   if (!workspace) throw new FeeError("Registration workspace not found");
   await ensureWorkspaceLockedForBilling(workspaceId);
   await assertCieCarryForwardReadyOrThrow(workspaceId);
+
+  const { workspaceIsCie, validateCieOptionFees } = await import("@/lib/fees/cie-option-billing");
+  if (await workspaceIsCie(workspaceId)) {
+    const warnings = await validateCieOptionFees(workspaceId);
+    return {
+      warnings,
+      canGenerate: warnings.length === 0,
+      candidateRegistrationFeeWarning: null,
+      candidateRegistrationFeePreview: null,
+      includeCandidateRegistrationFee: false,
+    };
+  }
 
   const rules = await prisma.feeRule.findMany({
     where: { registrationWindowId: workspace.registrationWindowId, isActive: true },
@@ -226,6 +255,13 @@ export async function buildFeeLinesForWorkspace(
   await ensureWorkspaceLockedForBilling(workspaceId);
   await assertCieCarryForwardReadyOrThrow(workspaceId);
 
+  const { workspaceIsCie, buildCieOptionFeeLinesForWorkspace } = await import(
+    "@/lib/fees/cie-option-billing"
+  );
+  if (await workspaceIsCie(workspaceId)) {
+    return buildCieOptionFeeLinesForWorkspace(workspaceId, displayCurrency);
+  }
+
   const rules = await prisma.feeRule.findMany({
     where: { registrationWindowId: workspace.registrationWindowId, isActive: true },
   });
@@ -293,7 +329,11 @@ export async function buildFeeLinesForWorkspace(
     });
   }
 
-  if (workspace.includeCandidateRegistrationFee) {
+  const { workspaceIsCie: workspaceIsCieForCandidateFee } = await import(
+    "@/lib/fees/cie-option-billing"
+  );
+  const cieWorkspace = await workspaceIsCieForCandidateFee(workspaceId);
+  if (workspace.includeCandidateRegistrationFee && !cieWorkspace) {
     const schedule = await loadCandidateRegistrationFeeSchedule(
       workspace.registrationWindow.examBoardId,
     );
@@ -677,6 +717,9 @@ function mapFeeLineToStatementItemCreate(
     serviceType: line.serviceType ?? null,
     feeScheduleVersionSnapshot: line.feeScheduleVersionSnapshot ?? null,
     serviceNameSnapshot: line.serviceNameSnapshot ?? null,
+    cieSyllabusCodeSnapshot: line.cieSyllabusCodeSnapshot ?? null,
+    cieOptionCodeSnapshot: line.cieOptionCodeSnapshot ?? null,
+    cieComponentListSnapshot: line.cieComponentListSnapshot ?? null,
     examBoardSnapshot: line.examBoardSnapshot,
     qualificationSnapshot: line.qualificationSnapshot ?? null,
     subjectSnapshot: line.subjectSnapshot ?? null,
@@ -701,6 +744,9 @@ function mapFeeLineToStatementItemCreate(
   }
   if (line.examSessionId) {
     item.examSession = { connect: { id: line.examSessionId } };
+  }
+  if (line.cieEntryAssignmentId) {
+    item.cieEntryAssignment = { connect: { id: line.cieEntryAssignmentId } };
   }
 
   return item;

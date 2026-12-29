@@ -1,4 +1,4 @@
-import { RegistrationWindowFeeRules } from "@/components/fees/RegistrationWindowFeeRules";
+import { RegistrationWindowFeeRulesSwitch } from "@/components/fees/RegistrationWindowFeeRulesSwitch";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -11,7 +11,7 @@ export default async function AdminRegistrationWindowFeesPage({
   const { id } = await params;
 
   return (
-    <RegistrationWindowFeeRules
+    <RegistrationWindowFeeRulesSwitch
       windowId={id}
       basePath="/admin/registration-windows"
       canConfigure

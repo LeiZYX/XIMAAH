@@ -9,9 +9,22 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.5.8";
+export const CURRENT_VERSION = "1.6.0";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.6.0",
+    releaseDate: "2026-12-29",
+    summary:
+      "Cambridge fees are charged once per registered syllabus option, with Normal, Late, and High Late prices on each option.",
+    changes: [
+      "Cambridge registration windows list fee rules by syllabus option instead of by paper",
+      "Staff can sync series options at £0, prefill one set of prices by syllabus or the whole series, then edit any option",
+      "Fee statements, previews, summaries, and exports show one Cambridge line per option, including the option code, component list, and fee stage",
+      "Carry forward and other assessment are included in the option price; Candidate Registration Fee is not added to Cambridge statements",
+      "Cambridge withdrawal refunds use the option statement amount and the window stage refund percent",
+    ],
+  },
   {
     version: "1.5.8",
     releaseDate: "2026-12-29",
