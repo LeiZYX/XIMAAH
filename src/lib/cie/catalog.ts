@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import {
   carryForwardRecordLimits,
   parseComponentCodeList,
+  sittingComponentCodes,
 } from "@/lib/cie/component-kind";
 import {
   normalizeComponentCode,
@@ -109,6 +110,15 @@ export function toOptionDefs(rows: CieSyllabusOptionRecord[]): CieOptionDef[] {
     syllabusCode: row.syllabusCode,
     optionCode: row.optionCode,
     componentCodes: row.componentCodes,
+  }));
+}
+
+/** Option defs for compose matching: only examination components need selected sessions. */
+export function toSittingOptionDefs(rows: CieSyllabusOptionRecord[]): CieOptionDef[] {
+  return rows.map((row) => ({
+    syllabusCode: row.syllabusCode,
+    optionCode: row.optionCode,
+    componentCodes: sittingComponentCodes(row),
   }));
 }
 

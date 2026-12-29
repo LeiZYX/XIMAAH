@@ -5,7 +5,7 @@ import {
   listCieOptionsForSeries,
   listCieOptionsForSyllabus,
   resolveSubjectForSyllabus,
-  toOptionDefs,
+  toSittingOptionDefs,
   type CieSyllabusOptionRecord,
 } from "@/lib/cie/catalog";
 import {
@@ -116,7 +116,7 @@ function findSessionsForOption(
   if (found.size !== needed.size) {
     const missing = [...needed].filter((c) => !found.has(c));
     throw new RegistrationError(
-      `No exam sessions in this window for components: ${missing.join(", ")}`,
+      `No exam sessions in this window for examination components: ${missing.join(", ")}. Add Exam Sessions for these papers in the applicable series, or mark them as carry-forward or other assessment on the CIE option if they do not need a sitting.`,
       400,
     );
   }
@@ -203,7 +203,7 @@ export async function previewCieOptionMatch(params: {
   }
 
   const components = sessions.map((s) => paperComponentCode(s.paper.code));
-  const match = matchOptionForComponents(toOptionDefs(options), components);
+  const match = matchOptionForComponents(toSittingOptionDefs(options), components);
   return { subject, options, match, components };
 }
 

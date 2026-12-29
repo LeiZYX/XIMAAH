@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { classifyOptionComponent } from "@/lib/cie/component-kind";
 import { normalizeComponentCode } from "@/lib/cie/option-match";
 
 function matchesSyllabusQuery(label: string, query: string): boolean {
@@ -214,7 +215,6 @@ export function CieOptionRegistrationForm({
 
   const selectedOption = optionsForSyllabus.find((row) => row.optionCode === optionCode);
   const carryForwardCodes = selectedOption?.carryForwardComponentCodes ?? [];
-  const otherCodes = selectedOption?.otherComponentCodes ?? [];
   const needsCarryForward = carryForwardCodes.length > 0;
 
   const loadSessions = useCallback(async () => {
@@ -443,13 +443,14 @@ export function CieOptionRegistrationForm({
                     <span>
                       {component.code}
                       {component.title ? ` — ${component.title}` : ""}
-                      {component.inCombination && carryForwardCodes.includes(component.code)
-                        ? " · Carry forward"
-                        : component.inCombination && otherCodes.includes(component.code)
-                          ? " · Other assessment"
-                          : component.inCombination
-                            ? " · Examination"
-                            : ""}
+                      {component.inCombination && selectedOption
+                        ? classifyOptionComponent(component.code, selectedOption) ===
+                          "CARRY_FORWARD"
+                          ? " · Carry forward"
+                          : classifyOptionComponent(component.code, selectedOption) === "OTHER"
+                            ? " · Other assessment"
+                            : " · Examination"
+                        : ""}
                       {component.date ? (
                         <span className="block text-xs text-slate-500">
                           {new Date(component.date).toLocaleString()}

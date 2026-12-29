@@ -9,9 +9,18 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.5.5";
+export const CURRENT_VERSION = "1.5.6";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.5.6",
+    releaseDate: "2026-12-29",
+    summary: "CIE registration only requires exam sessions for examination components.",
+    changes: [
+      "CIE option registration no longer looks for Exam Sessions on carry-forward or other assessment components",
+      "If examination papers are still missing sessions, registration explains that those papers need sessions in the series",
+    ],
+  },
   {
     version: "1.5.5",
     releaseDate: "2026-12-29",

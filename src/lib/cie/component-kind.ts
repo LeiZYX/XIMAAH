@@ -27,11 +27,13 @@ export function classifyOptionComponent(
 export function sittingComponentCodes(option: {
   componentCodes: string[];
   carryForwardComponentCodes?: unknown;
+  otherComponentCodes?: unknown;
 }): string[] {
   const carry = new Set(parseComponentCodeList(option.carryForwardComponentCodes));
+  const other = new Set(parseComponentCodeList(option.otherComponentCodes));
   return option.componentCodes
     .map(normalizeComponentCode)
-    .filter((code) => code && !carry.has(code));
+    .filter((code) => code && !carry.has(code) && !other.has(code));
 }
 
 export function optionRequiresCarryForward(option: {

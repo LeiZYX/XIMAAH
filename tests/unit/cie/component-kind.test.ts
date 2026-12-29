@@ -19,8 +19,8 @@ describe("CIE component kinds", () => {
     expect(classifyOptionComponent("03", option)).toBe("OTHER");
   });
 
-  it("keeps sitting components and drops carry-forward papers", () => {
-    expect(sittingComponentCodes(option)).toEqual(["12", "03"]);
+  it("keeps only examination sitting components", () => {
+    expect(sittingComponentCodes(option)).toEqual(["12"]);
   });
 
   it("requires carry-forward records only when carry-forward codes exist", () => {
