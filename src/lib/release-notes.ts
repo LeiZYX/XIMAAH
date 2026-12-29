@@ -9,9 +9,20 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.5.7";
+export const CURRENT_VERSION = "1.5.8";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.5.8",
+    releaseDate: "2026-12-29",
+    summary:
+      "Registered CIE options now show the option code and its component numbers, with Withdraw as the only drop action.",
+    changes: [
+      "A registered Cambridge syllabus lists the chosen option code under the subject name",
+      "The option code is followed by every component number that belongs to that option, including carry-forward and other assessment components",
+      "CIE paper rows no longer show Selected or a per-paper Remove button; Withdraw remains on the option header",
+    ],
+  },
   {
     version: "1.5.7",
     releaseDate: "2026-12-29",

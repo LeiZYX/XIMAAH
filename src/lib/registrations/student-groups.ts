@@ -27,6 +27,7 @@ export interface StudentRegistrationRow {
     syllabusCode: string;
     optionCode: string;
     cashInRequested: boolean;
+    componentCodes?: string[];
     carryForwardRecords?: Array<{
       sourceType: string;
       previousCentreNumber: string;

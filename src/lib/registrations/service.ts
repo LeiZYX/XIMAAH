@@ -33,6 +33,7 @@ import {
   maybeClearEdexcelRegistrationFeeAndUciAfterSubjectRemoval,
 } from "@/lib/registrations/edexcel-uci-registration";
 import { isCieExamBoard } from "@/lib/exam-boards/branch";
+import { parseComponentCodeList } from "@/lib/cie/component-kind";
 
 export { registrationInclude } from "@/lib/registrations/include";
 
@@ -555,6 +556,7 @@ async function attachCieAssignmentsToStudentRows<
       syllabusCode: true,
       optionCode: true,
       cashInRequested: true,
+      registrationWindow: { select: { examSeriesId: true } },
       carryForwardRecords: {
         select: {
           sourceType: true,
@@ -565,6 +567,27 @@ async function attachCieAssignmentsToStudentRows<
       },
     },
   });
+  const seriesIds = [...new Set(assignments.map((row) => row.registrationWindow.examSeriesId))];
+  const options =
+    seriesIds.length === 0
+      ? []
+      : await prisma.cieSyllabusOption.findMany({
+          where: { examSeriesId: { in: seriesIds } },
+          select: {
+            examSeriesId: true,
+            syllabusCode: true,
+            optionCode: true,
+            componentCodes: true,
+          },
+        });
+  const optionKey = (seriesId: string, syllabus: string, option: string) =>
+    `${seriesId}:${syllabus.trim().toUpperCase()}:${option.trim().toUpperCase()}`;
+  const componentCodesByOption = new Map(
+    options.map((row) => [
+      optionKey(row.examSeriesId, row.syllabusCode, row.optionCode),
+      parseComponentCodeList(row.componentCodes),
+    ]),
+  );
   const byWindowSubject = new Map(
     assignments.map((row) => [`${row.registrationWindowId}:${row.subjectId}`, row]),
   );
@@ -589,6 +612,14 @@ async function attachCieAssignmentsToStudentRows<
             syllabusCode: assignment.syllabusCode,
             optionCode: assignment.optionCode,
             cashInRequested: assignment.cashInRequested,
+            componentCodes:
+              componentCodesByOption.get(
+                optionKey(
+                  assignment.registrationWindow.examSeriesId,
+                  assignment.syllabusCode,
+                  assignment.optionCode,
+                ),
+              ) ?? [],
             carryForwardRecords: assignment.carryForwardRecords,
           }
         : null,

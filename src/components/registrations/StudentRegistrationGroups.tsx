@@ -295,6 +295,15 @@ function WindowCard({
                     ? isCieExamBoard(firstExam.examBoard.code, firstExam.examBoard.name)
                     : false;
                   const carryForwardRecords = firstExam?.cieAssignment?.carryForwardRecords ?? [];
+                  const optionCode = firstExam?.cieAssignment?.optionCode?.trim() || "";
+                  const optionComponentCodes = (firstExam?.cieAssignment?.componentCodes ?? [])
+                    .map((code) => code.trim())
+                    .filter(Boolean);
+                  const optionLabel = optionCode
+                    ? optionComponentCodes.length > 0
+                      ? `${optionCode} · ${optionComponentCodes.join(", ")}`
+                      : optionCode
+                    : "";
                   const withdrawExam = subject.exams.find(
                     (exam) =>
                       exam.status === "ACTIVE" && isRegistrationWindowOpen(exam.registrationWindow),
@@ -306,11 +315,14 @@ function WindowCard({
                   return (
                   <div key={subject.subjectName}>
                     {isCie ? (
-                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2">
+                      <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
+                        <div className="space-y-1">
                           <p className="text-sm font-medium text-slate-800">{syllabusLabel}</p>
+                          {optionLabel ? (
+                            <p className="text-sm font-medium text-slate-800">{optionLabel}</p>
+                          ) : null}
                           {carryForwardRecords.length > 0 ? (
-                            <span className="text-xs text-slate-600">
+                            <p className="text-xs text-slate-600">
                               Carry forward:{" "}
                               {carryForwardRecords
                                 .map((record) =>
@@ -319,7 +331,7 @@ function WindowCard({
                                     : `${record.previousCentreNumber}/${record.previousCandidateNumber} (${record.verificationStatus.toLowerCase()})`,
                                 )
                                 .join(", ")}
-                            </span>
+                            </p>
                           ) : null}
                         </div>
                         {withdrawExam ? (
@@ -360,11 +372,13 @@ function WindowCard({
                                   ? ` · ${exam.examSession.startTime}`
                                   : ""}
                               </p>
-                              <p className="mt-1 text-xs text-slate-500">
-                                {registrationStatusLabel(exam.status)}
-                              </p>
+                              {!isCie || exam.status !== "ACTIVE" ? (
+                                <p className="mt-1 text-xs text-slate-500">
+                                  {registrationStatusLabel(exam.status)}
+                                </p>
+                              ) : null}
                             </div>
-                            {editable ? (
+                            {editable && !isCie ? (
                               <button
                                 type="button"
                                 disabled={actionId === exam.id}
