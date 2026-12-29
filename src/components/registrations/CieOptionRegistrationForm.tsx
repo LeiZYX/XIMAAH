@@ -341,28 +341,37 @@ export function CieOptionRegistrationForm({
       />
 
       {optionsForSyllabus.length > 0 ? (
-        <fieldset className="space-y-2">
-          <legend className="text-sm text-slate-600">Combination</legend>
-          <div className="space-y-1 rounded-lg border border-slate-200 p-2">
-            {optionsForSyllabus.map((option) => (
-              <label
-                key={option.id}
-                className="flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-sm text-slate-800 hover:bg-slate-50"
-              >
-                <input
-                  type="radio"
-                  name="cie-combination"
-                  checked={option.optionCode === optionCode}
-                  onChange={() => setOptionCode(option.optionCode)}
-                  className="mt-1"
-                />
-                <span>
-                  {option.optionCode} ({option.componentCodes.join(", ")})
-                </span>
-              </label>
-            ))}
+        <div className="space-y-2">
+          <p className="text-sm text-slate-600">Combination</p>
+          <div
+            role="tablist"
+            aria-label="Combination"
+            className="flex flex-wrap gap-1 rounded-lg border border-slate-200 p-1"
+          >
+            {optionsForSyllabus.map((option) => {
+              const selected = option.optionCode === optionCode;
+              const papers = option.componentCodes.join(", ");
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-label={`${option.optionCode} (${papers})`}
+                  title={papers}
+                  onClick={() => setOptionCode(option.optionCode)}
+                  className={`rounded-md px-3 py-1.5 text-sm font-medium ${
+                    selected
+                      ? "bg-indigo-600 text-white"
+                      : "text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  {option.optionCode}
+                </button>
+              );
+            })}
           </div>
-        </fieldset>
+        </div>
       ) : null}
 
       {selectedOption ? (

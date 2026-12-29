@@ -9,9 +9,18 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.5.3";
+export const CURRENT_VERSION = "1.5.4";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.5.4",
+    releaseDate: "2026-12-29",
+    summary: "CIE registration shows option combinations as tabs.",
+    changes: [
+      "CIE registration shows syllabus combinations as tabs instead of a radio list",
+      "Combination tabs show the option name only; hover to see the paper numbers",
+    ],
+  },
   {
     version: "1.5.3",
     releaseDate: "2026-12-29",
