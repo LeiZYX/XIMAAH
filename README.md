@@ -132,6 +132,8 @@ cp .env.production.example .env
 docker compose up -d --build
 ```
 
+The app image build runs `prisma generate` and `next build`, including TypeScript. The builder stage sets `NODE_OPTIONS=--max-old-space-size=2048` so that type check can load the generated Prisma client. The running app container stays at 1024 MB.
+
 4. Apply database migrations:
 
 ```bash

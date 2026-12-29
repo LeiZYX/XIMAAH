@@ -33,7 +33,9 @@ ENV CI=1
 ENV NPM_CONFIG_LOGLEVEL=verbose
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NEXT_PRIVATE_BUILD_VERBOSE=1
-ENV NODE_OPTIONS=--max-old-space-size=1024
+# next build type-checks the app, including the generated Prisma client (~10 MB of .d.ts).
+# 1024 MB OOMs during "Running TypeScript"; 2048 MB leaves headroom for later schema growth.
+ENV NODE_OPTIONS=--max-old-space-size=2048
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
