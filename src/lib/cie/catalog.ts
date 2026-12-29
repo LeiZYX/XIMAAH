@@ -1,5 +1,9 @@
 import { prisma } from "@/lib/prisma";
 import {
+  carryForwardRecordLimits,
+  parseComponentCodeList,
+} from "@/lib/cie/component-kind";
+import {
   normalizeComponentCode,
   parseJsonStringArray,
   type CieOptionDef,
@@ -15,6 +19,11 @@ export type CieSyllabusOptionRecord = {
   syllabusTitle: string | null;
   optionCode: string;
   componentCodes: string[];
+  carryForwardComponentCodes: string[];
+  otherComponentCodes: string[];
+  officialDescription: string | null;
+  carryForwardMinRecords: number;
+  carryForwardMaxRecords: number;
   disallowedSyllabusCodes: string[];
   subjectId: string | null;
   notes: string | null;
@@ -29,11 +38,23 @@ function mapOption(row: {
   syllabusTitle: string | null;
   optionCode: string;
   componentCodes: unknown;
+  carryForwardComponentCodes?: unknown;
+  otherComponentCodes?: unknown;
+  officialDescription?: string | null;
+  carryForwardMinRecords?: number | null;
+  carryForwardMaxRecords?: number | null;
   disallowedSyllabusCodes: unknown;
   subjectId: string | null;
   notes: string | null;
   active: boolean;
 }): CieSyllabusOptionRecord {
+  const componentCodes = parseJsonStringArray(row.componentCodes).map(normalizeComponentCode);
+  const carryForwardComponentCodes = parseComponentCodeList(row.carryForwardComponentCodes);
+  const limits = carryForwardRecordLimits({
+    carryForwardComponentCodes,
+    carryForwardMinRecords: row.carryForwardMinRecords,
+    carryForwardMaxRecords: row.carryForwardMaxRecords,
+  });
   return {
     id: row.id,
     examBoardId: row.examBoardId,
@@ -41,7 +62,12 @@ function mapOption(row: {
     syllabusCode: row.syllabusCode.trim().toUpperCase(),
     syllabusTitle: row.syllabusTitle,
     optionCode: row.optionCode.trim().toUpperCase(),
-    componentCodes: parseJsonStringArray(row.componentCodes).map(normalizeComponentCode),
+    componentCodes,
+    carryForwardComponentCodes,
+    otherComponentCodes: parseComponentCodeList(row.otherComponentCodes),
+    officialDescription: row.officialDescription ?? null,
+    carryForwardMinRecords: limits.min,
+    carryForwardMaxRecords: limits.max,
     disallowedSyllabusCodes: parseJsonStringArray(row.disallowedSyllabusCodes).map((c) =>
       c.trim().toUpperCase(),
     ),
@@ -108,11 +134,20 @@ export type CieOptionImportRow = {
   syllabusTitle?: string | null;
   optionCode: string;
   componentCodes: string[];
+  carryForwardComponentCodes?: string[];
+  otherComponentCodes?: string[];
+  officialDescription?: string | null;
+  carryForwardMinRecords?: number | null;
+  carryForwardMaxRecords?: number | null;
   disallowedSyllabusCodes?: string[];
   subjectId?: string | null;
   notes?: string | null;
   active?: boolean;
 };
+
+function normalizeOptionCodes(codes: string[] | undefined) {
+  return (codes ?? []).map(normalizeComponentCode).filter(Boolean);
+}
 
 export async function upsertCieOptionsForSeries(params: {
   examBoardId: string;
@@ -139,6 +174,24 @@ export async function upsertCieOptionsForSeries(params: {
     const optionCode = row.optionCode.trim().toUpperCase();
     if (!syllabusCode || !optionCode || row.componentCodes.length === 0) continue;
 
+    const componentCodes = row.componentCodes.map(normalizeComponentCode);
+    const carryForwardComponentCodes = normalizeOptionCodes(row.carryForwardComponentCodes);
+    const otherComponentCodes = normalizeOptionCodes(row.otherComponentCodes);
+    const componentSet = new Set(componentCodes);
+    for (const code of [...carryForwardComponentCodes, ...otherComponentCodes]) {
+      if (!componentSet.has(code)) {
+        throw new RegistrationError(
+          `Component ${code} is not in option ${syllabusCode}/${optionCode}.`,
+          400,
+        );
+      }
+    }
+    const limits = carryForwardRecordLimits({
+      carryForwardComponentCodes,
+      carryForwardMinRecords: row.carryForwardMinRecords,
+      carryForwardMaxRecords: row.carryForwardMaxRecords,
+    });
+
     await prisma.cieSyllabusOption.upsert({
       where: {
         examSeriesId_syllabusCode_optionCode: {
@@ -153,7 +206,12 @@ export async function upsertCieOptionsForSeries(params: {
         syllabusCode,
         syllabusTitle: row.syllabusTitle?.trim() || null,
         optionCode,
-        componentCodes: row.componentCodes.map(normalizeComponentCode),
+        componentCodes,
+        carryForwardComponentCodes,
+        otherComponentCodes,
+        officialDescription: row.officialDescription?.trim() || null,
+        carryForwardMinRecords: limits.min,
+        carryForwardMaxRecords: limits.max,
         disallowedSyllabusCodes: (row.disallowedSyllabusCodes ?? []).map((c) =>
           c.trim().toUpperCase(),
         ),
@@ -163,7 +221,12 @@ export async function upsertCieOptionsForSeries(params: {
       },
       update: {
         syllabusTitle: row.syllabusTitle?.trim() || null,
-        componentCodes: row.componentCodes.map(normalizeComponentCode),
+        componentCodes,
+        carryForwardComponentCodes,
+        otherComponentCodes,
+        officialDescription: row.officialDescription?.trim() || null,
+        carryForwardMinRecords: limits.min,
+        carryForwardMaxRecords: limits.max,
         disallowedSyllabusCodes: (row.disallowedSyllabusCodes ?? []).map((c) =>
           c.trim().toUpperCase(),
         ),

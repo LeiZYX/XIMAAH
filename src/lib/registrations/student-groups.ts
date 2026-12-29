@@ -27,6 +27,12 @@ export interface StudentRegistrationRow {
     syllabusCode: string;
     optionCode: string;
     cashInRequested: boolean;
+    carryForwardRecords?: Array<{
+      sourceType: string;
+      previousCentreNumber: string;
+      previousCandidateNumber: string;
+      verificationStatus: string;
+    }>;
   } | null;
   paper: { code: string; title: string; duration?: number | null };
   examSession: {

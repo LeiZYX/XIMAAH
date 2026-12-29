@@ -119,6 +119,11 @@ export type CieSyllabusOption = $Result.DefaultSelection<Prisma.$CieSyllabusOpti
  */
 export type CieEntryAssignment = $Result.DefaultSelection<Prisma.$CieEntryAssignmentPayload>
 /**
+ * Model CieStudentCarryForwardRecord
+ * Student carry-forward history used for one CIE syllabus option entry.
+ */
+export type CieStudentCarryForwardRecord = $Result.DefaultSelection<Prisma.$CieStudentCarryForwardRecordPayload>
+/**
  * Model RegistrationWindowIncludedSeries
  * Applicable exam sessions for a registration window (exam series / seasons per board).
  * Product label: "Applicable Exam Sessions". Stored as ExamSeries rows.
@@ -530,10 +535,33 @@ export const RegistrationAuditAction: {
   POST_STUDENT_CLOSE_ADJUSTMENT: 'POST_STUDENT_CLOSE_ADJUSTMENT',
   POST_WINDOW_CLOSE_OVERRIDE: 'POST_WINDOW_CLOSE_OVERRIDE',
   CANDIDATE_REGISTRATION_FEE_ADDED: 'CANDIDATE_REGISTRATION_FEE_ADDED',
-  CANDIDATE_REGISTRATION_FEE_REMOVED: 'CANDIDATE_REGISTRATION_FEE_REMOVED'
+  CANDIDATE_REGISTRATION_FEE_REMOVED: 'CANDIDATE_REGISTRATION_FEE_REMOVED',
+  CIE_CARRY_FORWARD_SUBMITTED: 'CIE_CARRY_FORWARD_SUBMITTED',
+  CIE_CARRY_FORWARD_UPDATED: 'CIE_CARRY_FORWARD_UPDATED',
+  CIE_CARRY_FORWARD_VERIFIED: 'CIE_CARRY_FORWARD_VERIFIED',
+  CIE_CARRY_FORWARD_REJECTED: 'CIE_CARRY_FORWARD_REJECTED'
 };
 
 export type RegistrationAuditAction = (typeof RegistrationAuditAction)[keyof typeof RegistrationAuditAction]
+
+
+export const CieCarryForwardSourceType: {
+  INTERNAL: 'INTERNAL',
+  EXTERNAL: 'EXTERNAL'
+};
+
+export type CieCarryForwardSourceType = (typeof CieCarryForwardSourceType)[keyof typeof CieCarryForwardSourceType]
+
+
+export const CieCarryForwardVerificationStatus: {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED',
+  NEEDS_CORRECTION: 'NEEDS_CORRECTION',
+  NOT_APPLICABLE: 'NOT_APPLICABLE'
+};
+
+export type CieCarryForwardVerificationStatus = (typeof CieCarryForwardVerificationStatus)[keyof typeof CieCarryForwardVerificationStatus]
 
 
 export const RegistrationChangeRequestType: {
@@ -1118,6 +1146,14 @@ export type RegistrationAuditAction = $Enums.RegistrationAuditAction
 
 export const RegistrationAuditAction: typeof $Enums.RegistrationAuditAction
 
+export type CieCarryForwardSourceType = $Enums.CieCarryForwardSourceType
+
+export const CieCarryForwardSourceType: typeof $Enums.CieCarryForwardSourceType
+
+export type CieCarryForwardVerificationStatus = $Enums.CieCarryForwardVerificationStatus
+
+export const CieCarryForwardVerificationStatus: typeof $Enums.CieCarryForwardVerificationStatus
+
 export type RegistrationChangeRequestType = $Enums.RegistrationChangeRequestType
 
 export const RegistrationChangeRequestType: typeof $Enums.RegistrationChangeRequestType
@@ -1629,6 +1665,16 @@ export class PrismaClient<
     * ```
     */
   get cieEntryAssignment(): Prisma.CieEntryAssignmentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.cieStudentCarryForwardRecord`: Exposes CRUD operations for the **CieStudentCarryForwardRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CieStudentCarryForwardRecords
+    * const cieStudentCarryForwardRecords = await prisma.cieStudentCarryForwardRecord.findMany()
+    * ```
+    */
+  get cieStudentCarryForwardRecord(): Prisma.CieStudentCarryForwardRecordDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.registrationWindowIncludedSeries`: Exposes CRUD operations for the **RegistrationWindowIncludedSeries** model.
@@ -2511,6 +2557,7 @@ export namespace Prisma {
     CieBoardSubmissionBaseline: 'CieBoardSubmissionBaseline',
     CieSyllabusOption: 'CieSyllabusOption',
     CieEntryAssignment: 'CieEntryAssignment',
+    CieStudentCarryForwardRecord: 'CieStudentCarryForwardRecord',
     RegistrationWindowIncludedSeries: 'RegistrationWindowIncludedSeries',
     RegistrationFeeStage: 'RegistrationFeeStage',
     RegistrationWorkspace: 'RegistrationWorkspace',
@@ -2571,7 +2618,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "loginLog" | "passwordResetToken" | "studentProfile" | "studentIdSequence" | "teacherProfile" | "systemEmailSettings" | "systemFeatureSettings" | "studentNotificationLog" | "userAuditLog" | "examDocumentAuditLog" | "candidate" | "candidateAuditLog" | "candidateExamIdentity" | "teacherAssignment" | "classHomeroomTeacher" | "registrationWindow" | "boardSubmissionBaseline" | "cieBoardSubmissionBaseline" | "cieSyllabusOption" | "cieEntryAssignment" | "registrationWindowIncludedSeries" | "registrationFeeStage" | "registrationWorkspace" | "studentExamRegistration" | "registrationAuditLog" | "registrationChangeRequest" | "registrationChangeRequestExamSession" | "studentAdjustmentRequest" | "studentAdjustmentRequestItem" | "examBoard" | "examBoardWithdrawalPolicy" | "qualification" | "subject" | "cashInCode" | "calendarSubjectSelection" | "calendarPaperSelection" | "paper" | "examSeries" | "examSession" | "keyDate" | "resource" | "sourceDocument" | "feeRule" | "exchangeRate" | "feeStatement" | "paymentOrder" | "feeStatementEvent" | "feeStatementItem" | "offlineWithdrawalRefund" | "feeRefund" | "feeRefundAllocation" | "feeAuditLog" | "reviewWindow" | "reviewWindowService" | "reviewRequest" | "cashInRequest" | "accessToScriptRequest" | "certificateRequest" | "feeSchedule" | "postResultsAuditLog" | "backupSetting" | "backupJob"
+      modelProps: "user" | "loginLog" | "passwordResetToken" | "studentProfile" | "studentIdSequence" | "teacherProfile" | "systemEmailSettings" | "systemFeatureSettings" | "studentNotificationLog" | "userAuditLog" | "examDocumentAuditLog" | "candidate" | "candidateAuditLog" | "candidateExamIdentity" | "teacherAssignment" | "classHomeroomTeacher" | "registrationWindow" | "boardSubmissionBaseline" | "cieBoardSubmissionBaseline" | "cieSyllabusOption" | "cieEntryAssignment" | "cieStudentCarryForwardRecord" | "registrationWindowIncludedSeries" | "registrationFeeStage" | "registrationWorkspace" | "studentExamRegistration" | "registrationAuditLog" | "registrationChangeRequest" | "registrationChangeRequestExamSession" | "studentAdjustmentRequest" | "studentAdjustmentRequestItem" | "examBoard" | "examBoardWithdrawalPolicy" | "qualification" | "subject" | "cashInCode" | "calendarSubjectSelection" | "calendarPaperSelection" | "paper" | "examSeries" | "examSession" | "keyDate" | "resource" | "sourceDocument" | "feeRule" | "exchangeRate" | "feeStatement" | "paymentOrder" | "feeStatementEvent" | "feeStatementItem" | "offlineWithdrawalRefund" | "feeRefund" | "feeRefundAllocation" | "feeAuditLog" | "reviewWindow" | "reviewWindowService" | "reviewRequest" | "cashInRequest" | "accessToScriptRequest" | "certificateRequest" | "feeSchedule" | "postResultsAuditLog" | "backupSetting" | "backupJob"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3958,6 +4005,72 @@ export namespace Prisma {
           count: {
             args: Prisma.CieEntryAssignmentCountArgs<ExtArgs>
             result: $Utils.Optional<CieEntryAssignmentCountAggregateOutputType> | number
+          }
+        }
+      }
+      CieStudentCarryForwardRecord: {
+        payload: Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>
+        fields: Prisma.CieStudentCarryForwardRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CieStudentCarryForwardRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CieStudentCarryForwardRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CieStudentCarryForwardRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CieStudentCarryForwardRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.CieStudentCarryForwardRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CieStudentCarryForwardRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CieStudentCarryForwardRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CieStudentCarryForwardRecordPayload>
+          }
+          findMany: {
+            args: Prisma.CieStudentCarryForwardRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CieStudentCarryForwardRecordPayload>[]
+          }
+          create: {
+            args: Prisma.CieStudentCarryForwardRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CieStudentCarryForwardRecordPayload>
+          }
+          createMany: {
+            args: Prisma.CieStudentCarryForwardRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          delete: {
+            args: Prisma.CieStudentCarryForwardRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CieStudentCarryForwardRecordPayload>
+          }
+          update: {
+            args: Prisma.CieStudentCarryForwardRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CieStudentCarryForwardRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.CieStudentCarryForwardRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CieStudentCarryForwardRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.CieStudentCarryForwardRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CieStudentCarryForwardRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.CieStudentCarryForwardRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCieStudentCarryForwardRecord>
+          }
+          groupBy: {
+            args: Prisma.CieStudentCarryForwardRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CieStudentCarryForwardRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CieStudentCarryForwardRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<CieStudentCarryForwardRecordCountAggregateOutputType> | number
           }
         }
       }
@@ -6850,6 +6963,7 @@ export namespace Prisma {
     cieBoardSubmissionBaseline?: CieBoardSubmissionBaselineOmit
     cieSyllabusOption?: CieSyllabusOptionOmit
     cieEntryAssignment?: CieEntryAssignmentOmit
+    cieStudentCarryForwardRecord?: CieStudentCarryForwardRecordOmit
     registrationWindowIncludedSeries?: RegistrationWindowIncludedSeriesOmit
     registrationFeeStage?: RegistrationFeeStageOmit
     registrationWorkspace?: RegistrationWorkspaceOmit
@@ -7019,6 +7133,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted: number
     studentCieEntryAssignments: number
     cieEntryAssignmentsConfirmed: number
+    cieCarryForwardRecordsVerified: number
     studentNotificationLogs: number
     studentAdjustmentRequests: number
     teacherReviewedStudentAdjustments: number
@@ -7076,6 +7191,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: boolean | UserCountOutputTypeCountCieBoardSubmissionBaselinesSubmittedArgs
     studentCieEntryAssignments?: boolean | UserCountOutputTypeCountStudentCieEntryAssignmentsArgs
     cieEntryAssignmentsConfirmed?: boolean | UserCountOutputTypeCountCieEntryAssignmentsConfirmedArgs
+    cieCarryForwardRecordsVerified?: boolean | UserCountOutputTypeCountCieCarryForwardRecordsVerifiedArgs
     studentNotificationLogs?: boolean | UserCountOutputTypeCountStudentNotificationLogsArgs
     studentAdjustmentRequests?: boolean | UserCountOutputTypeCountStudentAdjustmentRequestsArgs
     teacherReviewedStudentAdjustments?: boolean | UserCountOutputTypeCountTeacherReviewedStudentAdjustmentsArgs
@@ -7423,6 +7539,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountCieEntryAssignmentsConfirmedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CieEntryAssignmentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCieCarryForwardRecordsVerifiedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CieStudentCarryForwardRecordWhereInput
   }
 
   /**
@@ -7831,6 +7954,37 @@ export namespace Prisma {
    */
   export type RegistrationWindowCountOutputTypeCountStudentNotificationLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StudentNotificationLogWhereInput
+  }
+
+
+  /**
+   * Count Type CieEntryAssignmentCountOutputType
+   */
+
+  export type CieEntryAssignmentCountOutputType = {
+    carryForwardRecords: number
+  }
+
+  export type CieEntryAssignmentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    carryForwardRecords?: boolean | CieEntryAssignmentCountOutputTypeCountCarryForwardRecordsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CieEntryAssignmentCountOutputType without action
+   */
+  export type CieEntryAssignmentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieEntryAssignmentCountOutputType
+     */
+    select?: CieEntryAssignmentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CieEntryAssignmentCountOutputType without action
+   */
+  export type CieEntryAssignmentCountOutputTypeCountCarryForwardRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CieStudentCarryForwardRecordWhereInput
   }
 
 
@@ -9544,6 +9698,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: boolean | User$cieBoardSubmissionBaselinesSubmittedArgs<ExtArgs>
     studentCieEntryAssignments?: boolean | User$studentCieEntryAssignmentsArgs<ExtArgs>
     cieEntryAssignmentsConfirmed?: boolean | User$cieEntryAssignmentsConfirmedArgs<ExtArgs>
+    cieCarryForwardRecordsVerified?: boolean | User$cieCarryForwardRecordsVerifiedArgs<ExtArgs>
     studentNotificationLogs?: boolean | User$studentNotificationLogsArgs<ExtArgs>
     studentAdjustmentRequests?: boolean | User$studentAdjustmentRequestsArgs<ExtArgs>
     teacherReviewedStudentAdjustments?: boolean | User$teacherReviewedStudentAdjustmentsArgs<ExtArgs>
@@ -9623,6 +9778,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: boolean | User$cieBoardSubmissionBaselinesSubmittedArgs<ExtArgs>
     studentCieEntryAssignments?: boolean | User$studentCieEntryAssignmentsArgs<ExtArgs>
     cieEntryAssignmentsConfirmed?: boolean | User$cieEntryAssignmentsConfirmedArgs<ExtArgs>
+    cieCarryForwardRecordsVerified?: boolean | User$cieCarryForwardRecordsVerifiedArgs<ExtArgs>
     studentNotificationLogs?: boolean | User$studentNotificationLogsArgs<ExtArgs>
     studentAdjustmentRequests?: boolean | User$studentAdjustmentRequestsArgs<ExtArgs>
     teacherReviewedStudentAdjustments?: boolean | User$teacherReviewedStudentAdjustmentsArgs<ExtArgs>
@@ -9686,6 +9842,7 @@ export namespace Prisma {
       cieBoardSubmissionBaselinesSubmitted: Prisma.$CieBoardSubmissionBaselinePayload<ExtArgs>[]
       studentCieEntryAssignments: Prisma.$CieEntryAssignmentPayload<ExtArgs>[]
       cieEntryAssignmentsConfirmed: Prisma.$CieEntryAssignmentPayload<ExtArgs>[]
+      cieCarryForwardRecordsVerified: Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>[]
       studentNotificationLogs: Prisma.$StudentNotificationLogPayload<ExtArgs>[]
       studentAdjustmentRequests: Prisma.$StudentAdjustmentRequestPayload<ExtArgs>[]
       teacherReviewedStudentAdjustments: Prisma.$StudentAdjustmentRequestPayload<ExtArgs>[]
@@ -10097,6 +10254,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted<T extends User$cieBoardSubmissionBaselinesSubmittedArgs<ExtArgs> = {}>(args?: Subset<T, User$cieBoardSubmissionBaselinesSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CieBoardSubmissionBaselinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     studentCieEntryAssignments<T extends User$studentCieEntryAssignmentsArgs<ExtArgs> = {}>(args?: Subset<T, User$studentCieEntryAssignmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CieEntryAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     cieEntryAssignmentsConfirmed<T extends User$cieEntryAssignmentsConfirmedArgs<ExtArgs> = {}>(args?: Subset<T, User$cieEntryAssignmentsConfirmedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CieEntryAssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    cieCarryForwardRecordsVerified<T extends User$cieCarryForwardRecordsVerifiedArgs<ExtArgs> = {}>(args?: Subset<T, User$cieCarryForwardRecordsVerifiedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     studentNotificationLogs<T extends User$studentNotificationLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$studentNotificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentNotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     studentAdjustmentRequests<T extends User$studentAdjustmentRequestsArgs<ExtArgs> = {}>(args?: Subset<T, User$studentAdjustmentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentAdjustmentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     teacherReviewedStudentAdjustments<T extends User$teacherReviewedStudentAdjustmentsArgs<ExtArgs> = {}>(args?: Subset<T, User$teacherReviewedStudentAdjustmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StudentAdjustmentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -11670,6 +11828,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CieEntryAssignmentScalarFieldEnum | CieEntryAssignmentScalarFieldEnum[]
+  }
+
+  /**
+   * User.cieCarryForwardRecordsVerified
+   */
+  export type User$cieCarryForwardRecordsVerifiedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    where?: CieStudentCarryForwardRecordWhereInput
+    orderBy?: CieStudentCarryForwardRecordOrderByWithRelationInput | CieStudentCarryForwardRecordOrderByWithRelationInput[]
+    cursor?: CieStudentCarryForwardRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CieStudentCarryForwardRecordScalarFieldEnum | CieStudentCarryForwardRecordScalarFieldEnum[]
   }
 
   /**
@@ -31431,8 +31613,20 @@ export namespace Prisma {
 
   export type AggregateCieSyllabusOption = {
     _count: CieSyllabusOptionCountAggregateOutputType | null
+    _avg: CieSyllabusOptionAvgAggregateOutputType | null
+    _sum: CieSyllabusOptionSumAggregateOutputType | null
     _min: CieSyllabusOptionMinAggregateOutputType | null
     _max: CieSyllabusOptionMaxAggregateOutputType | null
+  }
+
+  export type CieSyllabusOptionAvgAggregateOutputType = {
+    carryForwardMinRecords: number | null
+    carryForwardMaxRecords: number | null
+  }
+
+  export type CieSyllabusOptionSumAggregateOutputType = {
+    carryForwardMinRecords: number | null
+    carryForwardMaxRecords: number | null
   }
 
   export type CieSyllabusOptionMinAggregateOutputType = {
@@ -31442,6 +31636,9 @@ export namespace Prisma {
     syllabusCode: string | null
     syllabusTitle: string | null
     optionCode: string | null
+    officialDescription: string | null
+    carryForwardMinRecords: number | null
+    carryForwardMaxRecords: number | null
     subjectId: string | null
     notes: string | null
     active: boolean | null
@@ -31456,6 +31653,9 @@ export namespace Prisma {
     syllabusCode: string | null
     syllabusTitle: string | null
     optionCode: string | null
+    officialDescription: string | null
+    carryForwardMinRecords: number | null
+    carryForwardMaxRecords: number | null
     subjectId: string | null
     notes: string | null
     active: boolean | null
@@ -31471,6 +31671,11 @@ export namespace Prisma {
     syllabusTitle: number
     optionCode: number
     componentCodes: number
+    carryForwardComponentCodes: number
+    otherComponentCodes: number
+    officialDescription: number
+    carryForwardMinRecords: number
+    carryForwardMaxRecords: number
     disallowedSyllabusCodes: number
     subjectId: number
     notes: number
@@ -31481,6 +31686,16 @@ export namespace Prisma {
   }
 
 
+  export type CieSyllabusOptionAvgAggregateInputType = {
+    carryForwardMinRecords?: true
+    carryForwardMaxRecords?: true
+  }
+
+  export type CieSyllabusOptionSumAggregateInputType = {
+    carryForwardMinRecords?: true
+    carryForwardMaxRecords?: true
+  }
+
   export type CieSyllabusOptionMinAggregateInputType = {
     id?: true
     examBoardId?: true
@@ -31488,6 +31703,9 @@ export namespace Prisma {
     syllabusCode?: true
     syllabusTitle?: true
     optionCode?: true
+    officialDescription?: true
+    carryForwardMinRecords?: true
+    carryForwardMaxRecords?: true
     subjectId?: true
     notes?: true
     active?: true
@@ -31502,6 +31720,9 @@ export namespace Prisma {
     syllabusCode?: true
     syllabusTitle?: true
     optionCode?: true
+    officialDescription?: true
+    carryForwardMinRecords?: true
+    carryForwardMaxRecords?: true
     subjectId?: true
     notes?: true
     active?: true
@@ -31517,6 +31738,11 @@ export namespace Prisma {
     syllabusTitle?: true
     optionCode?: true
     componentCodes?: true
+    carryForwardComponentCodes?: true
+    otherComponentCodes?: true
+    officialDescription?: true
+    carryForwardMinRecords?: true
+    carryForwardMaxRecords?: true
     disallowedSyllabusCodes?: true
     subjectId?: true
     notes?: true
@@ -31564,6 +31790,18 @@ export namespace Prisma {
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
+     * Select which fields to average
+    **/
+    _avg?: CieSyllabusOptionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CieSyllabusOptionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
      * Select which fields to find the minimum value
     **/
     _min?: CieSyllabusOptionMinAggregateInputType
@@ -31594,6 +31832,8 @@ export namespace Prisma {
     take?: number
     skip?: number
     _count?: CieSyllabusOptionCountAggregateInputType | true
+    _avg?: CieSyllabusOptionAvgAggregateInputType
+    _sum?: CieSyllabusOptionSumAggregateInputType
     _min?: CieSyllabusOptionMinAggregateInputType
     _max?: CieSyllabusOptionMaxAggregateInputType
   }
@@ -31606,6 +31846,11 @@ export namespace Prisma {
     syllabusTitle: string | null
     optionCode: string
     componentCodes: JsonValue
+    carryForwardComponentCodes: JsonValue | null
+    otherComponentCodes: JsonValue | null
+    officialDescription: string | null
+    carryForwardMinRecords: number
+    carryForwardMaxRecords: number
     disallowedSyllabusCodes: JsonValue | null
     subjectId: string | null
     notes: string | null
@@ -31613,6 +31858,8 @@ export namespace Prisma {
     createdAt: Date
     updatedAt: Date
     _count: CieSyllabusOptionCountAggregateOutputType | null
+    _avg: CieSyllabusOptionAvgAggregateOutputType | null
+    _sum: CieSyllabusOptionSumAggregateOutputType | null
     _min: CieSyllabusOptionMinAggregateOutputType | null
     _max: CieSyllabusOptionMaxAggregateOutputType | null
   }
@@ -31639,6 +31886,11 @@ export namespace Prisma {
     syllabusTitle?: boolean
     optionCode?: boolean
     componentCodes?: boolean
+    carryForwardComponentCodes?: boolean
+    otherComponentCodes?: boolean
+    officialDescription?: boolean
+    carryForwardMinRecords?: boolean
+    carryForwardMaxRecords?: boolean
     disallowedSyllabusCodes?: boolean
     subjectId?: boolean
     notes?: boolean
@@ -31660,6 +31912,11 @@ export namespace Prisma {
     syllabusTitle?: boolean
     optionCode?: boolean
     componentCodes?: boolean
+    carryForwardComponentCodes?: boolean
+    otherComponentCodes?: boolean
+    officialDescription?: boolean
+    carryForwardMinRecords?: boolean
+    carryForwardMaxRecords?: boolean
     disallowedSyllabusCodes?: boolean
     subjectId?: boolean
     notes?: boolean
@@ -31668,7 +31925,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type CieSyllabusOptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "examBoardId" | "examSeriesId" | "syllabusCode" | "syllabusTitle" | "optionCode" | "componentCodes" | "disallowedSyllabusCodes" | "subjectId" | "notes" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["cieSyllabusOption"]>
+  export type CieSyllabusOptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "examBoardId" | "examSeriesId" | "syllabusCode" | "syllabusTitle" | "optionCode" | "componentCodes" | "carryForwardComponentCodes" | "otherComponentCodes" | "officialDescription" | "carryForwardMinRecords" | "carryForwardMaxRecords" | "disallowedSyllabusCodes" | "subjectId" | "notes" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["cieSyllabusOption"]>
   export type CieSyllabusOptionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     examBoard?: boolean | ExamBoardDefaultArgs<ExtArgs>
     examSeries?: boolean | ExamSeriesDefaultArgs<ExtArgs>
@@ -31693,6 +31950,23 @@ export namespace Prisma {
        * Component / paper numbers for this option, e.g. ["12","02"].
        */
       componentCodes: Prisma.JsonValue
+      /**
+       * Carry-forward component codes for this option. Empty means no carry forward.
+       */
+      carryForwardComponentCodes: Prisma.JsonValue | null
+      /**
+       * Other assessment component codes (coursework, oral, etc.).
+       */
+      otherComponentCodes: Prisma.JsonValue | null
+      officialDescription: string | null
+      /**
+       * Minimum history records required when carry-forward components exist.
+       */
+      carryForwardMinRecords: number
+      /**
+       * Maximum history records allowed when carry-forward components exist.
+       */
+      carryForwardMaxRecords: number
       /**
        * Syllabus codes that cannot be taken with this syllabus, e.g. ["0510"].
        */
@@ -32081,6 +32355,11 @@ export namespace Prisma {
     readonly syllabusTitle: FieldRef<"CieSyllabusOption", 'String'>
     readonly optionCode: FieldRef<"CieSyllabusOption", 'String'>
     readonly componentCodes: FieldRef<"CieSyllabusOption", 'Json'>
+    readonly carryForwardComponentCodes: FieldRef<"CieSyllabusOption", 'Json'>
+    readonly otherComponentCodes: FieldRef<"CieSyllabusOption", 'Json'>
+    readonly officialDescription: FieldRef<"CieSyllabusOption", 'String'>
+    readonly carryForwardMinRecords: FieldRef<"CieSyllabusOption", 'Int'>
+    readonly carryForwardMaxRecords: FieldRef<"CieSyllabusOption", 'Int'>
     readonly disallowedSyllabusCodes: FieldRef<"CieSyllabusOption", 'Json'>
     readonly subjectId: FieldRef<"CieSyllabusOption", 'String'>
     readonly notes: FieldRef<"CieSyllabusOption", 'String'>
@@ -32717,6 +32996,8 @@ export namespace Prisma {
     student?: boolean | CieEntryAssignment$studentArgs<ExtArgs>
     subject?: boolean | SubjectDefaultArgs<ExtArgs>
     confirmedBy?: boolean | CieEntryAssignment$confirmedByArgs<ExtArgs>
+    carryForwardRecords?: boolean | CieEntryAssignment$carryForwardRecordsArgs<ExtArgs>
+    _count?: boolean | CieEntryAssignmentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["cieEntryAssignment"]>
 
 
@@ -32747,6 +33028,8 @@ export namespace Prisma {
     student?: boolean | CieEntryAssignment$studentArgs<ExtArgs>
     subject?: boolean | SubjectDefaultArgs<ExtArgs>
     confirmedBy?: boolean | CieEntryAssignment$confirmedByArgs<ExtArgs>
+    carryForwardRecords?: boolean | CieEntryAssignment$carryForwardRecordsArgs<ExtArgs>
+    _count?: boolean | CieEntryAssignmentCountOutputTypeDefaultArgs<ExtArgs>
   }
 
   export type $CieEntryAssignmentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -32758,6 +33041,7 @@ export namespace Prisma {
       student: Prisma.$UserPayload<ExtArgs> | null
       subject: Prisma.$SubjectPayload<ExtArgs>
       confirmedBy: Prisma.$UserPayload<ExtArgs> | null
+      carryForwardRecords: Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -33127,6 +33411,7 @@ export namespace Prisma {
     student<T extends CieEntryAssignment$studentArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignment$studentArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     subject<T extends SubjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SubjectDefaultArgs<ExtArgs>>): Prisma__SubjectClient<$Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     confirmedBy<T extends CieEntryAssignment$confirmedByArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignment$confirmedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    carryForwardRecords<T extends CieEntryAssignment$carryForwardRecordsArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignment$carryForwardRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -33571,6 +33856,30 @@ export namespace Prisma {
   }
 
   /**
+   * CieEntryAssignment.carryForwardRecords
+   */
+  export type CieEntryAssignment$carryForwardRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    where?: CieStudentCarryForwardRecordWhereInput
+    orderBy?: CieStudentCarryForwardRecordOrderByWithRelationInput | CieStudentCarryForwardRecordOrderByWithRelationInput[]
+    cursor?: CieStudentCarryForwardRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CieStudentCarryForwardRecordScalarFieldEnum | CieStudentCarryForwardRecordScalarFieldEnum[]
+  }
+
+  /**
    * CieEntryAssignment without action
    */
   export type CieEntryAssignmentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -33586,6 +33895,1024 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CieEntryAssignmentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CieStudentCarryForwardRecord
+   */
+
+  export type AggregateCieStudentCarryForwardRecord = {
+    _count: CieStudentCarryForwardRecordCountAggregateOutputType | null
+    _min: CieStudentCarryForwardRecordMinAggregateOutputType | null
+    _max: CieStudentCarryForwardRecordMaxAggregateOutputType | null
+  }
+
+  export type CieStudentCarryForwardRecordMinAggregateOutputType = {
+    id: string | null
+    cieEntryAssignmentId: string | null
+    previousCentreNumber: string | null
+    previousCandidateNumber: string | null
+    sourceType: $Enums.CieCarryForwardSourceType | null
+    verificationStatus: $Enums.CieCarryForwardVerificationStatus | null
+    verifiedByUserId: string | null
+    verifiedAt: Date | null
+    verificationRemarks: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CieStudentCarryForwardRecordMaxAggregateOutputType = {
+    id: string | null
+    cieEntryAssignmentId: string | null
+    previousCentreNumber: string | null
+    previousCandidateNumber: string | null
+    sourceType: $Enums.CieCarryForwardSourceType | null
+    verificationStatus: $Enums.CieCarryForwardVerificationStatus | null
+    verifiedByUserId: string | null
+    verifiedAt: Date | null
+    verificationRemarks: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CieStudentCarryForwardRecordCountAggregateOutputType = {
+    id: number
+    cieEntryAssignmentId: number
+    previousCentreNumber: number
+    previousCandidateNumber: number
+    sourceType: number
+    verificationStatus: number
+    verifiedByUserId: number
+    verifiedAt: number
+    verificationRemarks: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CieStudentCarryForwardRecordMinAggregateInputType = {
+    id?: true
+    cieEntryAssignmentId?: true
+    previousCentreNumber?: true
+    previousCandidateNumber?: true
+    sourceType?: true
+    verificationStatus?: true
+    verifiedByUserId?: true
+    verifiedAt?: true
+    verificationRemarks?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CieStudentCarryForwardRecordMaxAggregateInputType = {
+    id?: true
+    cieEntryAssignmentId?: true
+    previousCentreNumber?: true
+    previousCandidateNumber?: true
+    sourceType?: true
+    verificationStatus?: true
+    verifiedByUserId?: true
+    verifiedAt?: true
+    verificationRemarks?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CieStudentCarryForwardRecordCountAggregateInputType = {
+    id?: true
+    cieEntryAssignmentId?: true
+    previousCentreNumber?: true
+    previousCandidateNumber?: true
+    sourceType?: true
+    verificationStatus?: true
+    verifiedByUserId?: true
+    verifiedAt?: true
+    verificationRemarks?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CieStudentCarryForwardRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CieStudentCarryForwardRecord to aggregate.
+     */
+    where?: CieStudentCarryForwardRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CieStudentCarryForwardRecords to fetch.
+     */
+    orderBy?: CieStudentCarryForwardRecordOrderByWithRelationInput | CieStudentCarryForwardRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CieStudentCarryForwardRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CieStudentCarryForwardRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CieStudentCarryForwardRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CieStudentCarryForwardRecords
+    **/
+    _count?: true | CieStudentCarryForwardRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CieStudentCarryForwardRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CieStudentCarryForwardRecordMaxAggregateInputType
+  }
+
+  export type GetCieStudentCarryForwardRecordAggregateType<T extends CieStudentCarryForwardRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregateCieStudentCarryForwardRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCieStudentCarryForwardRecord[P]>
+      : GetScalarType<T[P], AggregateCieStudentCarryForwardRecord[P]>
+  }
+
+
+
+
+  export type CieStudentCarryForwardRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CieStudentCarryForwardRecordWhereInput
+    orderBy?: CieStudentCarryForwardRecordOrderByWithAggregationInput | CieStudentCarryForwardRecordOrderByWithAggregationInput[]
+    by: CieStudentCarryForwardRecordScalarFieldEnum[] | CieStudentCarryForwardRecordScalarFieldEnum
+    having?: CieStudentCarryForwardRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CieStudentCarryForwardRecordCountAggregateInputType | true
+    _min?: CieStudentCarryForwardRecordMinAggregateInputType
+    _max?: CieStudentCarryForwardRecordMaxAggregateInputType
+  }
+
+  export type CieStudentCarryForwardRecordGroupByOutputType = {
+    id: string
+    cieEntryAssignmentId: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus: $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId: string | null
+    verifiedAt: Date | null
+    verificationRemarks: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: CieStudentCarryForwardRecordCountAggregateOutputType | null
+    _min: CieStudentCarryForwardRecordMinAggregateOutputType | null
+    _max: CieStudentCarryForwardRecordMaxAggregateOutputType | null
+  }
+
+  type GetCieStudentCarryForwardRecordGroupByPayload<T extends CieStudentCarryForwardRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CieStudentCarryForwardRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CieStudentCarryForwardRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CieStudentCarryForwardRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], CieStudentCarryForwardRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CieStudentCarryForwardRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    cieEntryAssignmentId?: boolean
+    previousCentreNumber?: boolean
+    previousCandidateNumber?: boolean
+    sourceType?: boolean
+    verificationStatus?: boolean
+    verifiedByUserId?: boolean
+    verifiedAt?: boolean
+    verificationRemarks?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    cieEntryAssignment?: boolean | CieEntryAssignmentDefaultArgs<ExtArgs>
+    verifiedBy?: boolean | CieStudentCarryForwardRecord$verifiedByArgs<ExtArgs>
+  }, ExtArgs["result"]["cieStudentCarryForwardRecord"]>
+
+
+
+  export type CieStudentCarryForwardRecordSelectScalar = {
+    id?: boolean
+    cieEntryAssignmentId?: boolean
+    previousCentreNumber?: boolean
+    previousCandidateNumber?: boolean
+    sourceType?: boolean
+    verificationStatus?: boolean
+    verifiedByUserId?: boolean
+    verifiedAt?: boolean
+    verificationRemarks?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CieStudentCarryForwardRecordOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "cieEntryAssignmentId" | "previousCentreNumber" | "previousCandidateNumber" | "sourceType" | "verificationStatus" | "verifiedByUserId" | "verifiedAt" | "verificationRemarks" | "createdAt" | "updatedAt", ExtArgs["result"]["cieStudentCarryForwardRecord"]>
+  export type CieStudentCarryForwardRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cieEntryAssignment?: boolean | CieEntryAssignmentDefaultArgs<ExtArgs>
+    verifiedBy?: boolean | CieStudentCarryForwardRecord$verifiedByArgs<ExtArgs>
+  }
+
+  export type $CieStudentCarryForwardRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CieStudentCarryForwardRecord"
+    objects: {
+      cieEntryAssignment: Prisma.$CieEntryAssignmentPayload<ExtArgs>
+      verifiedBy: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      cieEntryAssignmentId: string
+      previousCentreNumber: string
+      previousCandidateNumber: string
+      sourceType: $Enums.CieCarryForwardSourceType
+      verificationStatus: $Enums.CieCarryForwardVerificationStatus
+      verifiedByUserId: string | null
+      verifiedAt: Date | null
+      verificationRemarks: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["cieStudentCarryForwardRecord"]>
+    composites: {}
+  }
+
+  type CieStudentCarryForwardRecordGetPayload<S extends boolean | null | undefined | CieStudentCarryForwardRecordDefaultArgs> = $Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload, S>
+
+  type CieStudentCarryForwardRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CieStudentCarryForwardRecordFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CieStudentCarryForwardRecordCountAggregateInputType | true
+    }
+
+  export interface CieStudentCarryForwardRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CieStudentCarryForwardRecord'], meta: { name: 'CieStudentCarryForwardRecord' } }
+    /**
+     * Find zero or one CieStudentCarryForwardRecord that matches the filter.
+     * @param {CieStudentCarryForwardRecordFindUniqueArgs} args - Arguments to find a CieStudentCarryForwardRecord
+     * @example
+     * // Get one CieStudentCarryForwardRecord
+     * const cieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CieStudentCarryForwardRecordFindUniqueArgs>(args: SelectSubset<T, CieStudentCarryForwardRecordFindUniqueArgs<ExtArgs>>): Prisma__CieStudentCarryForwardRecordClient<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CieStudentCarryForwardRecord that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CieStudentCarryForwardRecordFindUniqueOrThrowArgs} args - Arguments to find a CieStudentCarryForwardRecord
+     * @example
+     * // Get one CieStudentCarryForwardRecord
+     * const cieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CieStudentCarryForwardRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, CieStudentCarryForwardRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CieStudentCarryForwardRecordClient<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CieStudentCarryForwardRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CieStudentCarryForwardRecordFindFirstArgs} args - Arguments to find a CieStudentCarryForwardRecord
+     * @example
+     * // Get one CieStudentCarryForwardRecord
+     * const cieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CieStudentCarryForwardRecordFindFirstArgs>(args?: SelectSubset<T, CieStudentCarryForwardRecordFindFirstArgs<ExtArgs>>): Prisma__CieStudentCarryForwardRecordClient<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CieStudentCarryForwardRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CieStudentCarryForwardRecordFindFirstOrThrowArgs} args - Arguments to find a CieStudentCarryForwardRecord
+     * @example
+     * // Get one CieStudentCarryForwardRecord
+     * const cieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CieStudentCarryForwardRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, CieStudentCarryForwardRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__CieStudentCarryForwardRecordClient<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CieStudentCarryForwardRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CieStudentCarryForwardRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CieStudentCarryForwardRecords
+     * const cieStudentCarryForwardRecords = await prisma.cieStudentCarryForwardRecord.findMany()
+     * 
+     * // Get first 10 CieStudentCarryForwardRecords
+     * const cieStudentCarryForwardRecords = await prisma.cieStudentCarryForwardRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const cieStudentCarryForwardRecordWithIdOnly = await prisma.cieStudentCarryForwardRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CieStudentCarryForwardRecordFindManyArgs>(args?: SelectSubset<T, CieStudentCarryForwardRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CieStudentCarryForwardRecord.
+     * @param {CieStudentCarryForwardRecordCreateArgs} args - Arguments to create a CieStudentCarryForwardRecord.
+     * @example
+     * // Create one CieStudentCarryForwardRecord
+     * const CieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.create({
+     *   data: {
+     *     // ... data to create a CieStudentCarryForwardRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends CieStudentCarryForwardRecordCreateArgs>(args: SelectSubset<T, CieStudentCarryForwardRecordCreateArgs<ExtArgs>>): Prisma__CieStudentCarryForwardRecordClient<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CieStudentCarryForwardRecords.
+     * @param {CieStudentCarryForwardRecordCreateManyArgs} args - Arguments to create many CieStudentCarryForwardRecords.
+     * @example
+     * // Create many CieStudentCarryForwardRecords
+     * const cieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CieStudentCarryForwardRecordCreateManyArgs>(args?: SelectSubset<T, CieStudentCarryForwardRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Delete a CieStudentCarryForwardRecord.
+     * @param {CieStudentCarryForwardRecordDeleteArgs} args - Arguments to delete one CieStudentCarryForwardRecord.
+     * @example
+     * // Delete one CieStudentCarryForwardRecord
+     * const CieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.delete({
+     *   where: {
+     *     // ... filter to delete one CieStudentCarryForwardRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CieStudentCarryForwardRecordDeleteArgs>(args: SelectSubset<T, CieStudentCarryForwardRecordDeleteArgs<ExtArgs>>): Prisma__CieStudentCarryForwardRecordClient<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CieStudentCarryForwardRecord.
+     * @param {CieStudentCarryForwardRecordUpdateArgs} args - Arguments to update one CieStudentCarryForwardRecord.
+     * @example
+     * // Update one CieStudentCarryForwardRecord
+     * const cieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CieStudentCarryForwardRecordUpdateArgs>(args: SelectSubset<T, CieStudentCarryForwardRecordUpdateArgs<ExtArgs>>): Prisma__CieStudentCarryForwardRecordClient<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CieStudentCarryForwardRecords.
+     * @param {CieStudentCarryForwardRecordDeleteManyArgs} args - Arguments to filter CieStudentCarryForwardRecords to delete.
+     * @example
+     * // Delete a few CieStudentCarryForwardRecords
+     * const { count } = await prisma.cieStudentCarryForwardRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CieStudentCarryForwardRecordDeleteManyArgs>(args?: SelectSubset<T, CieStudentCarryForwardRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CieStudentCarryForwardRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CieStudentCarryForwardRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CieStudentCarryForwardRecords
+     * const cieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CieStudentCarryForwardRecordUpdateManyArgs>(args: SelectSubset<T, CieStudentCarryForwardRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one CieStudentCarryForwardRecord.
+     * @param {CieStudentCarryForwardRecordUpsertArgs} args - Arguments to update or create a CieStudentCarryForwardRecord.
+     * @example
+     * // Update or create a CieStudentCarryForwardRecord
+     * const cieStudentCarryForwardRecord = await prisma.cieStudentCarryForwardRecord.upsert({
+     *   create: {
+     *     // ... data to create a CieStudentCarryForwardRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CieStudentCarryForwardRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CieStudentCarryForwardRecordUpsertArgs>(args: SelectSubset<T, CieStudentCarryForwardRecordUpsertArgs<ExtArgs>>): Prisma__CieStudentCarryForwardRecordClient<$Result.GetResult<Prisma.$CieStudentCarryForwardRecordPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CieStudentCarryForwardRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CieStudentCarryForwardRecordCountArgs} args - Arguments to filter CieStudentCarryForwardRecords to count.
+     * @example
+     * // Count the number of CieStudentCarryForwardRecords
+     * const count = await prisma.cieStudentCarryForwardRecord.count({
+     *   where: {
+     *     // ... the filter for the CieStudentCarryForwardRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends CieStudentCarryForwardRecordCountArgs>(
+      args?: Subset<T, CieStudentCarryForwardRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CieStudentCarryForwardRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CieStudentCarryForwardRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CieStudentCarryForwardRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CieStudentCarryForwardRecordAggregateArgs>(args: Subset<T, CieStudentCarryForwardRecordAggregateArgs>): Prisma.PrismaPromise<GetCieStudentCarryForwardRecordAggregateType<T>>
+
+    /**
+     * Group by CieStudentCarryForwardRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CieStudentCarryForwardRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CieStudentCarryForwardRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CieStudentCarryForwardRecordGroupByArgs['orderBy'] }
+        : { orderBy?: CieStudentCarryForwardRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CieStudentCarryForwardRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCieStudentCarryForwardRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CieStudentCarryForwardRecord model
+   */
+  readonly fields: CieStudentCarryForwardRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CieStudentCarryForwardRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CieStudentCarryForwardRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    cieEntryAssignment<T extends CieEntryAssignmentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CieEntryAssignmentDefaultArgs<ExtArgs>>): Prisma__CieEntryAssignmentClient<$Result.GetResult<Prisma.$CieEntryAssignmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    verifiedBy<T extends CieStudentCarryForwardRecord$verifiedByArgs<ExtArgs> = {}>(args?: Subset<T, CieStudentCarryForwardRecord$verifiedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CieStudentCarryForwardRecord model
+   */
+  interface CieStudentCarryForwardRecordFieldRefs {
+    readonly id: FieldRef<"CieStudentCarryForwardRecord", 'String'>
+    readonly cieEntryAssignmentId: FieldRef<"CieStudentCarryForwardRecord", 'String'>
+    readonly previousCentreNumber: FieldRef<"CieStudentCarryForwardRecord", 'String'>
+    readonly previousCandidateNumber: FieldRef<"CieStudentCarryForwardRecord", 'String'>
+    readonly sourceType: FieldRef<"CieStudentCarryForwardRecord", 'CieCarryForwardSourceType'>
+    readonly verificationStatus: FieldRef<"CieStudentCarryForwardRecord", 'CieCarryForwardVerificationStatus'>
+    readonly verifiedByUserId: FieldRef<"CieStudentCarryForwardRecord", 'String'>
+    readonly verifiedAt: FieldRef<"CieStudentCarryForwardRecord", 'DateTime'>
+    readonly verificationRemarks: FieldRef<"CieStudentCarryForwardRecord", 'String'>
+    readonly createdAt: FieldRef<"CieStudentCarryForwardRecord", 'DateTime'>
+    readonly updatedAt: FieldRef<"CieStudentCarryForwardRecord", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CieStudentCarryForwardRecord findUnique
+   */
+  export type CieStudentCarryForwardRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which CieStudentCarryForwardRecord to fetch.
+     */
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+  }
+
+  /**
+   * CieStudentCarryForwardRecord findUniqueOrThrow
+   */
+  export type CieStudentCarryForwardRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which CieStudentCarryForwardRecord to fetch.
+     */
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+  }
+
+  /**
+   * CieStudentCarryForwardRecord findFirst
+   */
+  export type CieStudentCarryForwardRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which CieStudentCarryForwardRecord to fetch.
+     */
+    where?: CieStudentCarryForwardRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CieStudentCarryForwardRecords to fetch.
+     */
+    orderBy?: CieStudentCarryForwardRecordOrderByWithRelationInput | CieStudentCarryForwardRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CieStudentCarryForwardRecords.
+     */
+    cursor?: CieStudentCarryForwardRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CieStudentCarryForwardRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CieStudentCarryForwardRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CieStudentCarryForwardRecords.
+     */
+    distinct?: CieStudentCarryForwardRecordScalarFieldEnum | CieStudentCarryForwardRecordScalarFieldEnum[]
+  }
+
+  /**
+   * CieStudentCarryForwardRecord findFirstOrThrow
+   */
+  export type CieStudentCarryForwardRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which CieStudentCarryForwardRecord to fetch.
+     */
+    where?: CieStudentCarryForwardRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CieStudentCarryForwardRecords to fetch.
+     */
+    orderBy?: CieStudentCarryForwardRecordOrderByWithRelationInput | CieStudentCarryForwardRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CieStudentCarryForwardRecords.
+     */
+    cursor?: CieStudentCarryForwardRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CieStudentCarryForwardRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CieStudentCarryForwardRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CieStudentCarryForwardRecords.
+     */
+    distinct?: CieStudentCarryForwardRecordScalarFieldEnum | CieStudentCarryForwardRecordScalarFieldEnum[]
+  }
+
+  /**
+   * CieStudentCarryForwardRecord findMany
+   */
+  export type CieStudentCarryForwardRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which CieStudentCarryForwardRecords to fetch.
+     */
+    where?: CieStudentCarryForwardRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CieStudentCarryForwardRecords to fetch.
+     */
+    orderBy?: CieStudentCarryForwardRecordOrderByWithRelationInput | CieStudentCarryForwardRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CieStudentCarryForwardRecords.
+     */
+    cursor?: CieStudentCarryForwardRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CieStudentCarryForwardRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CieStudentCarryForwardRecords.
+     */
+    skip?: number
+    distinct?: CieStudentCarryForwardRecordScalarFieldEnum | CieStudentCarryForwardRecordScalarFieldEnum[]
+  }
+
+  /**
+   * CieStudentCarryForwardRecord create
+   */
+  export type CieStudentCarryForwardRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CieStudentCarryForwardRecord.
+     */
+    data: XOR<CieStudentCarryForwardRecordCreateInput, CieStudentCarryForwardRecordUncheckedCreateInput>
+  }
+
+  /**
+   * CieStudentCarryForwardRecord createMany
+   */
+  export type CieStudentCarryForwardRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CieStudentCarryForwardRecords.
+     */
+    data: CieStudentCarryForwardRecordCreateManyInput | CieStudentCarryForwardRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CieStudentCarryForwardRecord update
+   */
+  export type CieStudentCarryForwardRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CieStudentCarryForwardRecord.
+     */
+    data: XOR<CieStudentCarryForwardRecordUpdateInput, CieStudentCarryForwardRecordUncheckedUpdateInput>
+    /**
+     * Choose, which CieStudentCarryForwardRecord to update.
+     */
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+  }
+
+  /**
+   * CieStudentCarryForwardRecord updateMany
+   */
+  export type CieStudentCarryForwardRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CieStudentCarryForwardRecords.
+     */
+    data: XOR<CieStudentCarryForwardRecordUpdateManyMutationInput, CieStudentCarryForwardRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which CieStudentCarryForwardRecords to update
+     */
+    where?: CieStudentCarryForwardRecordWhereInput
+    /**
+     * Limit how many CieStudentCarryForwardRecords to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CieStudentCarryForwardRecord upsert
+   */
+  export type CieStudentCarryForwardRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CieStudentCarryForwardRecord to update in case it exists.
+     */
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+    /**
+     * In case the CieStudentCarryForwardRecord found by the `where` argument doesn't exist, create a new CieStudentCarryForwardRecord with this data.
+     */
+    create: XOR<CieStudentCarryForwardRecordCreateInput, CieStudentCarryForwardRecordUncheckedCreateInput>
+    /**
+     * In case the CieStudentCarryForwardRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CieStudentCarryForwardRecordUpdateInput, CieStudentCarryForwardRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * CieStudentCarryForwardRecord delete
+   */
+  export type CieStudentCarryForwardRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
+    /**
+     * Filter which CieStudentCarryForwardRecord to delete.
+     */
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+  }
+
+  /**
+   * CieStudentCarryForwardRecord deleteMany
+   */
+  export type CieStudentCarryForwardRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CieStudentCarryForwardRecords to delete
+     */
+    where?: CieStudentCarryForwardRecordWhereInput
+    /**
+     * Limit how many CieStudentCarryForwardRecords to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CieStudentCarryForwardRecord.verifiedBy
+   */
+  export type CieStudentCarryForwardRecord$verifiedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * CieStudentCarryForwardRecord without action
+   */
+  export type CieStudentCarryForwardRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CieStudentCarryForwardRecord
+     */
+    select?: CieStudentCarryForwardRecordSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CieStudentCarryForwardRecord
+     */
+    omit?: CieStudentCarryForwardRecordOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CieStudentCarryForwardRecordInclude<ExtArgs> | null
   }
 
 
@@ -83957,6 +85284,11 @@ export namespace Prisma {
     syllabusTitle: 'syllabusTitle',
     optionCode: 'optionCode',
     componentCodes: 'componentCodes',
+    carryForwardComponentCodes: 'carryForwardComponentCodes',
+    otherComponentCodes: 'otherComponentCodes',
+    officialDescription: 'officialDescription',
+    carryForwardMinRecords: 'carryForwardMinRecords',
+    carryForwardMaxRecords: 'carryForwardMaxRecords',
     disallowedSyllabusCodes: 'disallowedSyllabusCodes',
     subjectId: 'subjectId',
     notes: 'notes',
@@ -83987,6 +85319,23 @@ export namespace Prisma {
   };
 
   export type CieEntryAssignmentScalarFieldEnum = (typeof CieEntryAssignmentScalarFieldEnum)[keyof typeof CieEntryAssignmentScalarFieldEnum]
+
+
+  export const CieStudentCarryForwardRecordScalarFieldEnum: {
+    id: 'id',
+    cieEntryAssignmentId: 'cieEntryAssignmentId',
+    previousCentreNumber: 'previousCentreNumber',
+    previousCandidateNumber: 'previousCandidateNumber',
+    sourceType: 'sourceType',
+    verificationStatus: 'verificationStatus',
+    verifiedByUserId: 'verifiedByUserId',
+    verifiedAt: 'verifiedAt',
+    verificationRemarks: 'verificationRemarks',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CieStudentCarryForwardRecordScalarFieldEnum = (typeof CieStudentCarryForwardRecordScalarFieldEnum)[keyof typeof CieStudentCarryForwardRecordScalarFieldEnum]
 
 
   export const RegistrationWindowIncludedSeriesScalarFieldEnum: {
@@ -85143,6 +86492,7 @@ export namespace Prisma {
     syllabusCode: 'syllabusCode',
     syllabusTitle: 'syllabusTitle',
     optionCode: 'optionCode',
+    officialDescription: 'officialDescription',
     subjectId: 'subjectId',
     notes: 'notes'
   };
@@ -85164,6 +86514,18 @@ export namespace Prisma {
   };
 
   export type CieEntryAssignmentOrderByRelevanceFieldEnum = (typeof CieEntryAssignmentOrderByRelevanceFieldEnum)[keyof typeof CieEntryAssignmentOrderByRelevanceFieldEnum]
+
+
+  export const CieStudentCarryForwardRecordOrderByRelevanceFieldEnum: {
+    id: 'id',
+    cieEntryAssignmentId: 'cieEntryAssignmentId',
+    previousCentreNumber: 'previousCentreNumber',
+    previousCandidateNumber: 'previousCandidateNumber',
+    verifiedByUserId: 'verifiedByUserId',
+    verificationRemarks: 'verificationRemarks'
+  };
+
+  export type CieStudentCarryForwardRecordOrderByRelevanceFieldEnum = (typeof CieStudentCarryForwardRecordOrderByRelevanceFieldEnum)[keyof typeof CieStudentCarryForwardRecordOrderByRelevanceFieldEnum]
 
 
   export const RegistrationWindowIncludedSeriesOrderByRelevanceFieldEnum: {
@@ -85968,6 +87330,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'CieCarryForwardSourceType'
+   */
+  export type EnumCieCarryForwardSourceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CieCarryForwardSourceType'>
+    
+
+
+  /**
+   * Reference to a field of type 'CieCarryForwardVerificationStatus'
+   */
+  export type EnumCieCarryForwardVerificationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CieCarryForwardVerificationStatus'>
+    
+
+
+  /**
    * Reference to a field of type 'FeeEntryType'
    */
   export type EnumFeeEntryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'FeeEntryType'>
@@ -86330,6 +87706,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineListRelationFilter
     studentCieEntryAssignments?: CieEntryAssignmentListRelationFilter
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentListRelationFilter
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordListRelationFilter
     studentNotificationLogs?: StudentNotificationLogListRelationFilter
     studentAdjustmentRequests?: StudentAdjustmentRequestListRelationFilter
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestListRelationFilter
@@ -86402,6 +87779,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineOrderByRelationAggregateInput
     studentCieEntryAssignments?: CieEntryAssignmentOrderByRelationAggregateInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentOrderByRelationAggregateInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordOrderByRelationAggregateInput
     studentNotificationLogs?: StudentNotificationLogOrderByRelationAggregateInput
     studentAdjustmentRequests?: StudentAdjustmentRequestOrderByRelationAggregateInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestOrderByRelationAggregateInput
@@ -86478,6 +87856,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineListRelationFilter
     studentCieEntryAssignments?: CieEntryAssignmentListRelationFilter
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentListRelationFilter
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordListRelationFilter
     studentNotificationLogs?: StudentNotificationLogListRelationFilter
     studentAdjustmentRequests?: StudentAdjustmentRequestListRelationFilter
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestListRelationFilter
@@ -88278,6 +89657,11 @@ export namespace Prisma {
     syllabusTitle?: StringNullableFilter<"CieSyllabusOption"> | string | null
     optionCode?: StringFilter<"CieSyllabusOption"> | string
     componentCodes?: JsonFilter<"CieSyllabusOption">
+    carryForwardComponentCodes?: JsonNullableFilter<"CieSyllabusOption">
+    otherComponentCodes?: JsonNullableFilter<"CieSyllabusOption">
+    officialDescription?: StringNullableFilter<"CieSyllabusOption"> | string | null
+    carryForwardMinRecords?: IntFilter<"CieSyllabusOption"> | number
+    carryForwardMaxRecords?: IntFilter<"CieSyllabusOption"> | number
     disallowedSyllabusCodes?: JsonNullableFilter<"CieSyllabusOption">
     subjectId?: StringNullableFilter<"CieSyllabusOption"> | string | null
     notes?: StringNullableFilter<"CieSyllabusOption"> | string | null
@@ -88297,6 +89681,11 @@ export namespace Prisma {
     syllabusTitle?: SortOrderInput | SortOrder
     optionCode?: SortOrder
     componentCodes?: SortOrder
+    carryForwardComponentCodes?: SortOrderInput | SortOrder
+    otherComponentCodes?: SortOrderInput | SortOrder
+    officialDescription?: SortOrderInput | SortOrder
+    carryForwardMinRecords?: SortOrder
+    carryForwardMaxRecords?: SortOrder
     disallowedSyllabusCodes?: SortOrderInput | SortOrder
     subjectId?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
@@ -88321,6 +89710,11 @@ export namespace Prisma {
     syllabusTitle?: StringNullableFilter<"CieSyllabusOption"> | string | null
     optionCode?: StringFilter<"CieSyllabusOption"> | string
     componentCodes?: JsonFilter<"CieSyllabusOption">
+    carryForwardComponentCodes?: JsonNullableFilter<"CieSyllabusOption">
+    otherComponentCodes?: JsonNullableFilter<"CieSyllabusOption">
+    officialDescription?: StringNullableFilter<"CieSyllabusOption"> | string | null
+    carryForwardMinRecords?: IntFilter<"CieSyllabusOption"> | number
+    carryForwardMaxRecords?: IntFilter<"CieSyllabusOption"> | number
     disallowedSyllabusCodes?: JsonNullableFilter<"CieSyllabusOption">
     subjectId?: StringNullableFilter<"CieSyllabusOption"> | string | null
     notes?: StringNullableFilter<"CieSyllabusOption"> | string | null
@@ -88340,6 +89734,11 @@ export namespace Prisma {
     syllabusTitle?: SortOrderInput | SortOrder
     optionCode?: SortOrder
     componentCodes?: SortOrder
+    carryForwardComponentCodes?: SortOrderInput | SortOrder
+    otherComponentCodes?: SortOrderInput | SortOrder
+    officialDescription?: SortOrderInput | SortOrder
+    carryForwardMinRecords?: SortOrder
+    carryForwardMaxRecords?: SortOrder
     disallowedSyllabusCodes?: SortOrderInput | SortOrder
     subjectId?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
@@ -88347,8 +89746,10 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: CieSyllabusOptionCountOrderByAggregateInput
+    _avg?: CieSyllabusOptionAvgOrderByAggregateInput
     _max?: CieSyllabusOptionMaxOrderByAggregateInput
     _min?: CieSyllabusOptionMinOrderByAggregateInput
+    _sum?: CieSyllabusOptionSumOrderByAggregateInput
   }
 
   export type CieSyllabusOptionScalarWhereWithAggregatesInput = {
@@ -88362,6 +89763,11 @@ export namespace Prisma {
     syllabusTitle?: StringNullableWithAggregatesFilter<"CieSyllabusOption"> | string | null
     optionCode?: StringWithAggregatesFilter<"CieSyllabusOption"> | string
     componentCodes?: JsonWithAggregatesFilter<"CieSyllabusOption">
+    carryForwardComponentCodes?: JsonNullableWithAggregatesFilter<"CieSyllabusOption">
+    otherComponentCodes?: JsonNullableWithAggregatesFilter<"CieSyllabusOption">
+    officialDescription?: StringNullableWithAggregatesFilter<"CieSyllabusOption"> | string | null
+    carryForwardMinRecords?: IntWithAggregatesFilter<"CieSyllabusOption"> | number
+    carryForwardMaxRecords?: IntWithAggregatesFilter<"CieSyllabusOption"> | number
     disallowedSyllabusCodes?: JsonNullableWithAggregatesFilter<"CieSyllabusOption">
     subjectId?: StringNullableWithAggregatesFilter<"CieSyllabusOption"> | string | null
     notes?: StringNullableWithAggregatesFilter<"CieSyllabusOption"> | string | null
@@ -88395,6 +89801,7 @@ export namespace Prisma {
     student?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     subject?: XOR<SubjectScalarRelationFilter, SubjectWhereInput>
     confirmedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    carryForwardRecords?: CieStudentCarryForwardRecordListRelationFilter
   }
 
   export type CieEntryAssignmentOrderByWithRelationInput = {
@@ -88419,6 +89826,7 @@ export namespace Prisma {
     student?: UserOrderByWithRelationInput
     subject?: SubjectOrderByWithRelationInput
     confirmedBy?: UserOrderByWithRelationInput
+    carryForwardRecords?: CieStudentCarryForwardRecordOrderByRelationAggregateInput
     _relevance?: CieEntryAssignmentOrderByRelevanceInput
   }
 
@@ -88448,6 +89856,7 @@ export namespace Prisma {
     student?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     subject?: XOR<SubjectScalarRelationFilter, SubjectWhereInput>
     confirmedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    carryForwardRecords?: CieStudentCarryForwardRecordListRelationFilter
   }, "id" | "candidateId_registrationWindowId_syllabusCode">
 
   export type CieEntryAssignmentOrderByWithAggregationInput = {
@@ -88490,6 +89899,96 @@ export namespace Prisma {
     rejectedReason?: StringNullableWithAggregatesFilter<"CieEntryAssignment"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"CieEntryAssignment"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"CieEntryAssignment"> | Date | string
+  }
+
+  export type CieStudentCarryForwardRecordWhereInput = {
+    AND?: CieStudentCarryForwardRecordWhereInput | CieStudentCarryForwardRecordWhereInput[]
+    OR?: CieStudentCarryForwardRecordWhereInput[]
+    NOT?: CieStudentCarryForwardRecordWhereInput | CieStudentCarryForwardRecordWhereInput[]
+    id?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    cieEntryAssignmentId?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    previousCentreNumber?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    previousCandidateNumber?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    sourceType?: EnumCieCarryForwardSourceTypeFilter<"CieStudentCarryForwardRecord"> | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFilter<"CieStudentCarryForwardRecord"> | $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: StringNullableFilter<"CieStudentCarryForwardRecord"> | string | null
+    verifiedAt?: DateTimeNullableFilter<"CieStudentCarryForwardRecord"> | Date | string | null
+    verificationRemarks?: StringNullableFilter<"CieStudentCarryForwardRecord"> | string | null
+    createdAt?: DateTimeFilter<"CieStudentCarryForwardRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"CieStudentCarryForwardRecord"> | Date | string
+    cieEntryAssignment?: XOR<CieEntryAssignmentScalarRelationFilter, CieEntryAssignmentWhereInput>
+    verifiedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type CieStudentCarryForwardRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    previousCentreNumber?: SortOrder
+    previousCandidateNumber?: SortOrder
+    sourceType?: SortOrder
+    verificationStatus?: SortOrder
+    verifiedByUserId?: SortOrderInput | SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    verificationRemarks?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    cieEntryAssignment?: CieEntryAssignmentOrderByWithRelationInput
+    verifiedBy?: UserOrderByWithRelationInput
+    _relevance?: CieStudentCarryForwardRecordOrderByRelevanceInput
+  }
+
+  export type CieStudentCarryForwardRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    cieEntryAssignmentId_previousCentreNumber_previousCandidateNumber_sourceType?: CieStudentCarryForwardRecordCieEntryAssignmentIdPreviousCentreNumberPreviousCandidateNumberSourceTypeCompoundUniqueInput
+    AND?: CieStudentCarryForwardRecordWhereInput | CieStudentCarryForwardRecordWhereInput[]
+    OR?: CieStudentCarryForwardRecordWhereInput[]
+    NOT?: CieStudentCarryForwardRecordWhereInput | CieStudentCarryForwardRecordWhereInput[]
+    cieEntryAssignmentId?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    previousCentreNumber?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    previousCandidateNumber?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    sourceType?: EnumCieCarryForwardSourceTypeFilter<"CieStudentCarryForwardRecord"> | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFilter<"CieStudentCarryForwardRecord"> | $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: StringNullableFilter<"CieStudentCarryForwardRecord"> | string | null
+    verifiedAt?: DateTimeNullableFilter<"CieStudentCarryForwardRecord"> | Date | string | null
+    verificationRemarks?: StringNullableFilter<"CieStudentCarryForwardRecord"> | string | null
+    createdAt?: DateTimeFilter<"CieStudentCarryForwardRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"CieStudentCarryForwardRecord"> | Date | string
+    cieEntryAssignment?: XOR<CieEntryAssignmentScalarRelationFilter, CieEntryAssignmentWhereInput>
+    verifiedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id" | "cieEntryAssignmentId_previousCentreNumber_previousCandidateNumber_sourceType">
+
+  export type CieStudentCarryForwardRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    previousCentreNumber?: SortOrder
+    previousCandidateNumber?: SortOrder
+    sourceType?: SortOrder
+    verificationStatus?: SortOrder
+    verifiedByUserId?: SortOrderInput | SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    verificationRemarks?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CieStudentCarryForwardRecordCountOrderByAggregateInput
+    _max?: CieStudentCarryForwardRecordMaxOrderByAggregateInput
+    _min?: CieStudentCarryForwardRecordMinOrderByAggregateInput
+  }
+
+  export type CieStudentCarryForwardRecordScalarWhereWithAggregatesInput = {
+    AND?: CieStudentCarryForwardRecordScalarWhereWithAggregatesInput | CieStudentCarryForwardRecordScalarWhereWithAggregatesInput[]
+    OR?: CieStudentCarryForwardRecordScalarWhereWithAggregatesInput[]
+    NOT?: CieStudentCarryForwardRecordScalarWhereWithAggregatesInput | CieStudentCarryForwardRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CieStudentCarryForwardRecord"> | string
+    cieEntryAssignmentId?: StringWithAggregatesFilter<"CieStudentCarryForwardRecord"> | string
+    previousCentreNumber?: StringWithAggregatesFilter<"CieStudentCarryForwardRecord"> | string
+    previousCandidateNumber?: StringWithAggregatesFilter<"CieStudentCarryForwardRecord"> | string
+    sourceType?: EnumCieCarryForwardSourceTypeWithAggregatesFilter<"CieStudentCarryForwardRecord"> | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusWithAggregatesFilter<"CieStudentCarryForwardRecord"> | $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: StringNullableWithAggregatesFilter<"CieStudentCarryForwardRecord"> | string | null
+    verifiedAt?: DateTimeNullableWithAggregatesFilter<"CieStudentCarryForwardRecord"> | Date | string | null
+    verificationRemarks?: StringNullableWithAggregatesFilter<"CieStudentCarryForwardRecord"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CieStudentCarryForwardRecord"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CieStudentCarryForwardRecord"> | Date | string
   }
 
   export type RegistrationWindowIncludedSeriesWhereInput = {
@@ -93791,6 +95290,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -93863,6 +95363,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -93935,6 +95436,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -94007,6 +95509,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -95982,6 +97485,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: string | null
     active?: boolean
@@ -96000,6 +97508,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: string | null
     notes?: string | null
@@ -96014,6 +97527,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -96032,6 +97550,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96048,6 +97571,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: string | null
     notes?: string | null
@@ -96062,6 +97590,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -96077,6 +97610,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96101,6 +97639,7 @@ export namespace Prisma {
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateInput = {
@@ -96119,6 +97658,7 @@ export namespace Prisma {
     rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUpdateInput = {
@@ -96137,6 +97677,7 @@ export namespace Prisma {
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateInput = {
@@ -96155,6 +97696,7 @@ export namespace Prisma {
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentCreateManyInput = {
@@ -96201,6 +97743,102 @@ export namespace Prisma {
     confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CieStudentCarryForwardRecordCreateInput = {
+    id?: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus?: $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: Date | string | null
+    verificationRemarks?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cieEntryAssignment: CieEntryAssignmentCreateNestedOneWithoutCarryForwardRecordsInput
+    verifiedBy?: UserCreateNestedOneWithoutCieCarryForwardRecordsVerifiedInput
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedCreateInput = {
+    id?: string
+    cieEntryAssignmentId: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus?: $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: string | null
+    verifiedAt?: Date | string | null
+    verificationRemarks?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CieStudentCarryForwardRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneRequiredWithoutCarryForwardRecordsNestedInput
+    verifiedBy?: UserUpdateOneWithoutCieCarryForwardRecordsVerifiedNestedInput
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    cieEntryAssignmentId?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CieStudentCarryForwardRecordCreateManyInput = {
+    id?: string
+    cieEntryAssignmentId: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus?: $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: string | null
+    verifiedAt?: Date | string | null
+    verificationRemarks?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CieStudentCarryForwardRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    cieEntryAssignmentId?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -102061,6 +103699,12 @@ export namespace Prisma {
     none?: CieEntryAssignmentWhereInput
   }
 
+  export type CieStudentCarryForwardRecordListRelationFilter = {
+    every?: CieStudentCarryForwardRecordWhereInput
+    some?: CieStudentCarryForwardRecordWhereInput
+    none?: CieStudentCarryForwardRecordWhereInput
+  }
+
   export type StudentNotificationLogListRelationFilter = {
     every?: StudentNotificationLogWhereInput
     some?: StudentNotificationLogWhereInput
@@ -102219,6 +103863,10 @@ export namespace Prisma {
   }
 
   export type CieEntryAssignmentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CieStudentCarryForwardRecordOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -103945,12 +105593,22 @@ export namespace Prisma {
     syllabusTitle?: SortOrder
     optionCode?: SortOrder
     componentCodes?: SortOrder
+    carryForwardComponentCodes?: SortOrder
+    otherComponentCodes?: SortOrder
+    officialDescription?: SortOrder
+    carryForwardMinRecords?: SortOrder
+    carryForwardMaxRecords?: SortOrder
     disallowedSyllabusCodes?: SortOrder
     subjectId?: SortOrder
     notes?: SortOrder
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type CieSyllabusOptionAvgOrderByAggregateInput = {
+    carryForwardMinRecords?: SortOrder
+    carryForwardMaxRecords?: SortOrder
   }
 
   export type CieSyllabusOptionMaxOrderByAggregateInput = {
@@ -103960,6 +105618,9 @@ export namespace Prisma {
     syllabusCode?: SortOrder
     syllabusTitle?: SortOrder
     optionCode?: SortOrder
+    officialDescription?: SortOrder
+    carryForwardMinRecords?: SortOrder
+    carryForwardMaxRecords?: SortOrder
     subjectId?: SortOrder
     notes?: SortOrder
     active?: SortOrder
@@ -103974,11 +105635,19 @@ export namespace Prisma {
     syllabusCode?: SortOrder
     syllabusTitle?: SortOrder
     optionCode?: SortOrder
+    officialDescription?: SortOrder
+    carryForwardMinRecords?: SortOrder
+    carryForwardMaxRecords?: SortOrder
     subjectId?: SortOrder
     notes?: SortOrder
     active?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type CieSyllabusOptionSumOrderByAggregateInput = {
+    carryForwardMinRecords?: SortOrder
+    carryForwardMaxRecords?: SortOrder
   }
   export type JsonWithAggregatesFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -104093,6 +105762,100 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumRegistrationStatusFilter<$PrismaModel>
     _max?: NestedEnumRegistrationStatusFilter<$PrismaModel>
+  }
+
+  export type EnumCieCarryForwardSourceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CieCarryForwardSourceType | EnumCieCarryForwardSourceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CieCarryForwardSourceType[]
+    notIn?: $Enums.CieCarryForwardSourceType[]
+    not?: NestedEnumCieCarryForwardSourceTypeFilter<$PrismaModel> | $Enums.CieCarryForwardSourceType
+  }
+
+  export type EnumCieCarryForwardVerificationStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CieCarryForwardVerificationStatus | EnumCieCarryForwardVerificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CieCarryForwardVerificationStatus[]
+    notIn?: $Enums.CieCarryForwardVerificationStatus[]
+    not?: NestedEnumCieCarryForwardVerificationStatusFilter<$PrismaModel> | $Enums.CieCarryForwardVerificationStatus
+  }
+
+  export type CieEntryAssignmentScalarRelationFilter = {
+    is?: CieEntryAssignmentWhereInput
+    isNot?: CieEntryAssignmentWhereInput
+  }
+
+  export type CieStudentCarryForwardRecordOrderByRelevanceInput = {
+    fields: CieStudentCarryForwardRecordOrderByRelevanceFieldEnum | CieStudentCarryForwardRecordOrderByRelevanceFieldEnum[]
+    sort: SortOrder
+    search: string
+  }
+
+  export type CieStudentCarryForwardRecordCieEntryAssignmentIdPreviousCentreNumberPreviousCandidateNumberSourceTypeCompoundUniqueInput = {
+    cieEntryAssignmentId: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+  }
+
+  export type CieStudentCarryForwardRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    previousCentreNumber?: SortOrder
+    previousCandidateNumber?: SortOrder
+    sourceType?: SortOrder
+    verificationStatus?: SortOrder
+    verifiedByUserId?: SortOrder
+    verifiedAt?: SortOrder
+    verificationRemarks?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CieStudentCarryForwardRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    previousCentreNumber?: SortOrder
+    previousCandidateNumber?: SortOrder
+    sourceType?: SortOrder
+    verificationStatus?: SortOrder
+    verifiedByUserId?: SortOrder
+    verifiedAt?: SortOrder
+    verificationRemarks?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CieStudentCarryForwardRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    cieEntryAssignmentId?: SortOrder
+    previousCentreNumber?: SortOrder
+    previousCandidateNumber?: SortOrder
+    sourceType?: SortOrder
+    verificationStatus?: SortOrder
+    verifiedByUserId?: SortOrder
+    verifiedAt?: SortOrder
+    verificationRemarks?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumCieCarryForwardSourceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CieCarryForwardSourceType | EnumCieCarryForwardSourceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CieCarryForwardSourceType[]
+    notIn?: $Enums.CieCarryForwardSourceType[]
+    not?: NestedEnumCieCarryForwardSourceTypeWithAggregatesFilter<$PrismaModel> | $Enums.CieCarryForwardSourceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCieCarryForwardSourceTypeFilter<$PrismaModel>
+    _max?: NestedEnumCieCarryForwardSourceTypeFilter<$PrismaModel>
+  }
+
+  export type EnumCieCarryForwardVerificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CieCarryForwardVerificationStatus | EnumCieCarryForwardVerificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CieCarryForwardVerificationStatus[]
+    notIn?: $Enums.CieCarryForwardVerificationStatus[]
+    not?: NestedEnumCieCarryForwardVerificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.CieCarryForwardVerificationStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCieCarryForwardVerificationStatusFilter<$PrismaModel>
+    _max?: NestedEnumCieCarryForwardVerificationStatusFilter<$PrismaModel>
   }
 
   export type RegistrationWindowIncludedSeriesOrderByRelevanceInput = {
@@ -108369,6 +110132,13 @@ export namespace Prisma {
     connect?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
   }
 
+  export type CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput = {
+    create?: XOR<CieStudentCarryForwardRecordCreateWithoutVerifiedByInput, CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput> | CieStudentCarryForwardRecordCreateWithoutVerifiedByInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput[]
+    connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutVerifiedByInput | CieStudentCarryForwardRecordCreateOrConnectWithoutVerifiedByInput[]
+    createMany?: CieStudentCarryForwardRecordCreateManyVerifiedByInputEnvelope
+    connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+  }
+
   export type StudentNotificationLogCreateNestedManyWithoutStudentInput = {
     create?: XOR<StudentNotificationLogCreateWithoutStudentInput, StudentNotificationLogUncheckedCreateWithoutStudentInput> | StudentNotificationLogCreateWithoutStudentInput[] | StudentNotificationLogUncheckedCreateWithoutStudentInput[]
     connectOrCreate?: StudentNotificationLogCreateOrConnectWithoutStudentInput | StudentNotificationLogCreateOrConnectWithoutStudentInput[]
@@ -108763,6 +110533,13 @@ export namespace Prisma {
     connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutConfirmedByInput | CieEntryAssignmentCreateOrConnectWithoutConfirmedByInput[]
     createMany?: CieEntryAssignmentCreateManyConfirmedByInputEnvelope
     connect?: CieEntryAssignmentWhereUniqueInput | CieEntryAssignmentWhereUniqueInput[]
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput = {
+    create?: XOR<CieStudentCarryForwardRecordCreateWithoutVerifiedByInput, CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput> | CieStudentCarryForwardRecordCreateWithoutVerifiedByInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput[]
+    connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutVerifiedByInput | CieStudentCarryForwardRecordCreateOrConnectWithoutVerifiedByInput[]
+    createMany?: CieStudentCarryForwardRecordCreateManyVerifiedByInputEnvelope
+    connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
   }
 
   export type StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput = {
@@ -109520,6 +111297,20 @@ export namespace Prisma {
     update?: CieEntryAssignmentUpdateWithWhereUniqueWithoutConfirmedByInput | CieEntryAssignmentUpdateWithWhereUniqueWithoutConfirmedByInput[]
     updateMany?: CieEntryAssignmentUpdateManyWithWhereWithoutConfirmedByInput | CieEntryAssignmentUpdateManyWithWhereWithoutConfirmedByInput[]
     deleteMany?: CieEntryAssignmentScalarWhereInput | CieEntryAssignmentScalarWhereInput[]
+  }
+
+  export type CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput = {
+    create?: XOR<CieStudentCarryForwardRecordCreateWithoutVerifiedByInput, CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput> | CieStudentCarryForwardRecordCreateWithoutVerifiedByInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput[]
+    connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutVerifiedByInput | CieStudentCarryForwardRecordCreateOrConnectWithoutVerifiedByInput[]
+    upsert?: CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutVerifiedByInput | CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutVerifiedByInput[]
+    createMany?: CieStudentCarryForwardRecordCreateManyVerifiedByInputEnvelope
+    set?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    disconnect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    delete?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    update?: CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutVerifiedByInput | CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutVerifiedByInput[]
+    updateMany?: CieStudentCarryForwardRecordUpdateManyWithWhereWithoutVerifiedByInput | CieStudentCarryForwardRecordUpdateManyWithWhereWithoutVerifiedByInput[]
+    deleteMany?: CieStudentCarryForwardRecordScalarWhereInput | CieStudentCarryForwardRecordScalarWhereInput[]
   }
 
   export type StudentNotificationLogUpdateManyWithoutStudentNestedInput = {
@@ -110306,6 +112097,20 @@ export namespace Prisma {
     update?: CieEntryAssignmentUpdateWithWhereUniqueWithoutConfirmedByInput | CieEntryAssignmentUpdateWithWhereUniqueWithoutConfirmedByInput[]
     updateMany?: CieEntryAssignmentUpdateManyWithWhereWithoutConfirmedByInput | CieEntryAssignmentUpdateManyWithWhereWithoutConfirmedByInput[]
     deleteMany?: CieEntryAssignmentScalarWhereInput | CieEntryAssignmentScalarWhereInput[]
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput = {
+    create?: XOR<CieStudentCarryForwardRecordCreateWithoutVerifiedByInput, CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput> | CieStudentCarryForwardRecordCreateWithoutVerifiedByInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput[]
+    connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutVerifiedByInput | CieStudentCarryForwardRecordCreateOrConnectWithoutVerifiedByInput[]
+    upsert?: CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutVerifiedByInput | CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutVerifiedByInput[]
+    createMany?: CieStudentCarryForwardRecordCreateManyVerifiedByInputEnvelope
+    set?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    disconnect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    delete?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    update?: CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutVerifiedByInput | CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutVerifiedByInput[]
+    updateMany?: CieStudentCarryForwardRecordUpdateManyWithWhereWithoutVerifiedByInput | CieStudentCarryForwardRecordUpdateManyWithWhereWithoutVerifiedByInput[]
+    deleteMany?: CieStudentCarryForwardRecordScalarWhereInput | CieStudentCarryForwardRecordScalarWhereInput[]
   }
 
   export type StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput = {
@@ -112528,6 +114333,20 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput = {
+    create?: XOR<CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput> | CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput[]
+    createMany?: CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInputEnvelope
+    connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput = {
+    create?: XOR<CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput> | CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput[]
+    createMany?: CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInputEnvelope
+    connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+  }
+
   export type EnumRegistrationStatusFieldUpdateOperationsInput = {
     set?: $Enums.RegistrationStatus
   }
@@ -112584,6 +114403,72 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCieEntryAssignmentsConfirmedInput, UserUpdateWithoutCieEntryAssignmentsConfirmedInput>, UserUncheckedUpdateWithoutCieEntryAssignmentsConfirmedInput>
+  }
+
+  export type CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput = {
+    create?: XOR<CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput> | CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput[]
+    upsert?: CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    createMany?: CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInputEnvelope
+    set?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    disconnect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    delete?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    update?: CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    updateMany?: CieStudentCarryForwardRecordUpdateManyWithWhereWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordUpdateManyWithWhereWithoutCieEntryAssignmentInput[]
+    deleteMany?: CieStudentCarryForwardRecordScalarWhereInput | CieStudentCarryForwardRecordScalarWhereInput[]
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput = {
+    create?: XOR<CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput> | CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput[] | CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput[]
+    connectOrCreate?: CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput[]
+    upsert?: CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    createMany?: CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInputEnvelope
+    set?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    disconnect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    delete?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    connect?: CieStudentCarryForwardRecordWhereUniqueInput | CieStudentCarryForwardRecordWhereUniqueInput[]
+    update?: CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutCieEntryAssignmentInput[]
+    updateMany?: CieStudentCarryForwardRecordUpdateManyWithWhereWithoutCieEntryAssignmentInput | CieStudentCarryForwardRecordUpdateManyWithWhereWithoutCieEntryAssignmentInput[]
+    deleteMany?: CieStudentCarryForwardRecordScalarWhereInput | CieStudentCarryForwardRecordScalarWhereInput[]
+  }
+
+  export type CieEntryAssignmentCreateNestedOneWithoutCarryForwardRecordsInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutCarryForwardRecordsInput, CieEntryAssignmentUncheckedCreateWithoutCarryForwardRecordsInput>
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutCarryForwardRecordsInput
+    connect?: CieEntryAssignmentWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCieCarryForwardRecordsVerifiedInput = {
+    create?: XOR<UserCreateWithoutCieCarryForwardRecordsVerifiedInput, UserUncheckedCreateWithoutCieCarryForwardRecordsVerifiedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCieCarryForwardRecordsVerifiedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput = {
+    set?: $Enums.CieCarryForwardSourceType
+  }
+
+  export type EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput = {
+    set?: $Enums.CieCarryForwardVerificationStatus
+  }
+
+  export type CieEntryAssignmentUpdateOneRequiredWithoutCarryForwardRecordsNestedInput = {
+    create?: XOR<CieEntryAssignmentCreateWithoutCarryForwardRecordsInput, CieEntryAssignmentUncheckedCreateWithoutCarryForwardRecordsInput>
+    connectOrCreate?: CieEntryAssignmentCreateOrConnectWithoutCarryForwardRecordsInput
+    upsert?: CieEntryAssignmentUpsertWithoutCarryForwardRecordsInput
+    connect?: CieEntryAssignmentWhereUniqueInput
+    update?: XOR<XOR<CieEntryAssignmentUpdateToOneWithWhereWithoutCarryForwardRecordsInput, CieEntryAssignmentUpdateWithoutCarryForwardRecordsInput>, CieEntryAssignmentUncheckedUpdateWithoutCarryForwardRecordsInput>
+  }
+
+  export type UserUpdateOneWithoutCieCarryForwardRecordsVerifiedNestedInput = {
+    create?: XOR<UserCreateWithoutCieCarryForwardRecordsVerifiedInput, UserUncheckedCreateWithoutCieCarryForwardRecordsVerifiedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCieCarryForwardRecordsVerifiedInput
+    upsert?: UserUpsertWithoutCieCarryForwardRecordsVerifiedInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCieCarryForwardRecordsVerifiedInput, UserUpdateWithoutCieCarryForwardRecordsVerifiedInput>, UserUncheckedUpdateWithoutCieCarryForwardRecordsVerifiedInput>
   }
 
   export type RegistrationWindowCreateNestedOneWithoutIncludedSeriesInput = {
@@ -121022,6 +122907,40 @@ export namespace Prisma {
     _max?: NestedEnumRegistrationStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumCieCarryForwardSourceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CieCarryForwardSourceType | EnumCieCarryForwardSourceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CieCarryForwardSourceType[]
+    notIn?: $Enums.CieCarryForwardSourceType[]
+    not?: NestedEnumCieCarryForwardSourceTypeFilter<$PrismaModel> | $Enums.CieCarryForwardSourceType
+  }
+
+  export type NestedEnumCieCarryForwardVerificationStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CieCarryForwardVerificationStatus | EnumCieCarryForwardVerificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CieCarryForwardVerificationStatus[]
+    notIn?: $Enums.CieCarryForwardVerificationStatus[]
+    not?: NestedEnumCieCarryForwardVerificationStatusFilter<$PrismaModel> | $Enums.CieCarryForwardVerificationStatus
+  }
+
+  export type NestedEnumCieCarryForwardSourceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CieCarryForwardSourceType | EnumCieCarryForwardSourceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CieCarryForwardSourceType[]
+    notIn?: $Enums.CieCarryForwardSourceType[]
+    not?: NestedEnumCieCarryForwardSourceTypeWithAggregatesFilter<$PrismaModel> | $Enums.CieCarryForwardSourceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCieCarryForwardSourceTypeFilter<$PrismaModel>
+    _max?: NestedEnumCieCarryForwardSourceTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCieCarryForwardVerificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CieCarryForwardVerificationStatus | EnumCieCarryForwardVerificationStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CieCarryForwardVerificationStatus[]
+    notIn?: $Enums.CieCarryForwardVerificationStatus[]
+    not?: NestedEnumCieCarryForwardVerificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.CieCarryForwardVerificationStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCieCarryForwardVerificationStatusFilter<$PrismaModel>
+    _max?: NestedEnumCieCarryForwardVerificationStatusFilter<$PrismaModel>
+  }
+
   export type NestedEnumFeeEntryTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.FeeEntryType | EnumFeeEntryTypeFieldRefInput<$PrismaModel>
     in?: $Enums.FeeEntryType[]
@@ -124727,6 +126646,7 @@ export namespace Prisma {
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutStudentInput = {
@@ -124744,6 +126664,7 @@ export namespace Prisma {
     rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutStudentInput = {
@@ -124771,6 +126692,7 @@ export namespace Prisma {
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutConfirmedByInput = {
@@ -124788,6 +126710,7 @@ export namespace Prisma {
     rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutConfirmedByInput = {
@@ -124797,6 +126720,42 @@ export namespace Prisma {
 
   export type CieEntryAssignmentCreateManyConfirmedByInputEnvelope = {
     data: CieEntryAssignmentCreateManyConfirmedByInput | CieEntryAssignmentCreateManyConfirmedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CieStudentCarryForwardRecordCreateWithoutVerifiedByInput = {
+    id?: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus?: $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: Date | string | null
+    verificationRemarks?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cieEntryAssignment: CieEntryAssignmentCreateNestedOneWithoutCarryForwardRecordsInput
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput = {
+    id?: string
+    cieEntryAssignmentId: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus?: $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: Date | string | null
+    verificationRemarks?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CieStudentCarryForwardRecordCreateOrConnectWithoutVerifiedByInput = {
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+    create: XOR<CieStudentCarryForwardRecordCreateWithoutVerifiedByInput, CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput>
+  }
+
+  export type CieStudentCarryForwardRecordCreateManyVerifiedByInputEnvelope = {
+    data: CieStudentCarryForwardRecordCreateManyVerifiedByInput | CieStudentCarryForwardRecordCreateManyVerifiedByInput[]
     skipDuplicates?: boolean
   }
 
@@ -126802,6 +128761,39 @@ export namespace Prisma {
     data: XOR<CieEntryAssignmentUpdateManyMutationInput, CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByInput>
   }
 
+  export type CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutVerifiedByInput = {
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+    update: XOR<CieStudentCarryForwardRecordUpdateWithoutVerifiedByInput, CieStudentCarryForwardRecordUncheckedUpdateWithoutVerifiedByInput>
+    create: XOR<CieStudentCarryForwardRecordCreateWithoutVerifiedByInput, CieStudentCarryForwardRecordUncheckedCreateWithoutVerifiedByInput>
+  }
+
+  export type CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutVerifiedByInput = {
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+    data: XOR<CieStudentCarryForwardRecordUpdateWithoutVerifiedByInput, CieStudentCarryForwardRecordUncheckedUpdateWithoutVerifiedByInput>
+  }
+
+  export type CieStudentCarryForwardRecordUpdateManyWithWhereWithoutVerifiedByInput = {
+    where: CieStudentCarryForwardRecordScalarWhereInput
+    data: XOR<CieStudentCarryForwardRecordUpdateManyMutationInput, CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByInput>
+  }
+
+  export type CieStudentCarryForwardRecordScalarWhereInput = {
+    AND?: CieStudentCarryForwardRecordScalarWhereInput | CieStudentCarryForwardRecordScalarWhereInput[]
+    OR?: CieStudentCarryForwardRecordScalarWhereInput[]
+    NOT?: CieStudentCarryForwardRecordScalarWhereInput | CieStudentCarryForwardRecordScalarWhereInput[]
+    id?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    cieEntryAssignmentId?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    previousCentreNumber?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    previousCandidateNumber?: StringFilter<"CieStudentCarryForwardRecord"> | string
+    sourceType?: EnumCieCarryForwardSourceTypeFilter<"CieStudentCarryForwardRecord"> | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFilter<"CieStudentCarryForwardRecord"> | $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: StringNullableFilter<"CieStudentCarryForwardRecord"> | string | null
+    verifiedAt?: DateTimeNullableFilter<"CieStudentCarryForwardRecord"> | Date | string | null
+    verificationRemarks?: StringNullableFilter<"CieStudentCarryForwardRecord"> | string | null
+    createdAt?: DateTimeFilter<"CieStudentCarryForwardRecord"> | Date | string
+    updatedAt?: DateTimeFilter<"CieStudentCarryForwardRecord"> | Date | string
+  }
+
   export type StudentNotificationLogUpsertWithWhereUniqueWithoutStudentInput = {
     where: StudentNotificationLogWhereUniqueInput
     update: XOR<StudentNotificationLogUpdateWithoutStudentInput, StudentNotificationLogUncheckedUpdateWithoutStudentInput>
@@ -127051,6 +129043,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -127122,6 +129115,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -127209,6 +129203,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -127280,6 +129275,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -127350,6 +129346,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -127421,6 +129418,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -127508,6 +129506,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -127579,6 +129578,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -127650,6 +129650,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -127721,6 +129722,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -127808,6 +129810,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -127879,6 +129882,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -127950,6 +129954,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -128021,6 +130026,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -128108,6 +130114,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -128179,6 +130186,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -128250,6 +130258,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -128321,6 +130330,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -128408,6 +130418,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -128479,6 +130490,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -128551,6 +130563,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutEoReviewedByInput
@@ -128622,6 +130635,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutEoReviewedByInput
@@ -128905,6 +130919,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutEoReviewedByNestedInput
@@ -128976,6 +130991,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutEoReviewedByNestedInput
@@ -129254,6 +131270,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -129325,6 +131342,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -129401,6 +131419,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -129472,6 +131491,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -129559,6 +131579,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -129630,6 +131651,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -129712,6 +131734,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -129783,6 +131806,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -130111,6 +132135,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -130182,6 +132207,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -130544,6 +132570,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -130615,6 +132642,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -130686,6 +132714,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -130757,6 +132786,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -131038,6 +133068,7 @@ export namespace Prisma {
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutCandidateInput = {
@@ -131055,6 +133086,7 @@ export namespace Prisma {
     rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutCandidateInput = {
@@ -131794,6 +133826,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -131865,6 +133898,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -132305,6 +134339,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -132376,6 +134411,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -132582,6 +134618,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -132653,6 +134690,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -132928,6 +134966,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -132999,6 +135038,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -133075,6 +135115,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -133146,6 +135187,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -133449,6 +135491,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -133520,6 +135563,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -133602,6 +135646,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -133673,6 +135718,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -133744,6 +135790,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -133815,6 +135862,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -133951,6 +135999,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -134022,6 +136071,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -134149,6 +136199,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -134220,6 +136271,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -134307,6 +136359,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -134378,6 +136431,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -134596,6 +136650,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -134667,6 +136722,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -135640,6 +137696,7 @@ export namespace Prisma {
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutRegistrationWindowInput = {
@@ -135657,6 +137714,7 @@ export namespace Prisma {
     rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutRegistrationWindowInput = {
@@ -135942,6 +138000,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -136013,6 +138072,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -136506,6 +138566,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -136577,6 +138638,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -136757,6 +138819,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -136828,6 +138891,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -136986,6 +139050,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -137057,6 +139122,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -137237,6 +139303,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -137308,6 +139375,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -138096,6 +140164,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -138167,6 +140236,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -138292,6 +140362,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -138363,6 +140434,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -138375,6 +140447,42 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutCieEntryAssignmentsConfirmedInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutCieEntryAssignmentsConfirmedInput, UserUncheckedCreateWithoutCieEntryAssignmentsConfirmedInput>
+  }
+
+  export type CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput = {
+    id?: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus?: $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: Date | string | null
+    verificationRemarks?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    verifiedBy?: UserCreateNestedOneWithoutCieCarryForwardRecordsVerifiedInput
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput = {
+    id?: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus?: $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: string | null
+    verifiedAt?: Date | string | null
+    verificationRemarks?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CieStudentCarryForwardRecordCreateOrConnectWithoutCieEntryAssignmentInput = {
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+    create: XOR<CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput>
+  }
+
+  export type CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInputEnvelope = {
+    data: CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInput | CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInput[]
+    skipDuplicates?: boolean
   }
 
   export type RegistrationWindowUpsertWithoutCieEntryAssignmentsInput = {
@@ -138773,6 +140881,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -138844,6 +140953,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -138981,6 +141091,7 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -139052,6 +141163,415 @@ export namespace Prisma {
     boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
+    studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
+    studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
+    teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
+    eoReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutEoReviewedByNestedInput
+    primaryHomeroomAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutPrimaryHomeroomTeacherNestedInput
+    classHomeroomAssignments?: ClassHomeroomTeacherUncheckedUpdateManyWithoutTeacherNestedInput
+    loginLogs?: LoginLogUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type CieStudentCarryForwardRecordUpsertWithWhereUniqueWithoutCieEntryAssignmentInput = {
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+    update: XOR<CieStudentCarryForwardRecordUpdateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedUpdateWithoutCieEntryAssignmentInput>
+    create: XOR<CieStudentCarryForwardRecordCreateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedCreateWithoutCieEntryAssignmentInput>
+  }
+
+  export type CieStudentCarryForwardRecordUpdateWithWhereUniqueWithoutCieEntryAssignmentInput = {
+    where: CieStudentCarryForwardRecordWhereUniqueInput
+    data: XOR<CieStudentCarryForwardRecordUpdateWithoutCieEntryAssignmentInput, CieStudentCarryForwardRecordUncheckedUpdateWithoutCieEntryAssignmentInput>
+  }
+
+  export type CieStudentCarryForwardRecordUpdateManyWithWhereWithoutCieEntryAssignmentInput = {
+    where: CieStudentCarryForwardRecordScalarWhereInput
+    data: XOR<CieStudentCarryForwardRecordUpdateManyMutationInput, CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentInput>
+  }
+
+  export type CieEntryAssignmentCreateWithoutCarryForwardRecordsInput = {
+    id?: string
+    syllabusCode: string
+    optionCode: string
+    cashInRequested?: boolean
+    status?: $Enums.RegistrationStatus
+    confirmedAt?: Date | string | null
+    rejectedReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    registrationWindow: RegistrationWindowCreateNestedOneWithoutCieEntryAssignmentsInput
+    registrationWorkspace?: RegistrationWorkspaceCreateNestedOneWithoutCieEntryAssignmentsInput
+    candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
+    student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
+    subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
+    confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+  }
+
+  export type CieEntryAssignmentUncheckedCreateWithoutCarryForwardRecordsInput = {
+    id?: string
+    registrationWindowId: string
+    registrationWorkspaceId?: string | null
+    candidateId: string
+    studentId?: string | null
+    subjectId: string
+    syllabusCode: string
+    optionCode: string
+    cashInRequested?: boolean
+    status?: $Enums.RegistrationStatus
+    confirmedByUserId?: string | null
+    confirmedAt?: Date | string | null
+    rejectedReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CieEntryAssignmentCreateOrConnectWithoutCarryForwardRecordsInput = {
+    where: CieEntryAssignmentWhereUniqueInput
+    create: XOR<CieEntryAssignmentCreateWithoutCarryForwardRecordsInput, CieEntryAssignmentUncheckedCreateWithoutCarryForwardRecordsInput>
+  }
+
+  export type UserCreateWithoutCieCarryForwardRecordsVerifiedInput = {
+    id?: string
+    name: string
+    username?: string | null
+    email?: string | null
+    phone?: string | null
+    studentNo?: string | null
+    passwordHash: string
+    role?: $Enums.UserRole
+    isActive?: boolean
+    mustChangePassword?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sourceDocuments?: SourceDocumentCreateNestedManyWithoutUploadedByInput
+    studentProfile?: StudentProfileCreateNestedOneWithoutUserInput
+    teacherAssignments?: TeacherAssignmentCreateNestedManyWithoutTeacherInput
+    registrationWindows?: RegistrationWindowCreateNestedManyWithoutCreatedByInput
+    studentRegistrations?: StudentExamRegistrationCreateNestedManyWithoutStudentInput
+    passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    registrationAuditLogsAsStudent?: RegistrationAuditLogCreateNestedManyWithoutStudentInput
+    registrationAuditLogsPerformed?: RegistrationAuditLogCreateNestedManyWithoutPerformedByInput
+    registrationWorkspaces?: RegistrationWorkspaceCreateNestedManyWithoutStudentInput
+    workspacesLastAdjusted?: RegistrationWorkspaceCreateNestedManyWithoutLastAdjustedByUserInput
+    registrationChangeRequests?: RegistrationChangeRequestCreateNestedManyWithoutRequestedByInput
+    reviewedChangeRequests?: RegistrationChangeRequestCreateNestedManyWithoutReviewedByInput
+    studentChangeRequests?: RegistrationChangeRequestCreateNestedManyWithoutStudentInput
+    feeRulesCreated?: FeeRuleCreateNestedManyWithoutCreatedByInput
+    exchangeRatesCreated?: ExchangeRateCreateNestedManyWithoutCreatedByInput
+    feeStatementsGenerated?: FeeStatementCreateNestedManyWithoutGeneratedByInput
+    feeStatementsAsStudent?: FeeStatementCreateNestedManyWithoutStudentInput
+    feeStatementsRegenerationChanged?: FeeStatementCreateNestedManyWithoutRegenerationChangedByInput
+    feeAuditLogsPerformed?: FeeAuditLogCreateNestedManyWithoutPerformedByInput
+    feeStatementEventsActed?: FeeStatementEventCreateNestedManyWithoutActorInput
+    feeRefundsRecorded?: FeeRefundCreateNestedManyWithoutRecordedByInput
+    registrationsAdded?: StudentExamRegistrationCreateNestedManyWithoutAddedByUserInput
+    candidate?: CandidateCreateNestedOneWithoutUserInput
+    teacherProfile?: TeacherProfileCreateNestedOneWithoutUserInput
+    userAuditLogsPerformed?: UserAuditLogCreateNestedManyWithoutPerformedByInput
+    userAuditLogsTarget?: UserAuditLogCreateNestedManyWithoutTargetUserInput
+    restrictedRegistrationsCreated?: RegistrationWorkspaceCreateNestedManyWithoutRestrictedCreatedByInput
+    restrictedRegistrationsUpdated?: RegistrationWorkspaceCreateNestedManyWithoutRestrictedUpdatedByInput
+    examDocumentAuditLogsPerformed?: ExamDocumentAuditLogCreateNestedManyWithoutPerformedByInput
+    candidateAuditLogsPerformed?: CandidateAuditLogCreateNestedManyWithoutPerformedByInput
+    reviewWindowsCreated?: ReviewWindowCreateNestedManyWithoutCreatedByInput
+    feeSchedulesCreated?: FeeScheduleCreateNestedManyWithoutCreatedByInput
+    reviewRequestsRequested?: ReviewRequestCreateNestedManyWithoutRequestedByInput
+    reviewRequestsReviewed?: ReviewRequestCreateNestedManyWithoutReviewedByInput
+    cashInRequestsRequested?: CashInRequestCreateNestedManyWithoutRequestedByInput
+    accessToScriptRequestsRequested?: AccessToScriptRequestCreateNestedManyWithoutRequestedByInput
+    certificateRequestsRequested?: CertificateRequestCreateNestedManyWithoutRequestedByInput
+    postResultsAuditLogsPerformed?: PostResultsAuditLogCreateNestedManyWithoutPerformedByInput
+    backupSettingsUpdated?: BackupSettingCreateNestedManyWithoutUpdatedByInput
+    featureSettingsUpdated?: SystemFeatureSettingsCreateNestedManyWithoutUpdatedByInput
+    backupJobsTriggered?: BackupJobCreateNestedManyWithoutTriggeredByUserInput
+    candidateExamIdentitiesCreated?: CandidateExamIdentityCreateNestedManyWithoutCreatedByUserInput
+    candidateExamIdentitiesUpdated?: CandidateExamIdentityCreateNestedManyWithoutUpdatedByUserInput
+    paymentOrdersCancelled?: PaymentOrderCreateNestedManyWithoutCancelledByInput
+    offlineWithdrawalRefundsCreated?: OfflineWithdrawalRefundCreateNestedManyWithoutCreatedByUserInput
+    offlineWithdrawalRefundsCompleted?: OfflineWithdrawalRefundCreateNestedManyWithoutCompletedByUserInput
+    boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
+    cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
+    studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
+    cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
+    studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
+    teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
+    eoReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutEoReviewedByInput
+    primaryHomeroomAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutPrimaryHomeroomTeacherInput
+    classHomeroomAssignments?: ClassHomeroomTeacherCreateNestedManyWithoutTeacherInput
+    loginLogs?: LoginLogCreateNestedManyWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutCieCarryForwardRecordsVerifiedInput = {
+    id?: string
+    name: string
+    username?: string | null
+    email?: string | null
+    phone?: string | null
+    studentNo?: string | null
+    passwordHash: string
+    role?: $Enums.UserRole
+    isActive?: boolean
+    mustChangePassword?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sourceDocuments?: SourceDocumentUncheckedCreateNestedManyWithoutUploadedByInput
+    studentProfile?: StudentProfileUncheckedCreateNestedOneWithoutUserInput
+    teacherAssignments?: TeacherAssignmentUncheckedCreateNestedManyWithoutTeacherInput
+    registrationWindows?: RegistrationWindowUncheckedCreateNestedManyWithoutCreatedByInput
+    studentRegistrations?: StudentExamRegistrationUncheckedCreateNestedManyWithoutStudentInput
+    passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    registrationAuditLogsAsStudent?: RegistrationAuditLogUncheckedCreateNestedManyWithoutStudentInput
+    registrationAuditLogsPerformed?: RegistrationAuditLogUncheckedCreateNestedManyWithoutPerformedByInput
+    registrationWorkspaces?: RegistrationWorkspaceUncheckedCreateNestedManyWithoutStudentInput
+    workspacesLastAdjusted?: RegistrationWorkspaceUncheckedCreateNestedManyWithoutLastAdjustedByUserInput
+    registrationChangeRequests?: RegistrationChangeRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    reviewedChangeRequests?: RegistrationChangeRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    studentChangeRequests?: RegistrationChangeRequestUncheckedCreateNestedManyWithoutStudentInput
+    feeRulesCreated?: FeeRuleUncheckedCreateNestedManyWithoutCreatedByInput
+    exchangeRatesCreated?: ExchangeRateUncheckedCreateNestedManyWithoutCreatedByInput
+    feeStatementsGenerated?: FeeStatementUncheckedCreateNestedManyWithoutGeneratedByInput
+    feeStatementsAsStudent?: FeeStatementUncheckedCreateNestedManyWithoutStudentInput
+    feeStatementsRegenerationChanged?: FeeStatementUncheckedCreateNestedManyWithoutRegenerationChangedByInput
+    feeAuditLogsPerformed?: FeeAuditLogUncheckedCreateNestedManyWithoutPerformedByInput
+    feeStatementEventsActed?: FeeStatementEventUncheckedCreateNestedManyWithoutActorInput
+    feeRefundsRecorded?: FeeRefundUncheckedCreateNestedManyWithoutRecordedByInput
+    registrationsAdded?: StudentExamRegistrationUncheckedCreateNestedManyWithoutAddedByUserInput
+    candidate?: CandidateUncheckedCreateNestedOneWithoutUserInput
+    teacherProfile?: TeacherProfileUncheckedCreateNestedOneWithoutUserInput
+    userAuditLogsPerformed?: UserAuditLogUncheckedCreateNestedManyWithoutPerformedByInput
+    userAuditLogsTarget?: UserAuditLogUncheckedCreateNestedManyWithoutTargetUserInput
+    restrictedRegistrationsCreated?: RegistrationWorkspaceUncheckedCreateNestedManyWithoutRestrictedCreatedByInput
+    restrictedRegistrationsUpdated?: RegistrationWorkspaceUncheckedCreateNestedManyWithoutRestrictedUpdatedByInput
+    examDocumentAuditLogsPerformed?: ExamDocumentAuditLogUncheckedCreateNestedManyWithoutPerformedByInput
+    candidateAuditLogsPerformed?: CandidateAuditLogUncheckedCreateNestedManyWithoutPerformedByInput
+    reviewWindowsCreated?: ReviewWindowUncheckedCreateNestedManyWithoutCreatedByInput
+    feeSchedulesCreated?: FeeScheduleUncheckedCreateNestedManyWithoutCreatedByInput
+    reviewRequestsRequested?: ReviewRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    reviewRequestsReviewed?: ReviewRequestUncheckedCreateNestedManyWithoutReviewedByInput
+    cashInRequestsRequested?: CashInRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    accessToScriptRequestsRequested?: AccessToScriptRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    certificateRequestsRequested?: CertificateRequestUncheckedCreateNestedManyWithoutRequestedByInput
+    postResultsAuditLogsPerformed?: PostResultsAuditLogUncheckedCreateNestedManyWithoutPerformedByInput
+    backupSettingsUpdated?: BackupSettingUncheckedCreateNestedManyWithoutUpdatedByInput
+    featureSettingsUpdated?: SystemFeatureSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+    backupJobsTriggered?: BackupJobUncheckedCreateNestedManyWithoutTriggeredByUserInput
+    candidateExamIdentitiesCreated?: CandidateExamIdentityUncheckedCreateNestedManyWithoutCreatedByUserInput
+    candidateExamIdentitiesUpdated?: CandidateExamIdentityUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    paymentOrdersCancelled?: PaymentOrderUncheckedCreateNestedManyWithoutCancelledByInput
+    offlineWithdrawalRefundsCreated?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCreatedByUserInput
+    offlineWithdrawalRefundsCompleted?: OfflineWithdrawalRefundUncheckedCreateNestedManyWithoutCompletedByUserInput
+    boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
+    cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
+    studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
+    cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
+    studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
+    teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
+    eoReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutEoReviewedByInput
+    primaryHomeroomAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutPrimaryHomeroomTeacherInput
+    classHomeroomAssignments?: ClassHomeroomTeacherUncheckedCreateNestedManyWithoutTeacherInput
+    loginLogs?: LoginLogUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutCieCarryForwardRecordsVerifiedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCieCarryForwardRecordsVerifiedInput, UserUncheckedCreateWithoutCieCarryForwardRecordsVerifiedInput>
+  }
+
+  export type CieEntryAssignmentUpsertWithoutCarryForwardRecordsInput = {
+    update: XOR<CieEntryAssignmentUpdateWithoutCarryForwardRecordsInput, CieEntryAssignmentUncheckedUpdateWithoutCarryForwardRecordsInput>
+    create: XOR<CieEntryAssignmentCreateWithoutCarryForwardRecordsInput, CieEntryAssignmentUncheckedCreateWithoutCarryForwardRecordsInput>
+    where?: CieEntryAssignmentWhereInput
+  }
+
+  export type CieEntryAssignmentUpdateToOneWithWhereWithoutCarryForwardRecordsInput = {
+    where?: CieEntryAssignmentWhereInput
+    data: XOR<CieEntryAssignmentUpdateWithoutCarryForwardRecordsInput, CieEntryAssignmentUncheckedUpdateWithoutCarryForwardRecordsInput>
+  }
+
+  export type CieEntryAssignmentUpdateWithoutCarryForwardRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+    confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    registrationWindow?: RegistrationWindowUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    registrationWorkspace?: RegistrationWorkspaceUpdateOneWithoutCieEntryAssignmentsNestedInput
+    candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
+    subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+  }
+
+  export type CieEntryAssignmentUncheckedUpdateWithoutCarryForwardRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    registrationWindowId?: StringFieldUpdateOperationsInput | string
+    registrationWorkspaceId?: NullableStringFieldUpdateOperationsInput | string | null
+    candidateId?: StringFieldUpdateOperationsInput | string
+    studentId?: NullableStringFieldUpdateOperationsInput | string | null
+    subjectId?: StringFieldUpdateOperationsInput | string
+    syllabusCode?: StringFieldUpdateOperationsInput | string
+    optionCode?: StringFieldUpdateOperationsInput | string
+    cashInRequested?: BoolFieldUpdateOperationsInput | boolean
+    status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+    confirmedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutCieCarryForwardRecordsVerifiedInput = {
+    update: XOR<UserUpdateWithoutCieCarryForwardRecordsVerifiedInput, UserUncheckedUpdateWithoutCieCarryForwardRecordsVerifiedInput>
+    create: XOR<UserCreateWithoutCieCarryForwardRecordsVerifiedInput, UserUncheckedCreateWithoutCieCarryForwardRecordsVerifiedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCieCarryForwardRecordsVerifiedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCieCarryForwardRecordsVerifiedInput, UserUncheckedUpdateWithoutCieCarryForwardRecordsVerifiedInput>
+  }
+
+  export type UserUpdateWithoutCieCarryForwardRecordsVerifiedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    studentNo?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sourceDocuments?: SourceDocumentUpdateManyWithoutUploadedByNestedInput
+    studentProfile?: StudentProfileUpdateOneWithoutUserNestedInput
+    teacherAssignments?: TeacherAssignmentUpdateManyWithoutTeacherNestedInput
+    registrationWindows?: RegistrationWindowUpdateManyWithoutCreatedByNestedInput
+    studentRegistrations?: StudentExamRegistrationUpdateManyWithoutStudentNestedInput
+    passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    registrationAuditLogsAsStudent?: RegistrationAuditLogUpdateManyWithoutStudentNestedInput
+    registrationAuditLogsPerformed?: RegistrationAuditLogUpdateManyWithoutPerformedByNestedInput
+    registrationWorkspaces?: RegistrationWorkspaceUpdateManyWithoutStudentNestedInput
+    workspacesLastAdjusted?: RegistrationWorkspaceUpdateManyWithoutLastAdjustedByUserNestedInput
+    registrationChangeRequests?: RegistrationChangeRequestUpdateManyWithoutRequestedByNestedInput
+    reviewedChangeRequests?: RegistrationChangeRequestUpdateManyWithoutReviewedByNestedInput
+    studentChangeRequests?: RegistrationChangeRequestUpdateManyWithoutStudentNestedInput
+    feeRulesCreated?: FeeRuleUpdateManyWithoutCreatedByNestedInput
+    exchangeRatesCreated?: ExchangeRateUpdateManyWithoutCreatedByNestedInput
+    feeStatementsGenerated?: FeeStatementUpdateManyWithoutGeneratedByNestedInput
+    feeStatementsAsStudent?: FeeStatementUpdateManyWithoutStudentNestedInput
+    feeStatementsRegenerationChanged?: FeeStatementUpdateManyWithoutRegenerationChangedByNestedInput
+    feeAuditLogsPerformed?: FeeAuditLogUpdateManyWithoutPerformedByNestedInput
+    feeStatementEventsActed?: FeeStatementEventUpdateManyWithoutActorNestedInput
+    feeRefundsRecorded?: FeeRefundUpdateManyWithoutRecordedByNestedInput
+    registrationsAdded?: StudentExamRegistrationUpdateManyWithoutAddedByUserNestedInput
+    candidate?: CandidateUpdateOneWithoutUserNestedInput
+    teacherProfile?: TeacherProfileUpdateOneWithoutUserNestedInput
+    userAuditLogsPerformed?: UserAuditLogUpdateManyWithoutPerformedByNestedInput
+    userAuditLogsTarget?: UserAuditLogUpdateManyWithoutTargetUserNestedInput
+    restrictedRegistrationsCreated?: RegistrationWorkspaceUpdateManyWithoutRestrictedCreatedByNestedInput
+    restrictedRegistrationsUpdated?: RegistrationWorkspaceUpdateManyWithoutRestrictedUpdatedByNestedInput
+    examDocumentAuditLogsPerformed?: ExamDocumentAuditLogUpdateManyWithoutPerformedByNestedInput
+    candidateAuditLogsPerformed?: CandidateAuditLogUpdateManyWithoutPerformedByNestedInput
+    reviewWindowsCreated?: ReviewWindowUpdateManyWithoutCreatedByNestedInput
+    feeSchedulesCreated?: FeeScheduleUpdateManyWithoutCreatedByNestedInput
+    reviewRequestsRequested?: ReviewRequestUpdateManyWithoutRequestedByNestedInput
+    reviewRequestsReviewed?: ReviewRequestUpdateManyWithoutReviewedByNestedInput
+    cashInRequestsRequested?: CashInRequestUpdateManyWithoutRequestedByNestedInput
+    accessToScriptRequestsRequested?: AccessToScriptRequestUpdateManyWithoutRequestedByNestedInput
+    certificateRequestsRequested?: CertificateRequestUpdateManyWithoutRequestedByNestedInput
+    postResultsAuditLogsPerformed?: PostResultsAuditLogUpdateManyWithoutPerformedByNestedInput
+    backupSettingsUpdated?: BackupSettingUpdateManyWithoutUpdatedByNestedInput
+    featureSettingsUpdated?: SystemFeatureSettingsUpdateManyWithoutUpdatedByNestedInput
+    backupJobsTriggered?: BackupJobUpdateManyWithoutTriggeredByUserNestedInput
+    candidateExamIdentitiesCreated?: CandidateExamIdentityUpdateManyWithoutCreatedByUserNestedInput
+    candidateExamIdentitiesUpdated?: CandidateExamIdentityUpdateManyWithoutUpdatedByUserNestedInput
+    paymentOrdersCancelled?: PaymentOrderUpdateManyWithoutCancelledByNestedInput
+    offlineWithdrawalRefundsCreated?: OfflineWithdrawalRefundUpdateManyWithoutCreatedByUserNestedInput
+    offlineWithdrawalRefundsCompleted?: OfflineWithdrawalRefundUpdateManyWithoutCompletedByUserNestedInput
+    boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
+    cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
+    studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
+    cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
+    studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
+    teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
+    eoReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutEoReviewedByNestedInput
+    primaryHomeroomAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutPrimaryHomeroomTeacherNestedInput
+    classHomeroomAssignments?: ClassHomeroomTeacherUpdateManyWithoutTeacherNestedInput
+    loginLogs?: LoginLogUpdateManyWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCieCarryForwardRecordsVerifiedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    studentNo?: NullableStringFieldUpdateOperationsInput | string | null
+    passwordHash?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sourceDocuments?: SourceDocumentUncheckedUpdateManyWithoutUploadedByNestedInput
+    studentProfile?: StudentProfileUncheckedUpdateOneWithoutUserNestedInput
+    teacherAssignments?: TeacherAssignmentUncheckedUpdateManyWithoutTeacherNestedInput
+    registrationWindows?: RegistrationWindowUncheckedUpdateManyWithoutCreatedByNestedInput
+    studentRegistrations?: StudentExamRegistrationUncheckedUpdateManyWithoutStudentNestedInput
+    passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    registrationAuditLogsAsStudent?: RegistrationAuditLogUncheckedUpdateManyWithoutStudentNestedInput
+    registrationAuditLogsPerformed?: RegistrationAuditLogUncheckedUpdateManyWithoutPerformedByNestedInput
+    registrationWorkspaces?: RegistrationWorkspaceUncheckedUpdateManyWithoutStudentNestedInput
+    workspacesLastAdjusted?: RegistrationWorkspaceUncheckedUpdateManyWithoutLastAdjustedByUserNestedInput
+    registrationChangeRequests?: RegistrationChangeRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    reviewedChangeRequests?: RegistrationChangeRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    studentChangeRequests?: RegistrationChangeRequestUncheckedUpdateManyWithoutStudentNestedInput
+    feeRulesCreated?: FeeRuleUncheckedUpdateManyWithoutCreatedByNestedInput
+    exchangeRatesCreated?: ExchangeRateUncheckedUpdateManyWithoutCreatedByNestedInput
+    feeStatementsGenerated?: FeeStatementUncheckedUpdateManyWithoutGeneratedByNestedInput
+    feeStatementsAsStudent?: FeeStatementUncheckedUpdateManyWithoutStudentNestedInput
+    feeStatementsRegenerationChanged?: FeeStatementUncheckedUpdateManyWithoutRegenerationChangedByNestedInput
+    feeAuditLogsPerformed?: FeeAuditLogUncheckedUpdateManyWithoutPerformedByNestedInput
+    feeStatementEventsActed?: FeeStatementEventUncheckedUpdateManyWithoutActorNestedInput
+    feeRefundsRecorded?: FeeRefundUncheckedUpdateManyWithoutRecordedByNestedInput
+    registrationsAdded?: StudentExamRegistrationUncheckedUpdateManyWithoutAddedByUserNestedInput
+    candidate?: CandidateUncheckedUpdateOneWithoutUserNestedInput
+    teacherProfile?: TeacherProfileUncheckedUpdateOneWithoutUserNestedInput
+    userAuditLogsPerformed?: UserAuditLogUncheckedUpdateManyWithoutPerformedByNestedInput
+    userAuditLogsTarget?: UserAuditLogUncheckedUpdateManyWithoutTargetUserNestedInput
+    restrictedRegistrationsCreated?: RegistrationWorkspaceUncheckedUpdateManyWithoutRestrictedCreatedByNestedInput
+    restrictedRegistrationsUpdated?: RegistrationWorkspaceUncheckedUpdateManyWithoutRestrictedUpdatedByNestedInput
+    examDocumentAuditLogsPerformed?: ExamDocumentAuditLogUncheckedUpdateManyWithoutPerformedByNestedInput
+    candidateAuditLogsPerformed?: CandidateAuditLogUncheckedUpdateManyWithoutPerformedByNestedInput
+    reviewWindowsCreated?: ReviewWindowUncheckedUpdateManyWithoutCreatedByNestedInput
+    feeSchedulesCreated?: FeeScheduleUncheckedUpdateManyWithoutCreatedByNestedInput
+    reviewRequestsRequested?: ReviewRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    reviewRequestsReviewed?: ReviewRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+    cashInRequestsRequested?: CashInRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    accessToScriptRequestsRequested?: AccessToScriptRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    certificateRequestsRequested?: CertificateRequestUncheckedUpdateManyWithoutRequestedByNestedInput
+    postResultsAuditLogsPerformed?: PostResultsAuditLogUncheckedUpdateManyWithoutPerformedByNestedInput
+    backupSettingsUpdated?: BackupSettingUncheckedUpdateManyWithoutUpdatedByNestedInput
+    featureSettingsUpdated?: SystemFeatureSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+    backupJobsTriggered?: BackupJobUncheckedUpdateManyWithoutTriggeredByUserNestedInput
+    candidateExamIdentitiesCreated?: CandidateExamIdentityUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    candidateExamIdentitiesUpdated?: CandidateExamIdentityUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    paymentOrdersCancelled?: PaymentOrderUncheckedUpdateManyWithoutCancelledByNestedInput
+    offlineWithdrawalRefundsCreated?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    offlineWithdrawalRefundsCompleted?: OfflineWithdrawalRefundUncheckedUpdateManyWithoutCompletedByUserNestedInput
+    boardSubmissionBaselinesSubmitted?: BoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
+    cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
+    studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
+    cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -140044,6 +142564,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -140115,6 +142636,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -140278,6 +142800,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -140349,6 +142872,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -140470,6 +142994,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -140541,6 +143066,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -140617,6 +143143,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -140688,6 +143215,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -141219,6 +143747,7 @@ export namespace Prisma {
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     subject: SubjectCreateNestedOneWithoutCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutRegistrationWorkspaceInput = {
@@ -141236,6 +143765,7 @@ export namespace Prisma {
     rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutRegistrationWorkspaceInput = {
@@ -141440,6 +143970,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -141511,6 +144042,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -141686,6 +144218,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -141757,6 +144290,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -141890,6 +144424,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -141961,6 +144496,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -142043,6 +144579,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -142114,6 +144651,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -142426,6 +144964,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -142497,6 +145036,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -143060,6 +145600,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -143131,6 +145672,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -143550,6 +146092,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -143621,6 +146164,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -144232,6 +146776,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -144303,6 +146848,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -144778,6 +147324,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -144849,6 +147396,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -145124,6 +147672,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -145195,6 +147744,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -145605,6 +148155,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -145676,6 +148227,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -145975,6 +148527,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -146046,6 +148599,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -146309,6 +148863,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -146380,6 +148935,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -146569,6 +149125,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -146640,6 +149197,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -146830,6 +149388,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -146901,6 +149460,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -147214,6 +149774,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -147285,6 +149846,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -147486,6 +150048,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -147557,6 +150120,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -147765,6 +150329,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -147836,6 +150401,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -148346,6 +150912,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutEoReviewedByInput
@@ -148417,6 +150984,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutEoReviewedByInput
@@ -148606,6 +151174,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -148677,6 +151246,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -148753,6 +151323,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutEoReviewedByInput
@@ -148824,6 +151395,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutEoReviewedByInput
@@ -148900,6 +151472,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -148971,6 +151544,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -149290,6 +151864,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutEoReviewedByNestedInput
@@ -149361,6 +151936,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutEoReviewedByNestedInput
@@ -149562,6 +152138,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -149633,6 +152210,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -149715,6 +152293,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutEoReviewedByNestedInput
@@ -149786,6 +152365,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     eoReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutEoReviewedByNestedInput
@@ -149868,6 +152448,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -149939,6 +152520,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -151189,6 +153771,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: string | null
     active?: boolean
@@ -151205,6 +153792,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: string | null
     notes?: string | null
@@ -151697,6 +154289,11 @@ export namespace Prisma {
     syllabusTitle?: StringNullableFilter<"CieSyllabusOption"> | string | null
     optionCode?: StringFilter<"CieSyllabusOption"> | string
     componentCodes?: JsonFilter<"CieSyllabusOption">
+    carryForwardComponentCodes?: JsonNullableFilter<"CieSyllabusOption">
+    otherComponentCodes?: JsonNullableFilter<"CieSyllabusOption">
+    officialDescription?: StringNullableFilter<"CieSyllabusOption"> | string | null
+    carryForwardMinRecords?: IntFilter<"CieSyllabusOption"> | number
+    carryForwardMaxRecords?: IntFilter<"CieSyllabusOption"> | number
     disallowedSyllabusCodes?: JsonNullableFilter<"CieSyllabusOption">
     subjectId?: StringNullableFilter<"CieSyllabusOption"> | string | null
     notes?: StringNullableFilter<"CieSyllabusOption"> | string | null
@@ -153116,6 +155713,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: string | null
     active?: boolean
@@ -153133,6 +155735,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: string | null
     active?: boolean
@@ -153165,6 +155772,7 @@ export namespace Prisma {
     candidate: CandidateCreateNestedOneWithoutCieEntryAssignmentsInput
     student?: UserCreateNestedOneWithoutStudentCieEntryAssignmentsInput
     confirmedBy?: UserCreateNestedOneWithoutCieEntryAssignmentsConfirmedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentUncheckedCreateWithoutSubjectInput = {
@@ -153182,6 +155790,7 @@ export namespace Prisma {
     rejectedReason?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutCieEntryAssignmentInput
   }
 
   export type CieEntryAssignmentCreateOrConnectWithoutSubjectInput = {
@@ -156109,6 +158718,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: string | null
     active?: boolean
@@ -156125,6 +158739,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: string | null
     notes?: string | null
@@ -159045,6 +161664,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -159116,6 +161736,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -159552,6 +162173,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -159623,6 +162245,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -160191,6 +162814,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -160262,6 +162886,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -160808,6 +163433,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -160879,6 +163505,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -161037,6 +163664,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -161108,6 +163736,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -161288,6 +163917,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -161359,6 +163989,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -161543,6 +164174,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -161614,6 +164246,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -161929,6 +164562,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -162000,6 +164634,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -162522,6 +165157,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -162593,6 +165229,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -163229,6 +165866,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -163300,6 +165938,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -163639,6 +166278,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -163710,6 +166350,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -164054,6 +166695,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -164125,6 +166767,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -164449,6 +167092,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -164520,6 +167164,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -164722,6 +167367,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -164793,6 +167439,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -164973,6 +167620,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -165044,6 +167692,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -165246,6 +167895,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -165317,6 +167967,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -166218,6 +168869,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -166289,6 +168941,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -166365,6 +169018,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -166436,6 +169090,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -166931,6 +169586,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -167002,6 +169658,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -167084,6 +169741,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -167155,6 +169813,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -167553,6 +170212,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -167624,6 +170284,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -168052,6 +170713,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -168123,6 +170785,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -168513,6 +171176,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -168584,6 +171248,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -168764,6 +171429,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -168835,6 +171501,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -169054,6 +171721,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -169125,6 +171793,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -169748,6 +172417,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -169819,6 +172489,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -170667,6 +173338,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -170738,6 +173410,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -170814,6 +173487,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -170885,6 +173559,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -171681,6 +174356,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -171752,6 +174428,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -171834,6 +174511,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -171905,6 +174583,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -172542,6 +175221,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -172613,6 +175293,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -173302,6 +175983,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -173373,6 +176055,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -174111,6 +176794,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -174182,6 +176866,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -174978,6 +177663,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -175049,6 +177735,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -175543,6 +178230,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -175614,6 +178302,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -176142,6 +178831,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -176213,6 +178903,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -176672,6 +179363,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -176743,6 +179435,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -177257,6 +179950,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -177328,6 +180022,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -177826,6 +180521,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -177897,6 +180593,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -178409,6 +181106,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -178480,6 +181178,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -178551,6 +181250,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -178622,6 +181322,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -178709,6 +181410,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -178780,6 +181482,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -178851,6 +181554,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestCreateNestedManyWithoutTeacherReviewedByInput
@@ -178922,6 +181626,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedCreateNestedManyWithoutSubmittedByInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedCreateNestedManyWithoutStudentInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedCreateNestedManyWithoutConfirmedByInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedCreateNestedManyWithoutVerifiedByInput
     studentNotificationLogs?: StudentNotificationLogUncheckedCreateNestedManyWithoutStudentInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutStudentInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedCreateNestedManyWithoutTeacherReviewedByInput
@@ -179009,6 +181714,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUpdateManyWithoutTeacherReviewedByNestedInput
@@ -179080,6 +181786,7 @@ export namespace Prisma {
     cieBoardSubmissionBaselinesSubmitted?: CieBoardSubmissionBaselineUncheckedUpdateManyWithoutSubmittedByNestedInput
     studentCieEntryAssignments?: CieEntryAssignmentUncheckedUpdateManyWithoutStudentNestedInput
     cieEntryAssignmentsConfirmed?: CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByNestedInput
+    cieCarryForwardRecordsVerified?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByNestedInput
     studentNotificationLogs?: StudentNotificationLogUncheckedUpdateManyWithoutStudentNestedInput
     studentAdjustmentRequests?: StudentAdjustmentRequestUncheckedUpdateManyWithoutStudentNestedInput
     teacherReviewedStudentAdjustments?: StudentAdjustmentRequestUncheckedUpdateManyWithoutTeacherReviewedByNestedInput
@@ -180094,6 +182801,19 @@ export namespace Prisma {
     status?: $Enums.RegistrationStatus
     confirmedAt?: Date | string | null
     rejectedReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CieStudentCarryForwardRecordCreateManyVerifiedByInput = {
+    id?: string
+    cieEntryAssignmentId: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus?: $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: Date | string | null
+    verificationRemarks?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -183379,6 +186099,7 @@ export namespace Prisma {
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutStudentInput = {
@@ -183396,6 +186117,7 @@ export namespace Prisma {
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutStudentInput = {
@@ -183430,6 +186152,7 @@ export namespace Prisma {
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutConfirmedByInput = {
@@ -183447,6 +186170,7 @@ export namespace Prisma {
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutConfirmedByInput = {
@@ -183462,6 +186186,45 @@ export namespace Prisma {
     status?: EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
     confirmedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CieStudentCarryForwardRecordUpdateWithoutVerifiedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cieEntryAssignment?: CieEntryAssignmentUpdateOneRequiredWithoutCarryForwardRecordsNestedInput
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedUpdateWithoutVerifiedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    cieEntryAssignmentId?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedUpdateManyWithoutVerifiedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    cieEntryAssignmentId?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -184544,6 +187307,7 @@ export namespace Prisma {
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutCandidateInput = {
@@ -184561,6 +187325,7 @@ export namespace Prisma {
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutCandidateInput = {
@@ -186904,6 +189669,7 @@ export namespace Prisma {
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutRegistrationWindowInput = {
@@ -186921,6 +189687,7 @@ export namespace Prisma {
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutRegistrationWindowInput = {
@@ -186983,6 +189750,58 @@ export namespace Prisma {
     metadata?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type CieStudentCarryForwardRecordCreateManyCieEntryAssignmentInput = {
+    id?: string
+    previousCentreNumber: string
+    previousCandidateNumber: string
+    sourceType: $Enums.CieCarryForwardSourceType
+    verificationStatus?: $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: string | null
+    verifiedAt?: Date | string | null
+    verificationRemarks?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CieStudentCarryForwardRecordUpdateWithoutCieEntryAssignmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    verifiedBy?: UserUpdateOneWithoutCieCarryForwardRecordsVerifiedNestedInput
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedUpdateWithoutCieEntryAssignmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousCentreNumber?: StringFieldUpdateOperationsInput | string
+    previousCandidateNumber?: StringFieldUpdateOperationsInput | string
+    sourceType?: EnumCieCarryForwardSourceTypeFieldUpdateOperationsInput | $Enums.CieCarryForwardSourceType
+    verificationStatus?: EnumCieCarryForwardVerificationStatusFieldUpdateOperationsInput | $Enums.CieCarryForwardVerificationStatus
+    verifiedByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    verificationRemarks?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RegistrationWorkspaceCreateManyFeeStageInput = {
@@ -188323,6 +191142,7 @@ export namespace Prisma {
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     subject?: SubjectUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutRegistrationWorkspaceInput = {
@@ -188340,6 +191160,7 @@ export namespace Prisma {
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutRegistrationWorkspaceInput = {
@@ -189024,6 +191845,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: string | null
     notes?: string | null
@@ -190118,6 +192944,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -190134,6 +192965,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -190149,6 +192985,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -190839,6 +193680,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: string | null
     active?: boolean
@@ -191549,6 +194395,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -191566,6 +194417,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -191581,6 +194437,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -191603,6 +194464,7 @@ export namespace Prisma {
     candidate?: CandidateUpdateOneRequiredWithoutCieEntryAssignmentsNestedInput
     student?: UserUpdateOneWithoutStudentCieEntryAssignmentsNestedInput
     confirmedBy?: UserUpdateOneWithoutCieEntryAssignmentsConfirmedNestedInput
+    carryForwardRecords?: CieStudentCarryForwardRecordUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateWithoutSubjectInput = {
@@ -191620,6 +194482,7 @@ export namespace Prisma {
     rejectedReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    carryForwardRecords?: CieStudentCarryForwardRecordUncheckedUpdateManyWithoutCieEntryAssignmentNestedInput
   }
 
   export type CieEntryAssignmentUncheckedUpdateManyWithoutSubjectInput = {
@@ -192617,6 +195480,11 @@ export namespace Prisma {
     syllabusTitle?: string | null
     optionCode: string
     componentCodes: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: string | null
+    carryForwardMinRecords?: number
+    carryForwardMaxRecords?: number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: string | null
     notes?: string | null
@@ -193524,6 +196392,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     active?: BoolFieldUpdateOperationsInput | boolean
@@ -193540,6 +196413,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -193555,6 +196433,11 @@ export namespace Prisma {
     syllabusTitle?: NullableStringFieldUpdateOperationsInput | string | null
     optionCode?: StringFieldUpdateOperationsInput | string
     componentCodes?: JsonNullValueInput | InputJsonValue
+    carryForwardComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    otherComponentCodes?: NullableJsonNullValueInput | InputJsonValue
+    officialDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    carryForwardMinRecords?: IntFieldUpdateOperationsInput | number
+    carryForwardMaxRecords?: IntFieldUpdateOperationsInput | number
     disallowedSyllabusCodes?: NullableJsonNullValueInput | InputJsonValue
     subjectId?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null

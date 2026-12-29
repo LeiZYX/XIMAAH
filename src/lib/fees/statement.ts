@@ -52,6 +52,15 @@ export class FeeError extends Error {
   }
 }
 
+async function assertCieCarryForwardReadyOrThrow(workspaceId: string) {
+  const { assertWorkspaceCarryForwardReadyForBilling } = await import("@/lib/cie/carry-forward");
+  try {
+    await assertWorkspaceCarryForwardReadyForBilling(workspaceId);
+  } catch (error) {
+    throw new FeeError(error instanceof Error ? error.message : "Carry-forward review is incomplete");
+  }
+}
+
 /** Ensure workspace.lockedAt is set when registrations are already LOCKED. */
 export async function ensureWorkspaceLockedForBilling(workspaceId: string) {
   const workspace = await prisma.registrationWorkspace.findUnique({
@@ -119,6 +128,7 @@ export async function validateWorkspaceFees(workspaceId: string): Promise<{
 
   if (!workspace) throw new FeeError("Registration workspace not found");
   await ensureWorkspaceLockedForBilling(workspaceId);
+  await assertCieCarryForwardReadyOrThrow(workspaceId);
 
   const rules = await prisma.feeRule.findMany({
     where: { registrationWindowId: workspace.registrationWindowId, isActive: true },
@@ -214,6 +224,7 @@ export async function buildFeeLinesForWorkspace(
 
   if (!workspace) throw new FeeError("Registration workspace not found");
   await ensureWorkspaceLockedForBilling(workspaceId);
+  await assertCieCarryForwardReadyOrThrow(workspaceId);
 
   const rules = await prisma.feeRule.findMany({
     where: { registrationWindowId: workspace.registrationWindowId, isActive: true },
@@ -396,6 +407,7 @@ export async function generateFeeStatement(params: {
     );
   }
   await ensureWorkspaceLockedForBilling(workspaceId);
+  await assertCieCarryForwardReadyOrThrow(workspaceId);
 
   const existingDraft = await prisma.feeStatement.findFirst({
     where: {

@@ -294,7 +294,7 @@ function WindowCard({
                   const isCie = firstExam
                     ? isCieExamBoard(firstExam.examBoard.code, firstExam.examBoard.name)
                     : false;
-                  const cashInRequested = Boolean(firstExam?.cieAssignment?.cashInRequested);
+                  const carryForwardRecords = firstExam?.cieAssignment?.carryForwardRecords ?? [];
                   const withdrawExam = subject.exams.find(
                     (exam) =>
                       exam.status === "ACTIVE" && isRegistrationWindowOpen(exam.registrationWindow),
@@ -309,17 +309,17 @@ function WindowCard({
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="text-sm font-medium text-slate-800">{syllabusLabel}</p>
-                          {cashInRequested ? (
-                            <>
-                              <span className="text-sm font-medium text-slate-700">Cash In</span>
-                              <input
-                                type="checkbox"
-                                checked
-                                disabled
-                                readOnly
-                                aria-label={`${syllabusLabel} Cash In`}
-                              />
-                            </>
+                          {carryForwardRecords.length > 0 ? (
+                            <span className="text-xs text-slate-600">
+                              Carry forward:{" "}
+                              {carryForwardRecords
+                                .map((record) =>
+                                  record.sourceType === "INTERNAL"
+                                    ? `This school (${record.verificationStatus.toLowerCase()})`
+                                    : `${record.previousCentreNumber}/${record.previousCandidateNumber} (${record.verificationStatus.toLowerCase()})`,
+                                )
+                                .join(", ")}
+                            </span>
                           ) : null}
                         </div>
                         {withdrawExam ? (

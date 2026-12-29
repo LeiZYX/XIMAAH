@@ -9,11 +9,13 @@ import { prisma } from "@/lib/prisma";
 const registrationOrderBy = [{ lockedAt: "desc" as const }, { updatedAt: "desc" as const }];
 
 export async function listAllRegistrations(filters: RegistrationListFilters) {
-  return prisma.studentExamRegistration.findMany({
+  const rows = await prisma.studentExamRegistration.findMany({
     where: buildRegistrationWhere(filters),
     include: registrationInclude,
     orderBy: registrationOrderBy,
   });
+  const { excludeCieCarryForwardRegistrations } = await import("@/lib/cie/exam-documents");
+  return excludeCieCarryForwardRegistrations(rows);
 }
 
 export async function listRegistrationsPaginated(
@@ -36,9 +38,11 @@ export async function listRegistrationsPaginated(
     skip,
     take: size,
   });
+  const { excludeCieCarryForwardRegistrations } = await import("@/lib/cie/exam-documents");
+  const visible = await excludeCieCarryForwardRegistrations(registrations);
 
   return {
-    registrations,
+    registrations: visible,
     total,
     page: safePage,
     pageSize: size,

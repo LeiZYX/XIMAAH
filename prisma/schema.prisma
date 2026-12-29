@@ -167,6 +167,23 @@ enum RegistrationAuditAction {
   POST_WINDOW_CLOSE_OVERRIDE
   CANDIDATE_REGISTRATION_FEE_ADDED
   CANDIDATE_REGISTRATION_FEE_REMOVED
+  CIE_CARRY_FORWARD_SUBMITTED
+  CIE_CARRY_FORWARD_UPDATED
+  CIE_CARRY_FORWARD_VERIFIED
+  CIE_CARRY_FORWARD_REJECTED
+}
+
+enum CieCarryForwardSourceType {
+  INTERNAL
+  EXTERNAL
+}
+
+enum CieCarryForwardVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  NEEDS_CORRECTION
+  NOT_APPLICABLE
 }
 
 enum RegistrationChangeRequestType {
@@ -600,6 +617,7 @@ model User {
   cieBoardSubmissionBaselinesSubmitted CieBoardSubmissionBaseline[] @relation("CieBoardSubmissionSubmitter")
   studentCieEntryAssignments         CieEntryAssignment[] @relation("StudentCieEntryAssignments")
   cieEntryAssignmentsConfirmed       CieEntryAssignment[] @relation("CieEntryAssignmentConfirmer")
+  cieCarryForwardRecordsVerified     CieStudentCarryForwardRecord[] @relation("CieCarryForwardVerifier")
   studentNotificationLogs            StudentNotificationLog[]
   studentAdjustmentRequests          StudentAdjustmentRequest[] @relation("StudentAdjustmentRequestStudent")
   teacherReviewedStudentAdjustments  StudentAdjustmentRequest[] @relation("StudentAdjustmentTeacherReviewer")
@@ -1054,6 +1072,15 @@ model CieSyllabusOption {
   optionCode              String
   /// Component / paper numbers for this option, e.g. ["12","02"].
   componentCodes          Json
+  /// Carry-forward component codes for this option. Empty means no carry forward.
+  carryForwardComponentCodes Json?
+  /// Other assessment component codes (coursework, oral, etc.).
+  otherComponentCodes     Json?
+  officialDescription     String?    @db.Text
+  /// Minimum history records required when carry-forward components exist.
+  carryForwardMinRecords  Int        @default(0)
+  /// Maximum history records allowed when carry-forward components exist.
+  carryForwardMaxRecords  Int        @default(0)
   /// Syllabus codes that cannot be taken with this syllabus, e.g. ["0510"].
   disallowedSyllabusCodes Json?
   subjectId               String?
@@ -1105,6 +1132,30 @@ model CieEntryAssignment {
   @@index([subjectId])
   @@index([status])
   @@index([syllabusCode, optionCode])
+
+  carryForwardRecords     CieStudentCarryForwardRecord[]
+}
+
+/// Student carry-forward history used for one CIE syllabus option entry.
+model CieStudentCarryForwardRecord {
+  id                       String                             @id @default(cuid())
+  cieEntryAssignmentId     String
+  cieEntryAssignment       CieEntryAssignment                 @relation(fields: [cieEntryAssignmentId], references: [id], onDelete: Cascade)
+  previousCentreNumber     String
+  previousCandidateNumber  String
+  sourceType               CieCarryForwardSourceType
+  verificationStatus       CieCarryForwardVerificationStatus  @default(PENDING)
+  verifiedByUserId         String?
+  verifiedBy               User?                              @relation("CieCarryForwardVerifier", fields: [verifiedByUserId], references: [id], onDelete: SetNull)
+  verifiedAt               DateTime?
+  verificationRemarks      String?                            @db.Text
+  createdAt                DateTime                           @default(now())
+  updatedAt                DateTime                           @updatedAt
+
+  @@index([cieEntryAssignmentId])
+  @@index([verificationStatus])
+  @@index([verifiedByUserId])
+  @@unique([cieEntryAssignmentId, previousCentreNumber, previousCandidateNumber, sourceType], map: "cie_cf_assignment_centre_candidate_source_uq")
 }
 
 /// Applicable exam sessions for a registration window (exam series / seasons per board).

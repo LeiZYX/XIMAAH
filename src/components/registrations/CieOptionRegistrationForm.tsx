@@ -98,6 +98,11 @@ export type CieOptionRow = {
   syllabusTitle: string | null;
   optionCode: string;
   componentCodes: string[];
+  carryForwardComponentCodes?: string[];
+  otherComponentCodes?: string[];
+  officialDescription?: string | null;
+  carryForwardMinRecords?: number;
+  carryForwardMaxRecords?: number;
   subjectId: string | null;
 };
 
@@ -143,6 +148,11 @@ export function CieOptionRegistrationForm({
   const [syllabusCodeState, setSyllabusCode] = useState(initialSyllabusCode ?? "");
   const [optionCodeState, setOptionCode] = useState("");
   const [sessions, setSessions] = useState<SyllabusSession[]>([]);
+  const [carrySource, setCarrySource] = useState<"INTERNAL" | "EXTERNAL">("INTERNAL");
+  const [externalCentre, setExternalCentre] = useState("");
+  const [externalCandidate, setExternalCandidate] = useState("");
+  const [schoolReady, setSchoolReady] = useState(true);
+  const [schoolError, setSchoolError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -203,6 +213,9 @@ export function CieOptionRegistrationForm({
     : (optionsForSyllabus[0]?.optionCode ?? "");
 
   const selectedOption = optionsForSyllabus.find((row) => row.optionCode === optionCode);
+  const carryForwardCodes = selectedOption?.carryForwardComponentCodes ?? [];
+  const otherCodes = selectedOption?.otherComponentCodes ?? [];
+  const needsCarryForward = carryForwardCodes.length > 0;
 
   const loadSessions = useCallback(async () => {
     if (!registrationWindowId || !syllabusCode) {
@@ -228,6 +241,25 @@ export function CieOptionRegistrationForm({
   useEffect(() => {
     void loadSessions();
   }, [loadSessions]);
+
+  useEffect(() => {
+    if (!needsCarryForward || !registrationWindowId) return;
+    const params = new URLSearchParams({ registrationWindowId });
+    if (candidateId) params.set("candidateId", candidateId);
+    fetch(`/api/cie/carry-forward?${params.toString()}`)
+      .then(async (res) => {
+        const data = (await res.json()) as {
+          schoolReady?: boolean;
+          schoolError?: string;
+        };
+        setSchoolReady(Boolean(data.schoolReady));
+        setSchoolError(data.schoolError ?? null);
+      })
+      .catch(() => {
+        setSchoolReady(false);
+        setSchoolError("Could not load school centre and candidate number.");
+      });
+  }, [candidateId, needsCarryForward, registrationWindowId]);
 
   const components = useMemo<ComponentDisplay[]>(() => {
     const selected = new Set(
@@ -272,12 +304,23 @@ export function CieOptionRegistrationForm({
     return rows.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
   }, [optionsForSyllabus, selectedOption?.componentCodes, sessions]);
 
-  async function submit(cashIn: boolean) {
+  async function submit() {
     if (!registrationWindowId || !syllabusCode || !optionCode) return;
     setSubmitting(true);
     setMessage(null);
     setError(null);
     try {
+      const carryForwardRecords = needsCarryForward
+        ? [
+            carrySource === "INTERNAL"
+              ? { sourceType: "INTERNAL" as const }
+              : {
+                  sourceType: "EXTERNAL" as const,
+                  previousCentreNumber: externalCentre,
+                  previousCandidateNumber: externalCandidate,
+                },
+          ]
+        : [];
       const res = await fetch(apiPath, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -287,7 +330,7 @@ export function CieOptionRegistrationForm({
           syllabusCode,
           optionCode,
           subjectId: selectedOption?.subjectId ?? undefined,
-          cashIn,
+          carryForwardRecords,
           ...(candidateId ? { candidateId } : {}),
         }),
       });
@@ -299,10 +342,9 @@ export function CieOptionRegistrationForm({
       if (!res.ok) throw new Error(data.error ?? "Registration failed");
 
       const finalOption = data.assignment?.optionCode ?? optionCode;
-      const cashInNote = cashIn ? " with Cash-In" : "";
       const msg = data.pendingConfirmation
-        ? `Registered ${syllabusCode}/${finalOption}${cashInNote} — awaiting subject-teacher confirmation.`
-        : `Registered ${syllabusCode}/${finalOption}${cashInNote}.`;
+        ? `Registered ${syllabusCode}/${finalOption} — awaiting subject-teacher confirmation.`
+        : `Registered ${syllabusCode}/${finalOption}.`;
       setMessage(msg);
       onSuccess?.({
         pendingConfirmation: data.pendingConfirmation,
@@ -401,6 +443,13 @@ export function CieOptionRegistrationForm({
                     <span>
                       {component.code}
                       {component.title ? ` — ${component.title}` : ""}
+                      {component.inCombination && carryForwardCodes.includes(component.code)
+                        ? " · Carry forward"
+                        : component.inCombination && otherCodes.includes(component.code)
+                          ? " · Other assessment"
+                          : component.inCombination
+                            ? " · Examination"
+                            : ""}
                       {component.date ? (
                         <span className="block text-xs text-slate-500">
                           {new Date(component.date).toLocaleString()}
@@ -415,22 +464,65 @@ export function CieOptionRegistrationForm({
         </div>
       ) : null}
 
+      {needsCarryForward ? (
+        <div className="space-y-2 rounded-lg border border-slate-200 p-3">
+          <p className="text-sm font-medium text-slate-800">Carry forward</p>
+          <p className="text-xs text-slate-600">
+            Carry-forward components: {carryForwardCodes.join(", ")}. Choose this school or enter
+            another centre.
+          </p>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name="cie-cf-source"
+              checked={carrySource === "INTERNAL"}
+              onChange={() => setCarrySource("INTERNAL")}
+            />
+            This school
+          </label>
+          {carrySource === "INTERNAL" && !schoolReady ? (
+            <p className="text-sm text-amber-800">{schoolError}</p>
+          ) : null}
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name="cie-cf-source"
+              checked={carrySource === "EXTERNAL"}
+              onChange={() => setCarrySource("EXTERNAL")}
+            />
+            Another centre
+          </label>
+          {carrySource === "EXTERNAL" ? (
+            <div className="grid gap-2 sm:grid-cols-2">
+              <label className="block text-sm">
+                <span className="mb-1 block text-slate-600">Centre number</span>
+                <input
+                  value={externalCentre}
+                  onChange={(e) => setExternalCentre(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                />
+              </label>
+              <label className="block text-sm">
+                <span className="mb-1 block text-slate-600">Candidate number</span>
+                <input
+                  value={externalCandidate}
+                  onChange={(e) => setExternalCandidate(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                />
+              </label>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          disabled={submitting || !optionCode}
-          onClick={() => void submit(false)}
+          disabled={submitting || !optionCode || (needsCarryForward && carrySource === "INTERNAL" && !schoolReady)}
+          onClick={() => void submit()}
           className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >
           {submitting ? "Saving…" : "Register"}
-        </button>
-        <button
-          type="button"
-          disabled={submitting || !optionCode}
-          onClick={() => void submit(true)}
-          className="rounded-lg border border-indigo-300 bg-white px-4 py-2 text-sm font-medium text-indigo-700 disabled:opacity-50"
-        >
-          {submitting ? "Saving…" : "Register with Cash-In"}
         </button>
       </div>
 

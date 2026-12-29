@@ -53,6 +53,10 @@ const summarySelect = {
   updatedAt: true,
   examBoard: { select: { id: true, name: true, code: true } },
   examSeries: { select: { id: true, name: true, year: true } },
+  registrationWindowId: true,
+  examSeriesId: true,
+  subject: { select: { code: true } },
+  paper: { select: { code: true } },
 } satisfies Prisma.StudentExamRegistrationSelect;
 
 type SummaryRegistration = Prisma.StudentExamRegistrationGetPayload<{
@@ -367,7 +371,7 @@ export async function listTeacherStudentSummaries(
 ) {
   const where = await buildTeacherFilteredWhere(filters, teacherId);
 
-  const [rows, pendingRequests] = await Promise.all([
+  const [rowsRaw, pendingRequests] = await Promise.all([
     prisma.studentExamRegistration.findMany({
       where,
       select: summarySelect,
@@ -375,6 +379,8 @@ export async function listTeacherStudentSummaries(
     }),
     loadTeacherPendingRequests(teacherId),
   ]);
+  const { excludeCieCarryForwardRegistrations } = await import("@/lib/cie/exam-documents");
+  const rows = await excludeCieCarryForwardRegistrations(rowsRaw);
 
   const pendingCounts = buildPendingRequestCounts(pendingRequests);
   const summaries = groupSummaryRows(rows, pendingCounts);
@@ -404,7 +410,7 @@ export async function getTeacherStudentDetail(
     AND: [await buildTeacherFilteredWhere(filters, teacherId), studentWhere],
   };
 
-  const [registrations, pendingRequests] = await Promise.all([
+  const [registrationsRaw, pendingRequests] = await Promise.all([
     prisma.studentExamRegistration.findMany({
       where,
       include: teacherRegistrationDetailInclude,
@@ -416,6 +422,8 @@ export async function getTeacherStudentDetail(
     }),
     loadTeacherPendingRequests(teacherId),
   ]);
+  const { excludeCieCarryForwardRegistrations } = await import("@/lib/cie/exam-documents");
+  const registrations = await excludeCieCarryForwardRegistrations(registrationsRaw);
 
   if (registrations.length === 0) {
     return null;
@@ -436,6 +444,10 @@ export async function getTeacherStudentDetail(
     updatedAt: row.updatedAt,
     examBoard: row.examBoard,
     examSeries: row.examSeries,
+    registrationWindowId: row.registrationWindowId,
+    examSeriesId: row.examSeriesId,
+    subject: { code: row.subject.code },
+    paper: { code: row.paper.code },
   }));
 
   const pendingCounts = buildPendingRequestCounts(pendingRequests);

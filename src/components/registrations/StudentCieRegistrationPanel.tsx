@@ -40,7 +40,8 @@ export function StudentCieRegistrationPanel({ onChanged }: StudentCieRegistratio
       <div>
         <h2 className="text-base font-semibold text-slate-900">Cambridge (CIE) registration</h2>
         <p className="text-sm text-slate-600">
-          Search a syllabus, choose a combination, then Register or Register with Cash-In.
+          Search a syllabus, choose a combination, then Register. Carry-forward options ask for this
+          school or another centre.
         </p>
       </div>
 

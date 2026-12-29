@@ -13,11 +13,23 @@ type OptionRow = {
   syllabusTitle: string | null;
   optionCode: string;
   componentCodes: string[];
+  carryForwardComponentCodes: string[];
+  otherComponentCodes: string[];
+  officialDescription: string | null;
+  carryForwardMinRecords: number;
+  carryForwardMaxRecords: number;
   disallowedSyllabusCodes: string[];
   subjectId: string | null;
   notes: string | null;
   active: boolean;
 };
+
+function splitCodes(value: string) {
+  return value
+    .split(/[,;\s]+/)
+    .map((c) => c.trim())
+    .filter(Boolean);
+}
 
 export function CieOptionsManager() {
   const [boards, setBoards] = useState<ExamBoard[]>([]);
@@ -33,6 +45,11 @@ export function CieOptionsManager() {
   const [syllabusTitle, setSyllabusTitle] = useState("");
   const [optionCode, setOptionCode] = useState("");
   const [componentCodes, setComponentCodes] = useState("");
+  const [carryForwardComponentCodes, setCarryForwardComponentCodes] = useState("");
+  const [otherComponentCodes, setOtherComponentCodes] = useState("");
+  const [officialDescription, setOfficialDescription] = useState("");
+  const [carryForwardMinRecords, setCarryForwardMinRecords] = useState("");
+  const [carryForwardMaxRecords, setCarryForwardMaxRecords] = useState("");
   const [disallowed, setDisallowed] = useState("");
   const [notes, setNotes] = useState("");
 
@@ -107,14 +124,17 @@ export function CieOptionsManager() {
               syllabusCode,
               syllabusTitle: syllabusTitle || null,
               optionCode,
-              componentCodes: componentCodes
-                .split(/[,;\s]+/)
-                .map((c) => c.trim())
-                .filter(Boolean),
-              disallowedSyllabusCodes: disallowed
-                .split(/[,;\s]+/)
-                .map((c) => c.trim())
-                .filter(Boolean),
+              componentCodes: splitCodes(componentCodes),
+              carryForwardComponentCodes: splitCodes(carryForwardComponentCodes),
+              otherComponentCodes: splitCodes(otherComponentCodes),
+              officialDescription: officialDescription || null,
+              carryForwardMinRecords: carryForwardMinRecords
+                ? Number(carryForwardMinRecords)
+                : undefined,
+              carryForwardMaxRecords: carryForwardMaxRecords
+                ? Number(carryForwardMaxRecords)
+                : undefined,
+              disallowedSyllabusCodes: splitCodes(disallowed),
               notes: notes || null,
               active: true,
             },
@@ -128,6 +148,11 @@ export function CieOptionsManager() {
       setSyllabusTitle("");
       setOptionCode("");
       setComponentCodes("");
+      setCarryForwardComponentCodes("");
+      setOtherComponentCodes("");
+      setOfficialDescription("");
+      setCarryForwardMinRecords("");
+      setCarryForwardMaxRecords("");
       setDisallowed("");
       setNotes("");
       await loadOptions();
@@ -218,6 +243,50 @@ export function CieOptionsManager() {
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </label>
+          <label className="block text-sm">
+            <span className="mb-1 block text-slate-600">Carry-forward components</span>
+            <input
+              value={carryForwardComponentCodes}
+              onChange={(e) => setCarryForwardComponentCodes(e.target.value)}
+              placeholder="02"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1 block text-slate-600">Other assessment components</span>
+            <input
+              value={otherComponentCodes}
+              onChange={(e) => setOtherComponentCodes(e.target.value)}
+              placeholder="03"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1 block text-slate-600">Carry-forward min records</span>
+            <input
+              value={carryForwardMinRecords}
+              onChange={(e) => setCarryForwardMinRecords(e.target.value)}
+              placeholder="1"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1 block text-slate-600">Carry-forward max records</span>
+            <input
+              value={carryForwardMaxRecords}
+              onChange={(e) => setCarryForwardMaxRecords(e.target.value)}
+              placeholder="1"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </label>
+          <label className="block text-sm sm:col-span-2">
+            <span className="mb-1 block text-slate-600">Official description</span>
+            <input
+              value={officialDescription}
+              onChange={(e) => setOfficialDescription(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </label>
           <label className="block text-sm sm:col-span-2">
             <span className="mb-1 block text-slate-600">Disallowed syllabus codes</span>
             <input
@@ -258,6 +327,8 @@ export function CieOptionsManager() {
               <th className="px-2 py-2 font-medium">Syllabus</th>
               <th className="px-2 py-2 font-medium">Option</th>
               <th className="px-2 py-2 font-medium">Components</th>
+              <th className="px-2 py-2 font-medium">Carry forward</th>
+              <th className="px-2 py-2 font-medium">Other</th>
               <th className="px-2 py-2 font-medium">Disallowed</th>
               <th className="px-2 py-2 font-medium">Active</th>
             </tr>
@@ -271,6 +342,8 @@ export function CieOptionsManager() {
                 </td>
                 <td className="px-2 py-2">{row.optionCode}</td>
                 <td className="px-2 py-2">{row.componentCodes.join(", ")}</td>
+                <td className="px-2 py-2">{row.carryForwardComponentCodes?.join(", ") || "—"}</td>
+                <td className="px-2 py-2">{row.otherComponentCodes?.join(", ") || "—"}</td>
                 <td className="px-2 py-2">{row.disallowedSyllabusCodes.join(", ") || "—"}</td>
                 <td className="px-2 py-2">{row.active ? "Yes" : "No"}</td>
               </tr>

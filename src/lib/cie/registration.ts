@@ -13,6 +13,12 @@ import {
   normalizeComponentCode,
   parseJsonStringArray,
 } from "@/lib/cie/option-match";
+import { optionRequiresCarryForward, sittingComponentCodes } from "@/lib/cie/component-kind";
+import {
+  assertStudentCanEditCarryForward,
+  resolveCarryForwardRecordsForSave,
+  type CarryForwardInputRecord,
+} from "@/lib/cie/carry-forward";
 import { syncCandidateFromStudentUser } from "@/lib/candidates/service";
 import { prisma } from "@/lib/prisma";
 import {
@@ -95,7 +101,7 @@ function findSessionsForOption(
   sessions: SessionForCie[],
   option: CieSyllabusOptionRecord,
 ): SessionForCie[] {
-  const needed = new Set(option.componentCodes.map(normalizeComponentCode));
+  const needed = new Set(sittingComponentCodes(option));
   const matched: SessionForCie[] = [];
   const found = new Set<string>();
 
@@ -209,6 +215,7 @@ export async function registerCieOptionForStudent(params: {
   optionCode: string;
   /** Record-only cash-in flag; does not create billing. */
   cashInRequested?: boolean;
+  carryForwardRecords?: CarryForwardInputRecord[];
   /** When true and window requires confirmation, skip pending (teacher/EO self-confirm). */
   autoConfirm?: boolean;
   performedByRole?: UserRole;
@@ -282,6 +289,9 @@ export async function registerCieOptionForStudent(params: {
       400,
     );
   }
+  if (!params.asStaff && optionRequiresCarryForward(option)) {
+    await assertStudentCanEditCarryForward(window.id);
+  }
 
   const subject =
     (await resolveSubjectForSyllabus({
@@ -309,16 +319,27 @@ export async function registerCieOptionForStudent(params: {
     option,
   });
 
-  const sessions = findSessionsForOption(
-    await loadWindowSessionsForSubject({
-      registrationWindowId: window.id,
-      examBoardId: window.examBoardId,
-      subjectId: subject.id,
-      includedSeriesIds: window.includedSeries.map((row) => row.examSeriesId),
-      primarySeriesId: window.examSeriesId,
-    }),
+  const sittingCodes = sittingComponentCodes(option);
+  const sessions =
+    sittingCodes.length === 0
+      ? []
+      : findSessionsForOption(
+          await loadWindowSessionsForSubject({
+            registrationWindowId: window.id,
+            examBoardId: window.examBoardId,
+            subjectId: subject.id,
+            includedSeriesIds: window.includedSeries.map((row) => row.examSeriesId),
+            primarySeriesId: window.examSeriesId,
+          }),
+          option,
+        );
+
+  const resolvedCarryForward = await resolveCarryForwardRecordsForSave({
+    candidateId: candidate.id,
+    examBoardId: window.examBoardId,
     option,
-  );
+    records: params.carryForwardRecords,
+  });
 
   const feeStages = await prisma.registrationFeeStage.findMany({
     where: { registrationWindowId: window.id },
@@ -478,12 +499,41 @@ export async function registerCieOptionForStudent(params: {
         subjectId: subject.id,
         syllabusCode,
         optionCode: option.optionCode,
-        cashInRequested: Boolean(params.cashInRequested),
+        cashInRequested: false,
         status,
         confirmedByUserId: requireConfirm ? null : actorId,
         confirmedAt: requireConfirm ? null : now,
       },
     });
+
+    if (resolvedCarryForward.length > 0) {
+      await tx.cieStudentCarryForwardRecord.createMany({
+        data: resolvedCarryForward.map((row) => ({
+          cieEntryAssignmentId: assignment.id,
+          previousCentreNumber: row.previousCentreNumber,
+          previousCandidateNumber: row.previousCandidateNumber,
+          sourceType: row.sourceType,
+          verificationStatus: "PENDING",
+        })),
+      });
+      await createRegistrationAuditLog(
+        {
+          registrationWorkspaceId: workspace.id,
+          registrationWindowId: window.id,
+          candidateId: candidate.id,
+          studentId: params.studentId,
+          examSessionId: null,
+          action: existingAssignment
+            ? RegistrationAuditAction.CIE_CARRY_FORWARD_UPDATED
+            : RegistrationAuditAction.CIE_CARRY_FORWARD_SUBMITTED,
+          performedById: actorId,
+          performedByRole: actorRole,
+          afterValue: resolvedCarryForward,
+          note: `CIE carry-forward ${syllabusCode}/${option.optionCode}`,
+        },
+        tx,
+      );
+    }
 
     return { assignment, registrations: createdRegs, pendingConfirmation: requireConfirm };
   });
@@ -517,11 +567,20 @@ export async function registerCieComposeForStudent(params: {
     );
   }
 
+  const matchedOptionCode = preview.match.option.optionCode;
+  const matched = preview.options.find((row) => row.optionCode === matchedOptionCode);
+  if (matched && optionRequiresCarryForward(matched)) {
+    throw new RegistrationError(
+      "This option uses carry forward. Register by syllabus option and enter centre and candidate numbers.",
+      400,
+    );
+  }
+
   return registerCieOptionForStudent({
     studentId: params.studentId,
     registrationWindowId: params.registrationWindowId,
     subjectId: params.subjectId,
-    optionCode: preview.match.option.optionCode,
+    optionCode: matchedOptionCode,
     autoConfirm: params.autoConfirm,
     asStaff: params.asStaff,
     performedById: params.performedById,
@@ -539,6 +598,7 @@ export async function registerCieOptionForCandidate(params: {
   actorRole: UserRole;
   examSessionIds?: string[];
   cashInRequested?: boolean;
+  carryForwardRecords?: CarryForwardInputRecord[];
 }) {
   const candidate = await prisma.candidate.findUnique({
     where: { id: params.candidateId },
@@ -581,7 +641,8 @@ export async function registerCieOptionForCandidate(params: {
     subjectId: params.subjectId,
     syllabusCode: params.syllabusCode,
     optionCode: params.optionCode,
-    cashInRequested: params.cashInRequested,
+    cashInRequested: false,
+    carryForwardRecords: params.carryForwardRecords,
     autoConfirm,
     asStaff: true,
     performedById: params.actorUserId,

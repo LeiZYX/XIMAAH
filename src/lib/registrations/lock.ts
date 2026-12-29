@@ -47,13 +47,38 @@ export async function lockRegistrationsForWindow(
     },
   });
 
-  if (actives.length === 0) return 0;
+  const { assignmentCarryForwardReady } = await import("@/lib/cie/carry-forward");
+  const lockable: typeof actives = [];
+  for (const registration of actives) {
+    if (!registration.candidateId) {
+      lockable.push(registration);
+      continue;
+    }
+    const assignment = await prisma.cieEntryAssignment.findFirst({
+      where: {
+        candidateId: registration.candidateId,
+        registrationWindowId: windowId,
+        subjectId: registration.subjectId,
+        status: { in: [RegistrationStatus.ACTIVE, RegistrationStatus.LOCKED] },
+      },
+      select: { id: true },
+    });
+    if (!assignment) {
+      lockable.push(registration);
+      continue;
+    }
+    if (await assignmentCarryForwardReady(assignment.id)) {
+      lockable.push(registration);
+    }
+  }
+
+  if (lockable.length === 0) return 0;
 
   const now = new Date();
   const lockedStudentUserIds = new Set<string>();
   const lockedCandidateIds = new Set<string>();
 
-  for (const registration of actives) {
+  for (const registration of lockable) {
     if (registration.studentId) lockedStudentUserIds.add(registration.studentId);
     if (registration.candidateId) lockedCandidateIds.add(registration.candidateId);
 
@@ -116,14 +141,14 @@ export async function lockRegistrationsForWindow(
     });
   }
 
-  if (actives.length > 0) {
+  if (lockable.length > 0) {
     queueRegistrationLockedNotifications(windowId, {
       studentUserIds: [...lockedStudentUserIds],
       candidateIds: [...lockedCandidateIds],
     });
   }
 
-  return actives.length;
+  return lockable.length;
 }
 
 /** Lock student lists once student self-registration closes. */

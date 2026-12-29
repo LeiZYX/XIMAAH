@@ -9,9 +9,22 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.5.4";
+export const CURRENT_VERSION = "1.5.5";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.5.5",
+    releaseDate: "2026-12-29",
+    summary:
+      "CIE options can mark carry-forward components; registration records centre and candidate numbers for Exams Office review.",
+    changes: [
+      "CIE option catalogue can mark examination, carry-forward, and other assessment components",
+      "CIE registration no longer offers Register with Cash-In",
+      "Carry-forward options collect this school automatically, or another centre’s centre number and candidate number",
+      "The Exams Office reviews carry-forward records; lock and fee statements wait until review is complete",
+      "Carry-forward components are left off exam documents and sitting lists",
+    ],
+  },
   {
     version: "1.5.4",
     releaseDate: "2026-12-29",

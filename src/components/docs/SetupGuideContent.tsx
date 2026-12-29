@@ -92,7 +92,8 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
             </Step>
             <Step n={3} title="CIE syllabus options" href={shared("/cie-options")}>
               Cambridge only: for each series, maintain the Direct option catalogue (syllabus + option
-              code + component list). Required before students can register by option.
+              code + component list). Mark carry-forward and other assessment components on each
+              option. Required before students can register by option.
             </Step>
           </ol>
         </Card>
@@ -141,10 +142,11 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
           </li>
           <li>
             <span className="font-medium">CIE:</span> students search a{" "}
-            <span className="font-medium">syllabus</span>, choose an option combination, then Register
-            or Register with Cash-In. Cash-in is recorded on the syllabus only and is not billed at
-            registration. The Hub still stores paper sessions for fees and timetables, and writes a
-            Direct syllabus+option assignment for board submission.
+            <span className="font-medium">syllabus</span>, choose an option combination, then Register.
+            Carry-forward options collect this school or another centre’s centre number and candidate
+            number. The Exams Office reviews those records before lock and billing. Sitting papers
+            still expand to sessions for fees and timetables; carry-forward components do not appear
+            on exam documents.
           </li>
           <li>
             <span className="font-medium">Fee rules</span> follow subjects that have Sessions in the

@@ -122,7 +122,7 @@ export async function queryExamDocumentRegistrations(
   filters: ExamDocumentFilters,
   options: { restrictedOnly?: boolean } = {},
 ) {
-  return prisma.studentExamRegistration.findMany({
+  const rows = await prisma.studentExamRegistration.findMany({
     where: buildBaseWhere(filters, {
       restrictedOnly: options.restrictedOnly,
       normalDocuments: !options.restrictedOnly,
@@ -151,6 +151,9 @@ export async function queryExamDocumentRegistrations(
       { examSession: { startTime: "asc" } },
     ],
   });
+
+  const { excludeCieCarryForwardRegistrations } = await import("@/lib/cie/exam-documents");
+  return excludeCieCarryForwardRegistrations(rows);
 }
 
 export function groupRegistrationsByCandidate<

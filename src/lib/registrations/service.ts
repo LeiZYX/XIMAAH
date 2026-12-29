@@ -492,7 +492,10 @@ export async function listStudentVisibleRegistrations(studentId: string) {
     ],
   });
 
-  if (!workspaceReady) return attachCieAssignmentsToStudentRows(studentId, rows);
+  const { excludeCieCarryForwardRegistrations } = await import("@/lib/cie/exam-documents");
+  const sittingRows = await excludeCieCarryForwardRegistrations(rows);
+
+  if (!workspaceReady) return attachCieAssignmentsToStudentRows(studentId, sittingRows);
 
   type RowWithWorkspace = (typeof rows)[number] & {
     registrationWorkspace: {
@@ -506,7 +509,7 @@ export async function listStudentVisibleRegistrations(studentId: string) {
     } | null;
   };
 
-  const workspaceRows = rows as RowWithWorkspace[];
+  const workspaceRows = sittingRows as RowWithWorkspace[];
   const { loadPostLockAdjustmentHistoryForWorkspaces } = await import("@/lib/registrations/workspace");
   const workspaceIds = workspaceRows
     .map((row) => row.registrationWorkspace?.id)
@@ -552,6 +555,14 @@ async function attachCieAssignmentsToStudentRows<
       syllabusCode: true,
       optionCode: true,
       cashInRequested: true,
+      carryForwardRecords: {
+        select: {
+          sourceType: true,
+          previousCentreNumber: true,
+          previousCandidateNumber: true,
+          verificationStatus: true,
+        },
+      },
     },
   });
   const byWindowSubject = new Map(
@@ -578,6 +589,7 @@ async function attachCieAssignmentsToStudentRows<
             syllabusCode: assignment.syllabusCode,
             optionCode: assignment.optionCode,
             cashInRequested: assignment.cashInRequested,
+            carryForwardRecords: assignment.carryForwardRecords,
           }
         : null,
     };

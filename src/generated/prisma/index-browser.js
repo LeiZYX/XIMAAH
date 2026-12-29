@@ -402,6 +402,11 @@ exports.Prisma.CieSyllabusOptionScalarFieldEnum = {
   syllabusTitle: 'syllabusTitle',
   optionCode: 'optionCode',
   componentCodes: 'componentCodes',
+  carryForwardComponentCodes: 'carryForwardComponentCodes',
+  otherComponentCodes: 'otherComponentCodes',
+  officialDescription: 'officialDescription',
+  carryForwardMinRecords: 'carryForwardMinRecords',
+  carryForwardMaxRecords: 'carryForwardMaxRecords',
   disallowedSyllabusCodes: 'disallowedSyllabusCodes',
   subjectId: 'subjectId',
   notes: 'notes',
@@ -424,6 +429,20 @@ exports.Prisma.CieEntryAssignmentScalarFieldEnum = {
   confirmedByUserId: 'confirmedByUserId',
   confirmedAt: 'confirmedAt',
   rejectedReason: 'rejectedReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CieStudentCarryForwardRecordScalarFieldEnum = {
+  id: 'id',
+  cieEntryAssignmentId: 'cieEntryAssignmentId',
+  previousCentreNumber: 'previousCentreNumber',
+  previousCandidateNumber: 'previousCandidateNumber',
+  sourceType: 'sourceType',
+  verificationStatus: 'verificationStatus',
+  verifiedByUserId: 'verifiedByUserId',
+  verifiedAt: 'verifiedAt',
+  verificationRemarks: 'verificationRemarks',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -1384,6 +1403,7 @@ exports.Prisma.CieSyllabusOptionOrderByRelevanceFieldEnum = {
   syllabusCode: 'syllabusCode',
   syllabusTitle: 'syllabusTitle',
   optionCode: 'optionCode',
+  officialDescription: 'officialDescription',
   subjectId: 'subjectId',
   notes: 'notes'
 };
@@ -1399,6 +1419,15 @@ exports.Prisma.CieEntryAssignmentOrderByRelevanceFieldEnum = {
   optionCode: 'optionCode',
   confirmedByUserId: 'confirmedByUserId',
   rejectedReason: 'rejectedReason'
+};
+
+exports.Prisma.CieStudentCarryForwardRecordOrderByRelevanceFieldEnum = {
+  id: 'id',
+  cieEntryAssignmentId: 'cieEntryAssignmentId',
+  previousCentreNumber: 'previousCentreNumber',
+  previousCandidateNumber: 'previousCandidateNumber',
+  verifiedByUserId: 'verifiedByUserId',
+  verificationRemarks: 'verificationRemarks'
 };
 
 exports.Prisma.RegistrationWindowIncludedSeriesOrderByRelevanceFieldEnum = {
@@ -2052,6 +2081,19 @@ exports.RegistrationStatus = exports.$Enums.RegistrationStatus = {
   PENDING_SUBJECT_TEACHER: 'PENDING_SUBJECT_TEACHER'
 };
 
+exports.CieCarryForwardSourceType = exports.$Enums.CieCarryForwardSourceType = {
+  INTERNAL: 'INTERNAL',
+  EXTERNAL: 'EXTERNAL'
+};
+
+exports.CieCarryForwardVerificationStatus = exports.$Enums.CieCarryForwardVerificationStatus = {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED',
+  NEEDS_CORRECTION: 'NEEDS_CORRECTION',
+  NOT_APPLICABLE: 'NOT_APPLICABLE'
+};
+
 exports.FeeEntryType = exports.$Enums.FeeEntryType = {
   NORMAL: 'NORMAL',
   LATE: 'LATE',
@@ -2152,7 +2194,11 @@ exports.RegistrationAuditAction = exports.$Enums.RegistrationAuditAction = {
   POST_STUDENT_CLOSE_ADJUSTMENT: 'POST_STUDENT_CLOSE_ADJUSTMENT',
   POST_WINDOW_CLOSE_OVERRIDE: 'POST_WINDOW_CLOSE_OVERRIDE',
   CANDIDATE_REGISTRATION_FEE_ADDED: 'CANDIDATE_REGISTRATION_FEE_ADDED',
-  CANDIDATE_REGISTRATION_FEE_REMOVED: 'CANDIDATE_REGISTRATION_FEE_REMOVED'
+  CANDIDATE_REGISTRATION_FEE_REMOVED: 'CANDIDATE_REGISTRATION_FEE_REMOVED',
+  CIE_CARRY_FORWARD_SUBMITTED: 'CIE_CARRY_FORWARD_SUBMITTED',
+  CIE_CARRY_FORWARD_UPDATED: 'CIE_CARRY_FORWARD_UPDATED',
+  CIE_CARRY_FORWARD_VERIFIED: 'CIE_CARRY_FORWARD_VERIFIED',
+  CIE_CARRY_FORWARD_REJECTED: 'CIE_CARRY_FORWARD_REJECTED'
 };
 
 exports.RegistrationChangeRequestType = exports.$Enums.RegistrationChangeRequestType = {
@@ -2450,6 +2496,7 @@ exports.Prisma.ModelName = {
   CieBoardSubmissionBaseline: 'CieBoardSubmissionBaseline',
   CieSyllabusOption: 'CieSyllabusOption',
   CieEntryAssignment: 'CieEntryAssignment',
+  CieStudentCarryForwardRecord: 'CieStudentCarryForwardRecord',
   RegistrationWindowIncludedSeries: 'RegistrationWindowIncludedSeries',
   RegistrationFeeStage: 'RegistrationFeeStage',
   RegistrationWorkspace: 'RegistrationWorkspace',

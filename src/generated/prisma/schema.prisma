@@ -167,6 +167,23 @@ enum RegistrationAuditAction {
   POST_WINDOW_CLOSE_OVERRIDE
   CANDIDATE_REGISTRATION_FEE_ADDED
   CANDIDATE_REGISTRATION_FEE_REMOVED
+  CIE_CARRY_FORWARD_SUBMITTED
+  CIE_CARRY_FORWARD_UPDATED
+  CIE_CARRY_FORWARD_VERIFIED
+  CIE_CARRY_FORWARD_REJECTED
+}
+
+enum CieCarryForwardSourceType {
+  INTERNAL
+  EXTERNAL
+}
+
+enum CieCarryForwardVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  NEEDS_CORRECTION
+  NOT_APPLICABLE
 }
 
 enum RegistrationChangeRequestType {
@@ -554,60 +571,61 @@ model User {
 
   sourceDocuments                      SourceDocument[]
   studentProfile                       StudentProfile?
-  teacherAssignments                   TeacherAssignment[]          @relation("TeacherAssignments")
-  registrationWindows                  RegistrationWindow[]         @relation("RegistrationWindowCreator")
-  studentRegistrations                 StudentExamRegistration[]    @relation("StudentRegistrations")
+  teacherAssignments                   TeacherAssignment[]            @relation("TeacherAssignments")
+  registrationWindows                  RegistrationWindow[]           @relation("RegistrationWindowCreator")
+  studentRegistrations                 StudentExamRegistration[]      @relation("StudentRegistrations")
   passwordResetTokens                  PasswordResetToken[]
-  registrationAuditLogsAsStudent       RegistrationAuditLog[]       @relation("RegistrationAuditStudent")
-  registrationAuditLogsPerformed       RegistrationAuditLog[]       @relation("RegistrationAuditPerformer")
-  registrationWorkspaces               RegistrationWorkspace[]      @relation("StudentRegistrationWorkspaces")
-  workspacesLastAdjusted               RegistrationWorkspace[]      @relation("WorkspaceLastAdjuster")
-  registrationChangeRequests           RegistrationChangeRequest[]  @relation("ChangeRequestRequester")
-  reviewedChangeRequests               RegistrationChangeRequest[]  @relation("ChangeRequestReviewer")
-  studentChangeRequests                RegistrationChangeRequest[]  @relation("ChangeRequestStudent")
-  feeRulesCreated                      FeeRule[]                    @relation("FeeRuleCreator")
-  exchangeRatesCreated                 ExchangeRate[]               @relation("ExchangeRateCreator")
-  feeStatementsGenerated               FeeStatement[]               @relation("FeeStatementGenerator")
-  feeStatementsAsStudent               FeeStatement[]               @relation("FeeStatementStudent")
-  feeStatementsRegenerationChanged     FeeStatement[]               @relation("FeeStatementRegenerationChanged")
-  feeAuditLogsPerformed                FeeAuditLog[]                @relation("FeeAuditPerformer")
-  feeStatementEventsActed              FeeStatementEvent[]          @relation("FeeStatementEventActor")
-  feeRefundsRecorded                   FeeRefund[]                  @relation("FeeRefundRecorder")
-  registrationsAdded                   StudentExamRegistration[]    @relation("RegistrationAddedBy")
+  registrationAuditLogsAsStudent       RegistrationAuditLog[]         @relation("RegistrationAuditStudent")
+  registrationAuditLogsPerformed       RegistrationAuditLog[]         @relation("RegistrationAuditPerformer")
+  registrationWorkspaces               RegistrationWorkspace[]        @relation("StudentRegistrationWorkspaces")
+  workspacesLastAdjusted               RegistrationWorkspace[]        @relation("WorkspaceLastAdjuster")
+  registrationChangeRequests           RegistrationChangeRequest[]    @relation("ChangeRequestRequester")
+  reviewedChangeRequests               RegistrationChangeRequest[]    @relation("ChangeRequestReviewer")
+  studentChangeRequests                RegistrationChangeRequest[]    @relation("ChangeRequestStudent")
+  feeRulesCreated                      FeeRule[]                      @relation("FeeRuleCreator")
+  exchangeRatesCreated                 ExchangeRate[]                 @relation("ExchangeRateCreator")
+  feeStatementsGenerated               FeeStatement[]                 @relation("FeeStatementGenerator")
+  feeStatementsAsStudent               FeeStatement[]                 @relation("FeeStatementStudent")
+  feeStatementsRegenerationChanged     FeeStatement[]                 @relation("FeeStatementRegenerationChanged")
+  feeAuditLogsPerformed                FeeAuditLog[]                  @relation("FeeAuditPerformer")
+  feeStatementEventsActed              FeeStatementEvent[]            @relation("FeeStatementEventActor")
+  feeRefundsRecorded                   FeeRefund[]                    @relation("FeeRefundRecorder")
+  registrationsAdded                   StudentExamRegistration[]      @relation("RegistrationAddedBy")
   candidate                            Candidate?
   teacherProfile                       TeacherProfile?
-  userAuditLogsPerformed               UserAuditLog[]               @relation("UserAuditPerformer")
-  userAuditLogsTarget                  UserAuditLog[]               @relation("UserAuditTarget")
-  restrictedRegistrationsCreated       RegistrationWorkspace[]      @relation("RestrictedRegistrationCreator")
-  restrictedRegistrationsUpdated       RegistrationWorkspace[]      @relation("RestrictedRegistrationUpdater")
-  examDocumentAuditLogsPerformed       ExamDocumentAuditLog[]       @relation("ExamDocumentAuditPerformer")
-  candidateAuditLogsPerformed          CandidateAuditLog[]          @relation("CandidateAuditPerformer")
-  reviewWindowsCreated                 ReviewWindow[]               @relation("ReviewWindowCreator")
-  feeSchedulesCreated                  FeeSchedule[]                @relation("FeeScheduleCreator")
-  reviewRequestsRequested              ReviewRequest[]              @relation("ReviewRequestRequester")
-  reviewRequestsReviewed               ReviewRequest[]              @relation("ReviewRequestReviewer")
-  cashInRequestsRequested              CashInRequest[]              @relation("CashInRequestRequester")
-  accessToScriptRequestsRequested      AccessToScriptRequest[]      @relation("AccessToScriptRequester")
-  certificateRequestsRequested         CertificateRequest[]         @relation("CertificateRequestRequester")
-  postResultsAuditLogsPerformed        PostResultsAuditLog[]        @relation("PostResultsAuditPerformer")
-  backupSettingsUpdated                BackupSetting[]              @relation("BackupSettingsUpdater")
-  featureSettingsUpdated               SystemFeatureSettings[]      @relation("FeatureSettingsUpdater")
-  backupJobsTriggered                  BackupJob[]                  @relation("BackupJobTriggeredBy")
-  candidateExamIdentitiesCreated       CandidateExamIdentity[]      @relation("CandidateExamIdentityCreatedBy")
-  candidateExamIdentitiesUpdated       CandidateExamIdentity[]      @relation("CandidateExamIdentityUpdatedBy")
-  paymentOrdersCancelled               PaymentOrder[]               @relation("PaymentOrderCancelledBy")
-  offlineWithdrawalRefundsCreated      OfflineWithdrawalRefund[]    @relation("OfflineWithdrawalRefundCreatedBy")
-  offlineWithdrawalRefundsCompleted    OfflineWithdrawalRefund[]    @relation("OfflineWithdrawalRefundCompletedBy")
-  boardSubmissionBaselinesSubmitted    BoardSubmissionBaseline[]    @relation("BoardSubmissionSubmitter")
-  cieBoardSubmissionBaselinesSubmitted CieBoardSubmissionBaseline[] @relation("CieBoardSubmissionSubmitter")
-  studentCieEntryAssignments           CieEntryAssignment[]         @relation("StudentCieEntryAssignments")
-  cieEntryAssignmentsConfirmed         CieEntryAssignment[]         @relation("CieEntryAssignmentConfirmer")
+  userAuditLogsPerformed               UserAuditLog[]                 @relation("UserAuditPerformer")
+  userAuditLogsTarget                  UserAuditLog[]                 @relation("UserAuditTarget")
+  restrictedRegistrationsCreated       RegistrationWorkspace[]        @relation("RestrictedRegistrationCreator")
+  restrictedRegistrationsUpdated       RegistrationWorkspace[]        @relation("RestrictedRegistrationUpdater")
+  examDocumentAuditLogsPerformed       ExamDocumentAuditLog[]         @relation("ExamDocumentAuditPerformer")
+  candidateAuditLogsPerformed          CandidateAuditLog[]            @relation("CandidateAuditPerformer")
+  reviewWindowsCreated                 ReviewWindow[]                 @relation("ReviewWindowCreator")
+  feeSchedulesCreated                  FeeSchedule[]                  @relation("FeeScheduleCreator")
+  reviewRequestsRequested              ReviewRequest[]                @relation("ReviewRequestRequester")
+  reviewRequestsReviewed               ReviewRequest[]                @relation("ReviewRequestReviewer")
+  cashInRequestsRequested              CashInRequest[]                @relation("CashInRequestRequester")
+  accessToScriptRequestsRequested      AccessToScriptRequest[]        @relation("AccessToScriptRequester")
+  certificateRequestsRequested         CertificateRequest[]           @relation("CertificateRequestRequester")
+  postResultsAuditLogsPerformed        PostResultsAuditLog[]          @relation("PostResultsAuditPerformer")
+  backupSettingsUpdated                BackupSetting[]                @relation("BackupSettingsUpdater")
+  featureSettingsUpdated               SystemFeatureSettings[]        @relation("FeatureSettingsUpdater")
+  backupJobsTriggered                  BackupJob[]                    @relation("BackupJobTriggeredBy")
+  candidateExamIdentitiesCreated       CandidateExamIdentity[]        @relation("CandidateExamIdentityCreatedBy")
+  candidateExamIdentitiesUpdated       CandidateExamIdentity[]        @relation("CandidateExamIdentityUpdatedBy")
+  paymentOrdersCancelled               PaymentOrder[]                 @relation("PaymentOrderCancelledBy")
+  offlineWithdrawalRefundsCreated      OfflineWithdrawalRefund[]      @relation("OfflineWithdrawalRefundCreatedBy")
+  offlineWithdrawalRefundsCompleted    OfflineWithdrawalRefund[]      @relation("OfflineWithdrawalRefundCompletedBy")
+  boardSubmissionBaselinesSubmitted    BoardSubmissionBaseline[]      @relation("BoardSubmissionSubmitter")
+  cieBoardSubmissionBaselinesSubmitted CieBoardSubmissionBaseline[]   @relation("CieBoardSubmissionSubmitter")
+  studentCieEntryAssignments           CieEntryAssignment[]           @relation("StudentCieEntryAssignments")
+  cieEntryAssignmentsConfirmed         CieEntryAssignment[]           @relation("CieEntryAssignmentConfirmer")
+  cieCarryForwardRecordsVerified       CieStudentCarryForwardRecord[] @relation("CieCarryForwardVerifier")
   studentNotificationLogs              StudentNotificationLog[]
-  studentAdjustmentRequests            StudentAdjustmentRequest[]   @relation("StudentAdjustmentRequestStudent")
-  teacherReviewedStudentAdjustments    StudentAdjustmentRequest[]   @relation("StudentAdjustmentTeacherReviewer")
-  eoReviewedStudentAdjustments         StudentAdjustmentRequest[]   @relation("StudentAdjustmentEoReviewer")
-  primaryHomeroomAdjustmentRequests    StudentAdjustmentRequest[]   @relation("StudentAdjustmentPrimaryHomeroom")
-  classHomeroomAssignments             ClassHomeroomTeacher[]       @relation("ClassHomeroomTeacher")
+  studentAdjustmentRequests            StudentAdjustmentRequest[]     @relation("StudentAdjustmentRequestStudent")
+  teacherReviewedStudentAdjustments    StudentAdjustmentRequest[]     @relation("StudentAdjustmentTeacherReviewer")
+  eoReviewedStudentAdjustments         StudentAdjustmentRequest[]     @relation("StudentAdjustmentEoReviewer")
+  primaryHomeroomAdjustmentRequests    StudentAdjustmentRequest[]     @relation("StudentAdjustmentPrimaryHomeroom")
+  classHomeroomAssignments             ClassHomeroomTeacher[]         @relation("ClassHomeroomTeacher")
   loginLogs                            LoginLog[]
 
   @@index([role])
@@ -1046,24 +1064,33 @@ model CieBoardSubmissionBaseline {
 
 /// Cambridge syllabus option catalogue (Direct entry option codes + components).
 model CieSyllabusOption {
-  id                      String     @id @default(cuid())
-  examBoardId             String
-  examBoard               ExamBoard  @relation(fields: [examBoardId], references: [id], onDelete: Cascade)
-  examSeriesId            String
-  examSeries              ExamSeries @relation(fields: [examSeriesId], references: [id], onDelete: Cascade)
-  syllabusCode            String
-  syllabusTitle           String?
-  optionCode              String
+  id                         String     @id @default(cuid())
+  examBoardId                String
+  examBoard                  ExamBoard  @relation(fields: [examBoardId], references: [id], onDelete: Cascade)
+  examSeriesId               String
+  examSeries                 ExamSeries @relation(fields: [examSeriesId], references: [id], onDelete: Cascade)
+  syllabusCode               String
+  syllabusTitle              String?
+  optionCode                 String
   /// Component / paper numbers for this option, e.g. ["12","02"].
-  componentCodes          Json
+  componentCodes             Json
+  /// Carry-forward component codes for this option. Empty means no carry forward.
+  carryForwardComponentCodes Json?
+  /// Other assessment component codes (coursework, oral, etc.).
+  otherComponentCodes        Json?
+  officialDescription        String?    @db.Text
+  /// Minimum history records required when carry-forward components exist.
+  carryForwardMinRecords     Int        @default(0)
+  /// Maximum history records allowed when carry-forward components exist.
+  carryForwardMaxRecords     Int        @default(0)
   /// Syllabus codes that cannot be taken with this syllabus, e.g. ["0510"].
-  disallowedSyllabusCodes Json?
-  subjectId               String?
-  subject                 Subject?   @relation(fields: [subjectId], references: [id], onDelete: SetNull)
-  notes                   String?    @db.Text
-  active                  Boolean    @default(true)
-  createdAt               DateTime   @default(now())
-  updatedAt               DateTime   @updatedAt
+  disallowedSyllabusCodes    Json?
+  subjectId                  String?
+  subject                    Subject?   @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  notes                      String?    @db.Text
+  active                     Boolean    @default(true)
+  createdAt                  DateTime   @default(now())
+  updatedAt                  DateTime   @updatedAt
 
   @@unique([examSeriesId, syllabusCode, optionCode], map: "cie_option_series_syllabus_option_uq")
   @@index([examBoardId])
@@ -1099,6 +1126,8 @@ model CieEntryAssignment {
   createdAt               DateTime               @default(now())
   updatedAt               DateTime               @updatedAt
 
+  carryForwardRecords CieStudentCarryForwardRecord[]
+
   @@unique([candidateId, registrationWindowId, syllabusCode], map: "cie_assignment_candidate_window_syllabus_uq")
   @@index([registrationWindowId])
   @@index([registrationWorkspaceId])
@@ -1107,6 +1136,28 @@ model CieEntryAssignment {
   @@index([subjectId])
   @@index([status])
   @@index([syllabusCode, optionCode])
+}
+
+/// Student carry-forward history used for one CIE syllabus option entry.
+model CieStudentCarryForwardRecord {
+  id                      String                            @id @default(cuid())
+  cieEntryAssignmentId    String
+  cieEntryAssignment      CieEntryAssignment                @relation(fields: [cieEntryAssignmentId], references: [id], onDelete: Cascade)
+  previousCentreNumber    String
+  previousCandidateNumber String
+  sourceType              CieCarryForwardSourceType
+  verificationStatus      CieCarryForwardVerificationStatus @default(PENDING)
+  verifiedByUserId        String?
+  verifiedBy              User?                             @relation("CieCarryForwardVerifier", fields: [verifiedByUserId], references: [id], onDelete: SetNull)
+  verifiedAt              DateTime?
+  verificationRemarks     String?                           @db.Text
+  createdAt               DateTime                          @default(now())
+  updatedAt               DateTime                          @updatedAt
+
+  @@unique([cieEntryAssignmentId, previousCentreNumber, previousCandidateNumber, sourceType], map: "cie_cf_assignment_centre_candidate_source_uq")
+  @@index([cieEntryAssignmentId])
+  @@index([verificationStatus])
+  @@index([verifiedByUserId])
 }
 
 /// Applicable exam sessions for a registration window (exam series / seasons per board).
