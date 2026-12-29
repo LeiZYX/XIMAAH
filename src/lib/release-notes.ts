@@ -9,9 +9,18 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.5.6";
+export const CURRENT_VERSION = "1.5.7";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.5.7",
+    releaseDate: "2026-12-29",
+    summary: "CIE syllabus options can be marked from the official Cambridge carry-forward component lists.",
+    changes: [
+      "CIE option catalogue carry-forward and other assessment marks follow the official November 2026 China option list",
+      "Timed papers, including 9618 Paper 4 Practical, stay examination components and still need Exam Sessions",
+    ],
+  },
   {
     version: "1.5.6",
     releaseDate: "2026-12-29",
