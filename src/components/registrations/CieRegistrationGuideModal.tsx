@@ -7,7 +7,6 @@ import {
   cieGuideBestOfBothSelectionValid,
   cieGuideHasNoMatch,
   cieGuideNeedsEoConfirmation,
-  cieGuidePathLabel,
   cieGuideQuestionNumber,
   nextCieGuideQuestion,
   applyCieGuideDerivedAnswers,
@@ -647,63 +646,114 @@ export function CieRegistrationGuideModal({
           ) : null}
 
           {selectedOption && selectedGuideOption && !question && bestOfBothReady ? (
-            <div className="space-y-3 rounded-lg border border-slate-200 p-3">
-              <div>
-                <p className="text-sm font-semibold text-slate-900">Cambridge (CIE)</p>
-                {seriesContext.name ? (
-                  <p className="text-sm text-slate-600">
-                    {seriesContext.name}
-                    {seriesContext.year ? ` (${seriesContext.year})` : ""}
-                  </p>
-                ) : null}
-                <p className="text-sm font-semibold text-slate-900">
-                  {selectedOption.syllabusCode}
-                  {selectedOption.syllabusTitle ? ` ${selectedOption.syllabusTitle}` : ""}
-                </p>
-                {studentCieQualificationTypeLabel(
-                  selectedOption.qualificationLevel,
-                  selectedOption.qualificationName,
-                ) ? (
-                  <p className="text-sm text-slate-600">
-                    {studentCieQualificationTypeLabel(
-                      selectedOption.qualificationLevel,
-                      selectedOption.qualificationName,
-                    )}
-                  </p>
-                ) : null}
-                {studentCieEntryRouteLabel({
-                  qualificationLevel: selectedOption.qualificationLevel,
-                  asLevelOnly: selectedOption.asLevelOnly,
-                  derivedRoute: selectedGuideOption.derivedRoute,
-                  reviewStatus: selectedOption.reviewStatus,
-                }) ? (
-                  <p className="text-sm text-slate-600">
-                    {studentCieEntryRouteLabel({
+            <div className="space-y-3">
+              <div className="rounded-xl bg-slate-900 p-4 text-white">
+                <p className="text-sm text-slate-400">Matched Entry Option</p>
+                <p className="mt-2 text-4xl font-semibold tracking-wide">{selectedOption.optionCode}</p>
+                <dl className="mt-4 space-y-3 text-sm">
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-slate-400">Exam Board</dt>
+                    <dd className="text-right font-medium">Cambridge (CIE)</dd>
+                  </div>
+                  {seriesContext.name ? (
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-slate-400">Exam Series</dt>
+                      <dd className="text-right font-medium">
+                        {seriesContext.name}
+                        {seriesContext.year ? ` (${seriesContext.year})` : ""}
+                      </dd>
+                    </div>
+                  ) : null}
+                  <div className="flex items-start justify-between gap-3">
+                    <dt className="text-slate-400">Syllabus</dt>
+                    <dd className="text-right font-medium">
+                      {selectedOption.syllabusCode}
+                      {selectedOption.syllabusTitle ? ` ${selectedOption.syllabusTitle}` : ""}
+                    </dd>
+                  </div>
+                  {studentCieQualificationTypeLabel(
+                    selectedOption.qualificationLevel,
+                    selectedOption.qualificationName,
+                  ) ? (
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-slate-400">Qualification Type</dt>
+                      <dd className="text-right font-medium">
+                        {answers.qualificationGoal === "AS" || selectedOption.asLevelOnly
+                          ? "AS Level only"
+                          : studentCieQualificationTypeLabel(
+                              selectedOption.qualificationLevel,
+                              selectedOption.qualificationName,
+                            )}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {selectedGuideOption.derivedRoute === "AS_ONLY" ||
+                  answers.qualificationGoal === "AS" ||
+                  selectedOption.asLevelOnly ? (
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-slate-400">Entry Route</dt>
+                      <dd className="text-right font-medium">AS Level only</dd>
+                    </div>
+                  ) : studentCieEntryRouteLabel({
                       qualificationLevel: selectedOption.qualificationLevel,
                       asLevelOnly: selectedOption.asLevelOnly,
                       derivedRoute: selectedGuideOption.derivedRoute,
                       reviewStatus: selectedOption.reviewStatus,
-                    })}
-                  </p>
-                ) : null}
-                <p className="text-sm text-slate-600">{cieGuidePathLabel(selectedGuideOption, answers)}</p>
-                {answers.tier ? (
-                  <p className="text-sm text-slate-600">
-                    {answers.tier === "CORE" ? "Core" : "Extended"}
-                  </p>
-                ) : null}
-                {answers.practical ? (
-                  <p className="text-sm text-slate-600">
-                    {answers.practical === "PRACTICAL_TEST"
-                      ? "Practical Test"
-                      : "Alternative to Practical"}
-                  </p>
-                ) : null}
+                    }) ? (
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-slate-400">Entry Route</dt>
+                      <dd className="text-right font-medium">
+                        {studentCieEntryRouteLabel({
+                          qualificationLevel: selectedOption.qualificationLevel,
+                          asLevelOnly: selectedOption.asLevelOnly,
+                          derivedRoute: selectedGuideOption.derivedRoute,
+                          reviewStatus: selectedOption.reviewStatus,
+                        })}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {answers.tier ? (
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-slate-400">Assessment Tier</dt>
+                      <dd className="text-right font-medium">
+                        {answers.tier === "CORE" ? "Core" : "Extended"}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {answers.practical ? (
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-slate-400">Practical Assessment Method</dt>
+                      <dd className="text-right font-medium">
+                        {answers.practical === "PRACTICAL_TEST"
+                          ? "Practical Test"
+                          : "Alternative to Practical"}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {examination.length > 0 ? (
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-slate-400">Examination Components</dt>
+                      <dd className="text-right font-medium">
+                        {examination.map((component) => component.code).join(", ")}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {carry.length > 0 ? (
+                    <div className="flex items-start justify-between gap-3">
+                      <dt className="text-slate-400">Carry Forward</dt>
+                      <dd className="text-right font-medium">
+                        {(resolvedAnswers.previousSeriesList ?? [resolvedAnswers.previousSeries])
+                          .filter(Boolean)
+                          .join(", ") || carry.map((component) => component.code).join(", ")}
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
               </div>
               {examination.length > 0 ? (
-                <div>
+                <div className="rounded-lg border border-slate-200 p-3">
                   <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
-                    Sit this series
+                    Examination Dates
                   </p>
                   <ul className="space-y-1 text-sm text-slate-800">
                     {examination.map((component) => {
@@ -721,9 +771,9 @@ export function CieRegistrationGuideModal({
                 </div>
               ) : null}
               {carry.length > 0 ? (
-                <div>
+                <div className="rounded-lg border border-slate-200 p-3">
                   <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
-                    Carry forward previous results
+                    Carry Forward Requirements
                   </p>
                   <ul className="space-y-1 text-sm text-slate-800">
                     {carry.map((component) => (
@@ -736,7 +786,7 @@ export function CieRegistrationGuideModal({
                 </div>
               ) : null}
               {other.length > 0 ? (
-                <div>
+                <div className="rounded-lg border border-slate-200 p-3">
                   <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
                     Other assessment
                   </p>
@@ -750,20 +800,6 @@ export function CieRegistrationGuideModal({
                   </ul>
                 </div>
               ) : null}
-              {carry.length > 0 && (answers.previousSeries || answers.previousSeriesList?.length) ? (
-                <div>
-                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
-                    Historical examination records
-                  </p>
-                  <p className="text-sm text-slate-800">
-                    {(resolvedAnswers.previousSeriesList ?? [resolvedAnswers.previousSeries])
-                      .filter(Boolean)
-                      .join(", ")}
-                  </p>
-                </div>
-              ) : null}
-              <p className="text-sm text-slate-800">Fee to be confirmed.</p>
-              <p className="text-xs text-slate-500">Option {selectedOption.optionCode}</p>
             </div>
           ) : null}
 

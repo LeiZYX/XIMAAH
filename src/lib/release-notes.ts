@@ -9,9 +9,20 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.8";
+export const CURRENT_VERSION = "1.8.9";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.9",
+    releaseDate: "2026-12-30",
+    summary:
+      "Cambridge Registration Guide confirmation now shows the matched Entry Option code at the top of the confirmation card.",
+    changes: [
+      "Registration Guide confirmation shows Matched Entry Option with the large option code, then Entry Route, Examination Components, and Carry Forward",
+      "The matched option code appears at the top of the confirmation card",
+      "Registration Guide confirmation lists the matched option details for review before Register",
+    ],
+  },
   {
     version: "1.8.8",
     releaseDate: "2026-12-30",

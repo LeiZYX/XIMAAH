@@ -160,7 +160,9 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
             and adds it to the open list after Register. A Level students choose how they will
             complete the qualification; previous AS series are shown with year and month.
             Practical paper variants are not chosen by the student. If more than one option still
-            matches, the guide shows Pending EO Confirmation. The student page shows that option’s components, with Examination
+            matches, the guide shows Pending EO Confirmation. Confirmation shows Matched Entry Option
+            with the option code, then Entry Route, Examination Components, and Carry Forward. The
+            student page shows that option’s components, with Examination
             and Carry forward listed separately. My Registration lists each syllabus separately, so
             two syllabi with the same subject name, such as 0478 and 9618 Computer Science, stay as
             separate entries. Carry-forward options collect this school or

@@ -69,6 +69,7 @@ export const helpSections: HelpSection[] = [
       "Cambridge Quick register also has Registration Guide on the right. It opens a dialog that asks what the student is taking, selects the matching entry option, and lists that option's components. After Register succeeds, the option is added to the open registration list and the dialog closes.",
       "After the student chooses a syllabus, Registration Guide asks only the questions that distinguish the remaining options, for example AS Level only or full A Level, and how the student would like to complete A Level. Previous-result eligibility is confirmed after the option is matched.",
       "If more than one option still matches, Registration Guide shows Pending EO Confirmation and does not submit. If no option matches, the student can review answers or start again.",
+      "When an option is matched, Registration Guide confirmation shows Matched Entry Option with the option code, then Entry Route, Examination Components, and Carry Forward.",
       "Each exam board and series uses a registration window with published open and close times. Who can act depends on those times—see Registration timeline below.",
       "After selecting a student and registration window, staff choose the exam sessions to enter and review the summary before saving.",
       "Open a registration record at any time to review entered sessions, print confirmation where available, or request changes according to school policy.",
