@@ -12,7 +12,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden">
+    <div className="min-h-screen overflow-x-clip">
       <AppHeader />
       <main className="mx-auto max-w-4xl px-4 py-5 sm:p-6 lg:p-8">{children}</main>
     </div>

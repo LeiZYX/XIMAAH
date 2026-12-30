@@ -9,6 +9,8 @@ import { StudentSessionQuickRegister } from "@/components/registrations/StudentS
 import { resolveExamBoardBranch } from "@/lib/exam-boards/branch";
 import type { StudentRegistrationRow } from "@/lib/registrations/student-groups";
 
+type ShortcutSection = "quick" | "mine";
+
 function quickRegisterSectionId(slug: string) {
   return `quick-register-${slug}`;
 }
@@ -40,6 +42,12 @@ function scrollToMyRegistration(slug: string) {
   scrollToSection(myRegistrationSectionId(slug));
 }
 
+function shortcutButtonClass(active: boolean) {
+  return active
+    ? "flex-1 rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-2 text-left text-sm font-medium text-indigo-800 lg:flex-none"
+    : "flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-800 lg:flex-none";
+}
+
 export function StudentRegistrationsClient() {
   const { tabs, selected, loading: boardsLoading, selectBoard, reloadBoards } =
     useStudentBoardTab();
@@ -49,6 +57,7 @@ export function StudentRegistrationsClient() {
   const [error, setError] = useState<string | null>(null);
   const [searchResetKey, setSearchResetKey] = useState(0);
   const [pendingRegistrationScroll, setPendingRegistrationScroll] = useState<string | null>(null);
+  const [activeShortcut, setActiveShortcut] = useState<ShortcutSection>("quick");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -75,10 +84,35 @@ export function StudentRegistrationsClient() {
     const slug = pendingRegistrationScroll;
     const frame = window.requestAnimationFrame(() => {
       scrollToMyRegistration(slug);
+      setActiveShortcut("mine");
       setPendingRegistrationScroll(null);
     });
     return () => window.cancelAnimationFrame(frame);
   }, [loading, pendingRegistrationScroll, registrations]);
+
+  useEffect(() => {
+    const slug = selected?.slug;
+    if (!slug) return;
+
+    const quick = document.getElementById(quickRegisterSectionId(slug));
+    const mine = document.getElementById(myRegistrationSectionId(slug));
+    if (!quick || !mine) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        const top = visible[0]?.target;
+        if (top === mine) setActiveShortcut("mine");
+        else if (top === quick) setActiveShortcut("quick");
+      },
+      { rootMargin: "-20% 0px -55% 0px", threshold: [0, 0.25, 0.5, 1] },
+    );
+    observer.observe(quick);
+    observer.observe(mine);
+    return () => observer.disconnect();
+  }, [loading, registrations, selected?.slug]);
 
   async function handleRemove(id: string) {
     setActionId(id);
@@ -102,6 +136,7 @@ export function StudentRegistrationsClient() {
       setSearchResetKey((value) => value + 1);
     }
     selectBoard(slug);
+    setActiveShortcut("quick");
     void reloadBoards();
     void load();
   }
@@ -143,19 +178,27 @@ export function StudentRegistrationsClient() {
             <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
               <nav
                 aria-label={`${tab.displayName} registration shortcuts`}
-                className="flex gap-2 lg:sticky lg:top-6 lg:w-40 lg:shrink-0 lg:flex-col"
+                className="sticky top-0 z-20 -mx-4 flex gap-2 bg-[var(--background)] px-4 py-2 sm:-mx-6 sm:px-6 lg:top-6 lg:z-10 lg:mx-0 lg:w-40 lg:shrink-0 lg:flex-col lg:bg-transparent lg:px-0 lg:py-0"
               >
                 <button
                   type="button"
-                  onClick={() => scrollToSection(quickRegisterSectionId(tab.slug))}
-                  className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-800 lg:flex-none"
+                  onClick={() => {
+                    setActiveShortcut("quick");
+                    scrollToSection(quickRegisterSectionId(tab.slug));
+                  }}
+                  className={shortcutButtonClass(active && activeShortcut === "quick")}
+                  aria-current={active && activeShortcut === "quick" ? "true" : undefined}
                 >
                   Quick Register
                 </button>
                 <button
                   type="button"
-                  onClick={() => scrollToMyRegistration(tab.slug)}
-                  className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-800 lg:flex-none"
+                  onClick={() => {
+                    setActiveShortcut("mine");
+                    scrollToMyRegistration(tab.slug);
+                  }}
+                  className={shortcutButtonClass(active && activeShortcut === "mine")}
+                  aria-current={active && activeShortcut === "mine" ? "true" : undefined}
                 >
                   My Registration
                 </button>

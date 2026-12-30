@@ -9,9 +9,19 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.1";
+export const CURRENT_VERSION = "1.8.2";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.2",
+    releaseDate: "2026-12-30",
+    summary:
+      "Quick Register and My Registration shortcuts on My Exam Registrations stay visible while the page scrolls.",
+    changes: [
+      "On each exam board tab, Quick Register and My Registration stay on screen while students scroll, so they can jump back after opening My Registration",
+      "The shortcut for the section currently in view is highlighted",
+    ],
+  },
   {
     version: "1.8.1",
     releaseDate: "2026-12-30",

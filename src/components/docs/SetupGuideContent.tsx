@@ -139,7 +139,8 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
           <li>
             Students use <span className="font-medium">My Exam Registrations</span> with one tab per
             configured exam board. A board with no open window still shows its tab. Each tab has
-            Quick Register and My Registration shortcuts.
+            Quick Register and My Registration shortcuts that stay on screen while the page
+            scrolls.
           </li>
           <li>
             <span className="font-medium">Edexcel / AQA:</span> students register for{" "}
