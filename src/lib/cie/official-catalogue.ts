@@ -67,6 +67,12 @@ export async function importOfficialCieCatalogue(params: {
     if (!syllabusCode) continue;
     const components = componentList(syllabus.components);
     const officialOptionCodes: string[] = [];
+    const existingSyllabusOptions = await prisma.cieSyllabusOption.findMany({
+      where: { examSeriesId: params.examSeriesId, syllabusCode },
+      select: { optionCode: true, active: true },
+    });
+    const syllabusHasActiveOption = existingSyllabusOptions.some((row) => row.active);
+    const createActive = existingSyllabusOptions.length === 0 ? false : syllabusHasActiveOption;
 
     for (const component of components) {
       const classified = classifyOfficialComponent(component);
@@ -137,7 +143,7 @@ export async function importOfficialCieCatalogue(params: {
           disallowedSyllabusCodes: (syllabus.disallowedSyllabusCodes ?? []).map((code) =>
             code.trim().toUpperCase(),
           ),
-          active: true,
+          active: createActive,
         },
         update: {
           syllabusTitle: syllabus.syllabusTitle?.trim() || null,
@@ -146,7 +152,6 @@ export async function importOfficialCieCatalogue(params: {
           disallowedSyllabusCodes: (syllabus.disallowedSyllabusCodes ?? []).map((code) =>
             code.trim().toUpperCase(),
           ),
-          active: true,
         },
       });
       optionsUpserted += 1;
@@ -241,6 +246,8 @@ export async function previewOfficialCieCatalogue(params: {
       optionsToAdd: officialOptions
         .filter((option) => !currentByCode.has(option.optionCode))
         .map((option) => option.optionCode),
+      newOptionsActive:
+        current.length === 0 ? false : current.some((row) => row.active),
       optionsToUpdate: officialOptions
         .filter((option) => {
           const row = currentByCode.get(option.optionCode);
@@ -248,8 +255,7 @@ export async function previewOfficialCieCatalogue(params: {
           const currentCodes = sortComponentCodes(parseJsonStringArray(row.componentCodes));
           return (
             currentCodes.join(",") !== option.componentCodes.join(",") ||
-            Boolean(row.asLevelOnly) !== option.asLevelOnly ||
-            row.active === false
+            Boolean(row.asLevelOnly) !== option.asLevelOnly
           );
         })
         .map((option) => option.optionCode),

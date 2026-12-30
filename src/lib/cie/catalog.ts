@@ -372,7 +372,7 @@ export async function upsertCieOptionsForSeries(params: {
         ),
         subjectId: row.subjectId ?? null,
         notes: row.notes ?? null,
-        active: row.active ?? true,
+        ...(row.active === undefined ? {} : { active: row.active }),
         asLevelOnly: row.asLevelOnly ?? undefined,
       },
     });
@@ -383,6 +383,124 @@ export async function upsertCieOptionsForSeries(params: {
   await reclassifyCieOptionsForSeries({ examSeriesId: params.examSeriesId });
 
   return { upserted };
+}
+
+export async function updateCieOptionById(params: {
+  optionId: string;
+  examSeriesId: string;
+  row: CieOptionImportRow;
+}) {
+  const existing = await prisma.cieSyllabusOption.findUnique({
+    where: { id: params.optionId },
+  });
+  if (!existing) throw new RegistrationError("CIE option not found", 404);
+  if (existing.examSeriesId !== params.examSeriesId) {
+    throw new RegistrationError("CIE option does not belong to this exam series", 400);
+  }
+
+  const syllabusCode = params.row.syllabusCode.trim().toUpperCase();
+  const optionCode = params.row.optionCode.trim().toUpperCase();
+  if (!syllabusCode || !optionCode || params.row.componentCodes.length === 0) {
+    throw new RegistrationError("Syllabus code, option code, and component codes are required.", 400);
+  }
+
+  const componentCodes = params.row.componentCodes.map(normalizeComponentCode);
+  const carryForwardComponentCodes = normalizeOptionCodes(params.row.carryForwardComponentCodes);
+  const otherComponentCodes = normalizeOptionCodes(params.row.otherComponentCodes);
+  const componentSet = new Set(componentCodes);
+  for (const code of [...carryForwardComponentCodes, ...otherComponentCodes]) {
+    if (!componentSet.has(code)) {
+      throw new RegistrationError(
+        `Component ${code} is not in option ${syllabusCode}/${optionCode}.`,
+        400,
+      );
+    }
+  }
+  const limits = carryForwardRecordLimits({
+    carryForwardComponentCodes,
+    carryForwardMinRecords: params.row.carryForwardMinRecords,
+    carryForwardMaxRecords: params.row.carryForwardMaxRecords,
+  });
+
+  if (syllabusCode !== existing.syllabusCode || optionCode !== existing.optionCode) {
+    const clash = await prisma.cieSyllabusOption.findUnique({
+      where: {
+        examSeriesId_syllabusCode_optionCode: {
+          examSeriesId: params.examSeriesId,
+          syllabusCode,
+          optionCode,
+        },
+      },
+      select: { id: true },
+    });
+    if (clash && clash.id !== existing.id) {
+      throw new RegistrationError(
+        `Option ${syllabusCode}/${optionCode} already exists in this series.`,
+        400,
+      );
+    }
+  }
+
+  const updated = await prisma.cieSyllabusOption.update({
+    where: { id: existing.id },
+    data: {
+      syllabusCode,
+      syllabusTitle: params.row.syllabusTitle?.trim() || null,
+      optionCode,
+      componentCodes,
+      carryForwardComponentCodes,
+      otherComponentCodes,
+      officialDescription: params.row.officialDescription?.trim() || null,
+      carryForwardMinRecords: limits.min,
+      carryForwardMaxRecords: limits.max,
+      disallowedSyllabusCodes: (params.row.disallowedSyllabusCodes ?? []).map((code) =>
+        code.trim().toUpperCase(),
+      ),
+      notes: params.row.notes ?? null,
+      active: params.row.active ?? existing.active,
+      asLevelOnly: params.row.asLevelOnly ?? existing.asLevelOnly,
+    },
+  });
+
+  const { reclassifyCieOptionsForSeries } = await import("@/lib/cie/official-catalogue");
+  await reclassifyCieOptionsForSeries({ examSeriesId: params.examSeriesId });
+  return updated;
+}
+
+export async function setCieOptionActive(params: {
+  optionId: string;
+  examSeriesId: string;
+  active: boolean;
+}) {
+  const existing = await prisma.cieSyllabusOption.findUnique({
+    where: { id: params.optionId },
+    select: { id: true, examSeriesId: true, syllabusCode: true, optionCode: true },
+  });
+  if (!existing) throw new RegistrationError("CIE option not found", 404);
+  if (existing.examSeriesId !== params.examSeriesId) {
+    throw new RegistrationError("CIE option does not belong to this exam series", 400);
+  }
+  return prisma.cieSyllabusOption.update({
+    where: { id: existing.id },
+    data: { active: params.active },
+  });
+}
+
+export async function setCieSyllabusActive(params: {
+  examSeriesId: string;
+  syllabusCode: string;
+  active: boolean;
+}) {
+  const syllabusCode = params.syllabusCode.trim().toUpperCase();
+  if (!syllabusCode) throw new RegistrationError("Syllabus code is required", 400);
+  const result = await prisma.cieSyllabusOption.updateMany({
+    where: { examSeriesId: params.examSeriesId, syllabusCode },
+    data: { active: params.active },
+  });
+  if (result.count === 0) {
+    throw new RegistrationError(`No CIE options found for syllabus ${syllabusCode}`, 404);
+  }
+  return { updated: result.count, syllabusCode, active: params.active };
 }
 
 /** Resolve Hub subject for a syllabus code within a CIE series (by subject.code). */

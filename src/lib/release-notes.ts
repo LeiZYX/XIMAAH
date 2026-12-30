@@ -9,9 +9,20 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.5";
+export const CURRENT_VERSION = "1.8.6";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.6",
+    releaseDate: "2026-12-30",
+    summary:
+      "CIE Options can edit an option and set an option or a whole syllabus to Active or Inactive.",
+    changes: [
+      "On CIE Options, staff can edit an existing option, including component codes, carry-forward marks, and whether it is Active",
+      "Staff can deactivate or activate one option, or every option for a syllabus, so subjects the school does not offer stay hidden from students",
+      "Official catalogue import keeps existing Active or Inactive settings, and imports a syllabus that is not already offered as Inactive",
+    ],
+  },
   {
     version: "1.8.5",
     releaseDate: "2026-12-30",

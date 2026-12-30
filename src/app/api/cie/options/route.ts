@@ -2,7 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { jsonError, parseJsonBody } from "@/lib/api";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { canManageRegistrationWindows } from "@/lib/auth/permissions";
-import { upsertCieOptionsForSeries, type CieOptionImportRow } from "@/lib/cie/catalog";
+import {
+  setCieOptionActive,
+  setCieSyllabusActive,
+  updateCieOptionById,
+  upsertCieOptionsForSeries,
+  type CieOptionImportRow,
+} from "@/lib/cie/catalog";
 import { assertCieWindow, listCieOptionsForSeries } from "@/lib/cie/catalog";
 import {
   confirmCieOptionClassification,
@@ -50,10 +56,18 @@ export async function POST(request: NextRequest) {
 
   const body = await request.json();
   const data = parseJsonBody<{
-    action?: "save" | "import-official" | "confirm" | "reclassify";
+    action?:
+      | "save"
+      | "import-official"
+      | "confirm"
+      | "reclassify"
+      | "set-active"
+      | "set-syllabus-active";
     examBoardId?: string;
     examSeriesId?: string;
     optionId?: string;
+    syllabusCode?: string;
+    active?: boolean;
     rows?: CieOptionImportRow[];
     catalogue?: unknown;
     csv?: string;
@@ -93,6 +107,30 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(result);
     }
 
+    if (action === "set-active") {
+      if (!data.optionId || typeof data.active !== "boolean") {
+        return jsonError("optionId and active are required");
+      }
+      const option = await setCieOptionActive({
+        optionId: data.optionId,
+        examSeriesId: data.examSeriesId,
+        active: data.active,
+      });
+      return NextResponse.json({ option });
+    }
+
+    if (action === "set-syllabus-active") {
+      if (!data.syllabusCode || typeof data.active !== "boolean") {
+        return jsonError("syllabusCode and active are required");
+      }
+      const result = await setCieSyllabusActive({
+        examSeriesId: data.examSeriesId,
+        syllabusCode: data.syllabusCode,
+        active: data.active,
+      });
+      return NextResponse.json(result);
+    }
+
     if (action === "import-official") {
       const payload = data.csv
         ? parseOfficialCatalogueCsv(data.csv)
@@ -106,6 +144,15 @@ export async function POST(request: NextRequest) {
         sourceVersion: data.sourceVersion ?? payload.sourceVersion,
       });
       return NextResponse.json(result, { status: 201 });
+    }
+
+    if (data.optionId && Array.isArray(data.rows) && data.rows[0]) {
+      const option = await updateCieOptionById({
+        optionId: data.optionId,
+        examSeriesId: data.examSeriesId,
+        row: data.rows[0],
+      });
+      return NextResponse.json({ option, upserted: 1 });
     }
 
     if (!Array.isArray(data.rows)) {

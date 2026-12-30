@@ -22,6 +22,7 @@ type OptionRow = {
   subjectId: string | null;
   notes: string | null;
   active: boolean;
+  asLevelOnly?: boolean;
   derivedRoute?: string;
   reviewStatus?: string;
   classificationSource?: string | null;
@@ -60,6 +61,9 @@ export function CieOptionsManager() {
   const [carryForwardMaxRecords, setCarryForwardMaxRecords] = useState("");
   const [disallowed, setDisallowed] = useState("");
   const [notes, setNotes] = useState("");
+  const [active, setActive] = useState(true);
+  const [asLevelOnly, setAsLevelOnly] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [importText, setImportText] = useState("");
   const [sourceKind, setSourceKind] = useState("OFFICIAL_SERIES");
   const [sourceLabel, setSourceLabel] = useState("");
@@ -119,6 +123,42 @@ export function CieOptionsManager() {
     void loadOptions();
   }, [loadOptions]);
 
+  function resetForm() {
+    setEditingId(null);
+    setSyllabusCode("");
+    setSyllabusTitle("");
+    setOptionCode("");
+    setComponentCodes("");
+    setCarryForwardComponentCodes("");
+    setOtherComponentCodes("");
+    setOfficialDescription("");
+    setCarryForwardMinRecords("");
+    setCarryForwardMaxRecords("");
+    setDisallowed("");
+    setNotes("");
+    setActive(true);
+    setAsLevelOnly(false);
+  }
+
+  function startEdit(row: OptionRow) {
+    setEditingId(row.id);
+    setSyllabusCode(row.syllabusCode);
+    setSyllabusTitle(row.syllabusTitle ?? "");
+    setOptionCode(row.optionCode);
+    setComponentCodes(row.componentCodes.join(", "));
+    setCarryForwardComponentCodes(row.carryForwardComponentCodes.join(", "));
+    setOtherComponentCodes(row.otherComponentCodes.join(", "));
+    setOfficialDescription(row.officialDescription ?? "");
+    setCarryForwardMinRecords(String(row.carryForwardMinRecords ?? ""));
+    setCarryForwardMaxRecords(String(row.carryForwardMaxRecords ?? ""));
+    setDisallowed(row.disallowedSyllabusCodes.join(", "));
+    setNotes(row.notes ?? "");
+    setActive(row.active);
+    setAsLevelOnly(Boolean(row.asLevelOnly));
+    setMessage(null);
+    setError(null);
+  }
+
   async function handleSave(e: FormEvent) {
     e.preventDefault();
     if (!examBoardId || !examSeriesId) return;
@@ -131,6 +171,7 @@ export function CieOptionsManager() {
         body: JSON.stringify({
           examBoardId,
           examSeriesId,
+          optionId: editingId,
           rows: [
             {
               syllabusCode,
@@ -148,28 +189,73 @@ export function CieOptionsManager() {
                 : undefined,
               disallowedSyllabusCodes: splitCodes(disallowed),
               notes: notes || null,
-              active: true,
+              active,
+              asLevelOnly,
             },
           ],
         }),
       });
       const data = (await res.json()) as { error?: string; upserted?: number };
       if (!res.ok) throw new Error(data.error ?? "Save failed");
-      setMessage(`Saved ${data.upserted ?? 1} option(s).`);
-      setSyllabusCode("");
-      setSyllabusTitle("");
-      setOptionCode("");
-      setComponentCodes("");
-      setCarryForwardComponentCodes("");
-      setOtherComponentCodes("");
-      setOfficialDescription("");
-      setCarryForwardMinRecords("");
-      setCarryForwardMaxRecords("");
-      setDisallowed("");
-      setNotes("");
+      setMessage(
+        editingId
+          ? `Updated ${syllabusCode.trim().toUpperCase()}/${optionCode.trim().toUpperCase()}.`
+          : `Saved ${data.upserted ?? 1} option(s).`,
+      );
+      resetForm();
       await loadOptions();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Save failed");
+    }
+  }
+
+  async function setOptionActive(row: OptionRow, nextActive: boolean) {
+    setMessage(null);
+    setError(null);
+    try {
+      const res = await fetch("/api/cie/options", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "set-active",
+          examSeriesId,
+          optionId: row.id,
+          active: nextActive,
+        }),
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) throw new Error(data.error ?? "Could not update option");
+      setMessage(
+        `${nextActive ? "Activated" : "Deactivated"} ${row.syllabusCode}/${row.optionCode}.`,
+      );
+      await loadOptions();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update option");
+    }
+  }
+
+  async function setSyllabusActive(syllabus: string, nextActive: boolean) {
+    setMessage(null);
+    setError(null);
+    try {
+      const res = await fetch("/api/cie/options", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "set-syllabus-active",
+          examSeriesId,
+          syllabusCode: syllabus,
+          active: nextActive,
+        }),
+      });
+      const data = (await res.json()) as { error?: string; updated?: number };
+      if (!res.ok) throw new Error(data.error ?? "Could not update syllabus");
+      setMessage(
+        `${nextActive ? "Activated" : "Deactivated"} ${data.updated ?? 0} option(s) for ${syllabus}.`,
+      );
+      await loadOptions();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update syllabus");
     }
   }
 
@@ -214,7 +300,9 @@ export function CieOptionsManager() {
       </Card>
 
       <Card>
-        <h2 className="mb-3 text-base font-semibold text-slate-900">Add / update option</h2>
+        <h2 className="mb-3 text-base font-semibold text-slate-900">
+          {editingId ? "Edit option" : "Add / update option"}
+        </h2>
         <form onSubmit={handleSave} className="grid gap-3 sm:grid-cols-2">
           <label className="block text-sm">
             <span className="mb-1 block text-slate-600">Syllabus code *</span>
@@ -316,13 +404,38 @@ export function CieOptionsManager() {
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </label>
-          <div className="sm:col-span-2">
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={active}
+              onChange={(e) => setActive(e.target.checked)}
+            />
+            <span className="text-slate-600">Active — students can register this option</span>
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={asLevelOnly}
+              onChange={(e) => setAsLevelOnly(e.target.checked)}
+            />
+            <span className="text-slate-600">AS Level only</span>
+          </label>
+          <div className="flex flex-wrap gap-2 sm:col-span-2">
             <button
               type="submit"
               className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white"
             >
-              Save option
+              {editingId ? "Save changes" : "Save option"}
             </button>
+            {editingId ? (
+              <button
+                type="button"
+                onClick={resetForm}
+                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700"
+              >
+                Cancel
+              </button>
+            ) : null}
           </div>
         </form>
         {message ? <p className="mt-3 text-sm text-emerald-800">{message}</p> : null}
@@ -335,7 +448,9 @@ export function CieOptionsManager() {
           Paste JSON or CSV with syllabus, option, component code, official title, duration, and
           weighting. Classification uses those titles. A May 2027 series uses the June 2027 China
           Guide catalogue. Importing that official series file also deactivates option codes that
-          are not in the guide. November 2026 China data is not treated as the May 2027 catalogue.
+          are not in the guide. Existing Active / Inactive settings are kept. A syllabus that is
+          not already offered in this series is imported as Inactive. November 2026 China data is
+          not treated as the May 2027 catalogue.
         </p>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="block text-sm">
@@ -416,10 +531,11 @@ export function CieOptionsManager() {
                     error?: string;
                     optionsUpserted?: number;
                     componentsUpserted?: number;
+                    optionsDeactivated?: number;
                   };
                   if (!res.ok) throw new Error(data.error ?? "Import failed");
                   setMessage(
-                    `Imported ${data.optionsUpserted ?? 0} option(s) and ${data.componentsUpserted ?? 0} component(s).`,
+                    `Imported ${data.optionsUpserted ?? 0} option(s) and ${data.componentsUpserted ?? 0} component(s). Deactivated ${data.optionsDeactivated ?? 0} stale option(s).`,
                   );
                   await loadOptions();
                 } catch (err) {
@@ -475,11 +591,16 @@ export function CieOptionsManager() {
               <th className="px-2 py-2 font-medium">Other</th>
               <th className="px-2 py-2 font-medium">Disallowed</th>
               <th className="px-2 py-2 font-medium">Active</th>
+              <th className="px-2 py-2 font-medium">Actions</th>
               <th className="px-2 py-2 font-medium">Confirm</th>
             </tr>
           </thead>
           <tbody>
-            {options.map((row) => (
+            {options.map((row) => {
+              const syllabusActive = options.some(
+                (option) => option.syllabusCode === row.syllabusCode && option.active,
+              );
+              return (
               <tr key={row.id} className="border-b border-slate-100">
                 <td className="px-2 py-2">
                   {row.syllabusCode}
@@ -522,6 +643,31 @@ export function CieOptionsManager() {
                 <td className="px-2 py-2">{row.disallowedSyllabusCodes.join(", ") || "—"}</td>
                 <td className="px-2 py-2">{row.active ? "Yes" : "No"}</td>
                 <td className="px-2 py-2">
+                  <div className="flex flex-wrap gap-1">
+                    <button
+                      type="button"
+                      className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+                      onClick={() => startEdit(row)}
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+                      onClick={() => void setOptionActive(row, !row.active)}
+                    >
+                      {row.active ? "Deactivate" : "Activate"}
+                    </button>
+                    <button
+                      type="button"
+                      className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+                      onClick={() => void setSyllabusActive(row.syllabusCode, !syllabusActive)}
+                    >
+                      {syllabusActive ? "Deactivate syllabus" : "Activate syllabus"}
+                    </button>
+                  </div>
+                </td>
+                <td className="px-2 py-2">
                   {row.reviewStatus === "NEEDS_REVIEW" ? (
                     <button
                       type="button"
@@ -553,7 +699,8 @@ export function CieOptionsManager() {
                   )}
                 </td>
               </tr>
-            ))}
+              );
+            })}
           </tbody>
         </table>
       </Card>

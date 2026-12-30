@@ -94,8 +94,9 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
               Cambridge only: for each series, maintain the Direct option catalogue (syllabus + option
               code + component list). Import the official June 2027 China Guide for a May 2027
               series so titles and option codes match that sitting, and old option codes from
-              another series are deactivated. Mark carry-forward and other assessment components on
-              each option. Required before students can register by option.
+              another series are deactivated. Edit an option, or set an option or a whole syllabus
+              to Inactive if students should not register it. Mark carry-forward and other
+              assessment components on each option. Required before students can register by option.
             </Step>
           </ol>
         </Card>
