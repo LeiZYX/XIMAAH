@@ -9,9 +9,19 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.6";
+export const CURRENT_VERSION = "1.8.7";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.7",
+    releaseDate: "2026-12-30",
+    summary:
+      "Cambridge My Registration lists each syllabus separately, even when two syllabi share a subject name.",
+    changes: [
+      "Cambridge My Registration groups papers by syllabus code, so 0478 Computer Science and 9618 Computer Science appear as separate entries",
+      "Each Cambridge syllabus keeps its own option label and Withdraw action",
+    ],
+  },
   {
     version: "1.8.6",
     releaseDate: "2026-12-30",

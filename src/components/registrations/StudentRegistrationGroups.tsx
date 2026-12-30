@@ -307,7 +307,7 @@ function WindowCard({
                     : subject.subjectName;
 
                   return (
-                  <div key={subject.subjectName}>
+                  <div key={subject.groupKey}>
                     {isCie ? (
                       <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
                         <div className="space-y-1">

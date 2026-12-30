@@ -1,6 +1,7 @@
 import type { RegistrationWindowStatus } from "@/generated/prisma/enums";
 import type { AdjustmentHistoryBatch } from "@/lib/registrations/adjustment-history";
 import { CANDIDATE_REGISTRATION_FEE_SERVICE_NAME } from "@/lib/fees/candidate-registration-fee-constants";
+import { isCieExamBoard } from "@/lib/exam-boards/branch";
 
 export interface StudentRegistrationRow {
   id: string;
@@ -300,6 +301,15 @@ export function groupRegistrationsByWindow(
   );
 }
 
+export function studentRegistrationSubjectGroupKey(row: StudentRegistrationRow): string {
+  if (isCieExamBoard(row.examBoard.code, row.examBoard.name)) {
+    const syllabusCode =
+      row.cieAssignment?.syllabusCode?.trim() || row.subject.code.trim() || row.subject.name;
+    return syllabusCode.toUpperCase();
+  }
+  return row.subject.name;
+}
+
 export function groupExamsByBoardAndSubject(registrations: StudentRegistrationRow[]) {
   const boards = new Map<string, Map<string, StudentRegistrationRow[]>>();
 
@@ -307,14 +317,15 @@ export function groupExamsByBoardAndSubject(registrations: StudentRegistrationRo
     const boardKey = row.examBoard.name;
     if (!boards.has(boardKey)) boards.set(boardKey, new Map());
     const subjects = boards.get(boardKey)!;
-    const subjectKey = row.subject.name;
+    const subjectKey = studentRegistrationSubjectGroupKey(row);
     subjects.set(subjectKey, [...(subjects.get(subjectKey) ?? []), row]);
   }
 
   return [...boards.entries()].map(([boardName, subjects]) => ({
     boardName,
-    subjects: [...subjects.entries()].map(([subjectName, exams]) => ({
-      subjectName,
+    subjects: [...subjects.entries()].map(([groupKey, exams]) => ({
+      groupKey,
+      subjectName: exams[0]?.subject.name ?? groupKey,
       exams,
     })),
   }));

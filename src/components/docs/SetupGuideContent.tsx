@@ -158,7 +158,9 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
             Registration Guide on the right of Cambridge Quick register opens a centre dialog that
             asks what the student is taking, one question at a time, selects the matching option,
             and adds it to the open list after Register. The student page shows that option’s components, with Examination
-            and Carry forward listed separately. Carry-forward options collect this school or
+            and Carry forward listed separately. My Registration lists each syllabus separately, so
+            two syllabi with the same subject name, such as 0478 and 9618 Computer Science, stay as
+            separate entries. Carry-forward options collect this school or
             another centre’s centre number and candidate number. The Exams Office reviews those
             records before lock and billing. Sitting papers still expand to sessions for fees and
             timetables; carry-forward components do not appear on exam documents.

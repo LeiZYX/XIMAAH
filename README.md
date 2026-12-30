@@ -90,7 +90,7 @@ Ensure `.env` has `DATA_PROCESSOR_URL=http://localhost:8001` (see `.env.example`
 - Each board tab has Quick Register and My Registration shortcuts on the left (or above the form on a small screen). The shortcuts stay on screen while the page scrolls.
 - Quick register lists only currently open registration windows. Search results appear under the form; Register opens that board's registration list
 - Pearson Edexcel and Oxford AQA: search by registration window, series, and subject, then register one exam session at a time
-- Cambridge (CIE): Quick register — search a syllabus, choose an Entry Option, then Register. Registration Guide on the right opens a centre dialog that asks what the student is taking, one question at a time, and registers the matching option.
+- Cambridge (CIE): Quick register — search a syllabus, choose an Entry Option, then Register. Registration Guide on the right opens a centre dialog that asks what the student is taking, one question at a time, and registers the matching option. My Registration lists each syllabus separately, including same-named syllabi such as 0478 and 9618 Computer Science.
 - **My fee statements** (`/student/fee-statements`) uses the same exam board tabs above Filter (All / Unpaid / Paid)
 
 ## Data Model
