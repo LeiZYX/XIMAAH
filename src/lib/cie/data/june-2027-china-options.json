@@ -1,0 +1,7207 @@
+{
+  "series": "June 2027",
+  "administrativeZone": "China Zone 5",
+  "sourceLabel": "China Guide to Making Entries - June 2027 v2",
+  "sourceVersion": "June 2027 v2",
+  "sourceKind": "OFFICIAL_SERIES",
+  "source": {
+    "title": "China Guide to Making Entries - June 2027 v2",
+    "publisher": "Cambridge University Press & Assessment",
+    "administrativeZone": "China Zone 5",
+    "notes": [
+      "Option and component tables are taken from the June 2027 China Guide to Making Entries.",
+      "Carry-forward components are those whose official title includes Carried Forward.",
+      "Leave Blank means the official option code is empty; the school catalogue still needs an option code before students can register those syllabi.",
+      "The school series name may be May 2027; the official catalogue for that sitting is June 2027 China Zone 5."
+    ]
+  },
+  "syllabuses": [
+    {
+      "syllabusCode": "0264",
+      "syllabusTitle": "Business",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "7081"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Short Answer & Data Response 12",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Case Study 22",
+          "duration": "1h30m",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 7081."
+      ]
+    },
+    {
+      "syllabusCode": "0266",
+      "syllabusTitle": "Psychology",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Paper 12",
+          "duration": "1h30m",
+          "weighting": "53%"
+        },
+        "22": {
+          "title": "Paper 22",
+          "duration": "1h20m",
+          "weighting": "47%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0400",
+      "syllabusTitle": "Art & Design",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "A",
+          "componentCodes": [
+            "01",
+            "02"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "B",
+          "componentCodes": [
+            "02",
+            "66"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "C",
+          "componentCodes": [
+            "02",
+            "67"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Coursework Assignment",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "02": {
+          "title": "Externally Set Assignment",
+          "duration": "8h",
+          "weighting": "50%"
+        },
+        "66": {
+          "title": "June Coursework Mark (01) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "67": {
+          "title": "November Coursework Mark (01) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0408",
+      "syllabusTitle": "World Literature",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0474",
+        "0475",
+        "2010"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "01",
+            "22",
+            "32"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "22",
+            "32",
+            "81"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "22",
+            "32",
+            "91"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Coursework 01",
+          "duration": "-",
+          "weighting": "38.5%"
+        },
+        "22": {
+          "title": "Unseen Poetry 22",
+          "duration": "1h15m",
+          "weighting": "23%"
+        },
+        "32": {
+          "title": "Set Text 32",
+          "duration": "1h30m",
+          "weighting": "38.5%"
+        },
+        "81": {
+          "title": "June Coursework (01) Carried Forward",
+          "duration": "-",
+          "weighting": "38.5%"
+        },
+        "91": {
+          "title": "November Coursework (01) Carried Forward",
+          "duration": "-",
+          "weighting": "38.5%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0474, 0475 or 2010."
+      ]
+    },
+    {
+      "syllabusCode": "0410",
+      "syllabusTitle": "Music",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "82",
+            "83",
+            "92",
+            "93"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "Z",
+          "componentCodes": [
+            "13",
+            "02",
+            "03"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening 13",
+          "duration": "c.1h15m",
+          "weighting": "40%"
+        },
+        "02": {
+          "title": "Performing",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "03": {
+          "title": "Composing",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "82": {
+          "title": "June Performing Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "83": {
+          "title": "June Composing Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "92": {
+          "title": "November Performing Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "93": {
+          "title": "November Composing Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "30%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0411",
+      "syllabusTitle": "Drama",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Written Paper 13",
+          "duration": "2h30m",
+          "weighting": "40%"
+        },
+        "02": {
+          "title": "Coursework",
+          "duration": "-",
+          "weighting": "60%"
+        },
+        "82": {
+          "title": "June Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "60%"
+        },
+        "92": {
+          "title": "November Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "60%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0413",
+      "syllabusTitle": "Physical Education",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "82"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "13",
+            "92"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Theory 13",
+          "duration": "1h45m",
+          "weighting": "50%"
+        },
+        "02": {
+          "title": "Coursework",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "82": {
+          "title": "June Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "92": {
+          "title": "November Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0417",
+      "syllabusTitle": "Information & Communication Technology",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "21",
+            "31"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "22",
+            "31"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "13",
+            "21",
+            "32"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "22",
+            "32"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Theory 13",
+          "duration": "1h30m",
+          "weighting": "40%"
+        },
+        "21": {
+          "title": "Practical Test 21",
+          "duration": "2h15m",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Practical Test 22",
+          "duration": "2h15m",
+          "weighting": "30%"
+        },
+        "31": {
+          "title": "Practical Test 31",
+          "duration": "2h15m",
+          "weighting": "30%"
+        },
+        "32": {
+          "title": "Practical Test 32",
+          "duration": "2h15m",
+          "weighting": "30%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0445",
+      "syllabusTitle": "Design & Technology",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "33"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "53"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "33",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "EZ",
+          "componentCodes": [
+            "13",
+            "43",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FZ",
+          "componentCodes": [
+            "13",
+            "53",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Product Design 13",
+          "duration": "1h15m",
+          "weighting": "25%"
+        },
+        "02": {
+          "title": "School Based Assessment",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "33": {
+          "title": "Resistant Materials 33",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "43": {
+          "title": "Systems & Control 43",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "53": {
+          "title": "Graphic Products 53",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "82": {
+          "title": "June School Based Assessment Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "92": {
+          "title": "November School Based Assessment Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0448",
+      "syllabusTitle": "Pakistan Studies",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "",
+          "componentCodes": [
+            "01",
+            "02"
+          ],
+          "asLevelOnly": false,
+          "optionCodeBlank": true
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "History & Culture of Pakistan",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "02": {
+          "title": "Environment of Pakistan",
+          "duration": "1h30m",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0452",
+      "syllabusTitle": "Accounting",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "7707"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice Paper 12",
+          "duration": "1h30m",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Structured Written Paper 22",
+          "duration": "1h45m",
+          "weighting": "70%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 7707."
+      ]
+    },
+    {
+      "syllabusCode": "0454",
+      "syllabusTitle": "Enterprise",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "82"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Case Study 13",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "02": {
+          "title": "Coursework",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "82": {
+          "title": "Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0455",
+      "syllabusTitle": "Economics",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "2281"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice 12",
+          "duration": "1h",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Structured Questions 22",
+          "duration": "2h",
+          "weighting": "70%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 2281."
+      ]
+    },
+    {
+      "syllabusCode": "0457",
+      "syllabusTitle": "Global Perspectives",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "03"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "EZ",
+          "componentCodes": [
+            "13",
+            "03",
+            "82"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "83"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "GZ",
+          "componentCodes": [
+            "13",
+            "82",
+            "83"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HZ",
+          "componentCodes": [
+            "13",
+            "03",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "IZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "93"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "JZ",
+          "componentCodes": [
+            "13",
+            "92",
+            "93"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Written Exam 13",
+          "duration": "1h25m",
+          "weighting": "35%"
+        },
+        "02": {
+          "title": "Individual Report",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "03": {
+          "title": "Team Project",
+          "duration": "-",
+          "weighting": "35%"
+        },
+        "82": {
+          "title": "June Individual Report Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "83": {
+          "title": "June Team Project Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "35%"
+        },
+        "92": {
+          "title": "November Individual Report Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "93": {
+          "title": "November Team Project Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "35%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0460",
+      "syllabusTitle": "Geography",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "03"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "83"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "93"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Physical Geography 13",
+          "duration": "1h45m",
+          "weighting": "36%"
+        },
+        "23": {
+          "title": "Human Geography 23",
+          "duration": "1h45m",
+          "weighting": "36%"
+        },
+        "03": {
+          "title": "Coursework",
+          "duration": "-",
+          "weighting": "28%"
+        },
+        "43": {
+          "title": "Geographical Investigations 43",
+          "duration": "1h30m",
+          "weighting": "28%"
+        },
+        "83": {
+          "title": "June Coursework Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "28%"
+        },
+        "93": {
+          "title": "November Coursework Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "28%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0470",
+      "syllabusTitle": "History",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "2147"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "03"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "83"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "93"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Structured Questions 13",
+          "duration": "2h",
+          "weighting": "40%"
+        },
+        "23": {
+          "title": "Document Questions 23",
+          "duration": "1h45m",
+          "weighting": "30%"
+        },
+        "03": {
+          "title": "Coursework",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "43": {
+          "title": "Alternative to Coursework 43",
+          "duration": "1h",
+          "weighting": "30%"
+        },
+        "83": {
+          "title": "June Coursework Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "30%"
+        },
+        "93": {
+          "title": "November Coursework Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "30%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 2147."
+      ]
+    },
+    {
+      "syllabusCode": "0471",
+      "syllabusTitle": "Travel & Tourism",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Key Terms & Concepts 13",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Managing & Marketing Destinations 23",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0472",
+      "syllabusTitle": "English (as an Additional Language)",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0500",
+        "0510",
+        "0511",
+        "1123"
+      ],
+      "options": [
+        {
+          "optionCode": "Y",
+          "componentCodes": [
+            "12",
+            "22",
+            "03",
+            "42"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Listening (Multiple Choice) 12",
+          "duration": "50m",
+          "weighting": "25%"
+        },
+        "22": {
+          "title": "Reading 22",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "03": {
+          "title": "Speaking 03",
+          "duration": "10m",
+          "weighting": "25%"
+        },
+        "42": {
+          "title": "Writing 42",
+          "duration": "1h",
+          "weighting": "25%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0500, 0510, 0511 or 1123."
+      ]
+    },
+    {
+      "syllabusCode": "0474",
+      "syllabusTitle": "Literature in Spanish",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0408"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Prose & Drama 12",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Poetry & Unseen 22",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0408."
+      ]
+    },
+    {
+      "syllabusCode": "0475",
+      "syllabusTitle": "Literature in English",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0408",
+        "2010"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "33",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "13",
+            "33",
+            "05"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "33",
+            "85"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Poetry & Prose 13",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Drama 23",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "33": {
+          "title": "Drama (Open Text) 33",
+          "duration": "45m",
+          "weighting": "25%"
+        },
+        "43": {
+          "title": "Unseen 43",
+          "duration": "1h15m",
+          "weighting": "25%"
+        },
+        "05": {
+          "title": "Coursework",
+          "duration": "-",
+          "weighting": "25%"
+        },
+        "85": {
+          "title": "Coursework Mark (05) Carried Forward",
+          "duration": "-",
+          "weighting": "25%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0408 or 2010."
+      ]
+    },
+    {
+      "syllabusCode": "0478",
+      "syllabusTitle": "Computer Science",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "2210"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Paper 12 Computer Systems",
+          "duration": "1h45m",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Paper 22 Algorithms, Programming & Logic",
+          "duration": "1h45m",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 2210."
+      ]
+    },
+    {
+      "syllabusCode": "0480",
+      "syllabusTitle": "Latin",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Language 13",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Literature 23",
+          "duration": "1h30m",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0493",
+      "syllabusTitle": "Islamiyat",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "2058"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Paper 12",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Paper 22",
+          "duration": "1h30m",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 2058."
+      ]
+    },
+    {
+      "syllabusCode": "0495",
+      "syllabusTitle": "Sociology",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Research Methods, Identity & Inequality 13",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Family, Education & Crime 23",
+          "duration": "1h45m",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0499",
+      "syllabusTitle": "Sanskrit",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Language 13",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Literature & Epic Civilisation 23",
+          "duration": "1h30m",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0500",
+      "syllabusTitle": "First Language English (Oral Endorsement)",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0472",
+        "0510",
+        "0511",
+        "1123"
+      ],
+      "options": [
+        {
+          "optionCode": "AS",
+          "componentCodes": [
+            "12",
+            "03"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "03",
+            "04"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BS",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "12",
+            "22",
+            "04"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CS",
+          "componentCodes": [
+            "12",
+            "83",
+            "93"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "12",
+            "04",
+            "83",
+            "93"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Reading 12",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Directed Writing & Composition 22",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "03": {
+          "title": "Coursework Portfolio 03",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "04": {
+          "title": "Speaking & Listening Test 04",
+          "duration": "12m",
+          "weighting": null
+        },
+        "83": {
+          "title": "June Coursework Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "93": {
+          "title": "November Coursework Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0472, 0510, 0511 or 1123."
+      ]
+    },
+    {
+      "syllabusCode": "0502",
+      "syllabusTitle": "First Language Spanish",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0530"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "12",
+            "22",
+            "03"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Reading Paper 12",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Directed Writing & Composition Paper 22",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "03": {
+          "title": "Speaking & Listening Test 03",
+          "duration": "12m",
+          "weighting": null
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0530."
+      ]
+    },
+    {
+      "syllabusCode": "0509",
+      "syllabusTitle": "First Language Chinese",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0523",
+        "0547"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Reading, Directed Writing & Classical Chinese 13",
+          "duration": "2h15m",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Writing 23",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0523 or 0547."
+      ]
+    },
+    {
+      "syllabusCode": "0510",
+      "syllabusTitle": "English as a Second Language (Speaking Endorsement)",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0472",
+        "0500",
+        "0511",
+        "1123"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "12",
+            "22",
+            "82"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "12",
+            "22",
+            "92"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Reading & Writing 12",
+          "duration": "2h",
+          "weighting": "70%"
+        },
+        "22": {
+          "title": "Listening Multiple Choice 22",
+          "duration": "50m",
+          "weighting": "30%"
+        },
+        "32": {
+          "title": "Speaking 32",
+          "duration": "15m",
+          "weighting": null
+        },
+        "82": {
+          "title": "June Speaking Mark (32) Carried Forward",
+          "duration": "-",
+          "weighting": null
+        },
+        "92": {
+          "title": "November Speaking Mark (32) Carried Forward",
+          "duration": "-",
+          "weighting": null
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0472, 0500, 0511 or 1123."
+      ]
+    },
+    {
+      "syllabusCode": "0511",
+      "syllabusTitle": "English as a Second Language (Count-in Speaking)",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0472",
+        "0500",
+        "0510",
+        "1123"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "12",
+            "22",
+            "82"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "12",
+            "22",
+            "92"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Reading & Writing 12",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Listening Multiple Choice 22",
+          "duration": "50m",
+          "weighting": "25%"
+        },
+        "32": {
+          "title": "Speaking 32",
+          "duration": "15m",
+          "weighting": "25%"
+        },
+        "82": {
+          "title": "June Speaking Mark (32) Carried Forward",
+          "duration": "-",
+          "weighting": "25%"
+        },
+        "92": {
+          "title": "November Speaking Mark (32) Carried Forward",
+          "duration": "-",
+          "weighting": "25%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0472, 0500, 0510 or 1123."
+      ]
+    },
+    {
+      "syllabusCode": "0520",
+      "syllabusTitle": "French",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "Y",
+          "componentCodes": [
+            "12",
+            "22",
+            "03",
+            "42"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Listening (Multiple Choice) 12",
+          "duration": "50m",
+          "weighting": "25%"
+        },
+        "22": {
+          "title": "Reading 22",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "03": {
+          "title": "Speaking 03",
+          "duration": "10m",
+          "weighting": "25%"
+        },
+        "42": {
+          "title": "Writing 42",
+          "duration": "1h",
+          "weighting": "25%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0523",
+      "syllabusTitle": "Chinese as a Second Language",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0509",
+        "0547"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "03"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Reading & Writing 12",
+          "duration": "2h",
+          "weighting": "60%"
+        },
+        "22": {
+          "title": "Listening 22",
+          "duration": "45m",
+          "weighting": "20%"
+        },
+        "03": {
+          "title": "Speaking 03",
+          "duration": "13m",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0509 or 0547."
+      ]
+    },
+    {
+      "syllabusCode": "0525",
+      "syllabusTitle": "German",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "Z",
+          "componentCodes": [
+            "13",
+            "23",
+            "03",
+            "43"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening (Multiple Choice) 13",
+          "duration": "50m",
+          "weighting": "25%"
+        },
+        "23": {
+          "title": "Reading 23",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "03": {
+          "title": "Speaking 03",
+          "duration": "10m",
+          "weighting": "25%"
+        },
+        "43": {
+          "title": "Writing 43",
+          "duration": "1h",
+          "weighting": "25%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0530",
+      "syllabusTitle": "Spanish",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0502"
+      ],
+      "options": [
+        {
+          "optionCode": "Z",
+          "componentCodes": [
+            "13",
+            "23",
+            "03",
+            "43"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening (Multiple Choice) 13",
+          "duration": "50m",
+          "weighting": "25%"
+        },
+        "23": {
+          "title": "Reading 23",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "03": {
+          "title": "Speaking 03",
+          "duration": "10m",
+          "weighting": "25%"
+        },
+        "43": {
+          "title": "Writing 43",
+          "duration": "1h",
+          "weighting": "25%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0502."
+      ]
+    },
+    {
+      "syllabusCode": "0535",
+      "syllabusTitle": "Italian",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "Z",
+          "componentCodes": [
+            "13",
+            "23",
+            "03",
+            "43"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening (Multiple Choice) 13",
+          "duration": "50m",
+          "weighting": "25%"
+        },
+        "23": {
+          "title": "Reading 23",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "03": {
+          "title": "Speaking 03",
+          "duration": "10m",
+          "weighting": "25%"
+        },
+        "43": {
+          "title": "Writing 43",
+          "duration": "1h",
+          "weighting": "25%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0538",
+      "syllabusTitle": "Bahasa Indonesia",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "A",
+          "componentCodes": [
+            "01",
+            "02",
+            "03"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Reading & Understanding",
+          "duration": "1h45m",
+          "weighting": "35%"
+        },
+        "02": {
+          "title": "Reading & Writing",
+          "duration": "1h45m",
+          "weighting": "45%"
+        },
+        "03": {
+          "title": "Speaking",
+          "duration": "11m",
+          "weighting": "20%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0539",
+      "syllabusTitle": "Urdu as a Second Language",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "A",
+          "componentCodes": [
+            "01",
+            "02"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "AO",
+          "componentCodes": [
+            "01",
+            "02",
+            "05"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Reading & Writing",
+          "duration": "2h",
+          "weighting": "67%"
+        },
+        "02": {
+          "title": "Listening",
+          "duration": "45m",
+          "weighting": "33%"
+        },
+        "05": {
+          "title": "Speaking",
+          "duration": "12m",
+          "weighting": null
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0544",
+      "syllabusTitle": "Arabic",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "Z",
+          "componentCodes": [
+            "13",
+            "23",
+            "03",
+            "43"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening (Multiple Choice) 13",
+          "duration": "50m",
+          "weighting": "25%"
+        },
+        "23": {
+          "title": "Reading 23",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "03": {
+          "title": "Speaking 03",
+          "duration": "10m",
+          "weighting": "25%"
+        },
+        "43": {
+          "title": "Writing 43",
+          "duration": "1h",
+          "weighting": "25%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0546",
+      "syllabusTitle": "Malay",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0696"
+      ],
+      "options": [
+        {
+          "optionCode": "Z",
+          "componentCodes": [
+            "13",
+            "23",
+            "03",
+            "43"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening (Multiple Choice) 13",
+          "duration": "50m",
+          "weighting": "25%"
+        },
+        "23": {
+          "title": "Reading 23",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "03": {
+          "title": "Speaking 03",
+          "duration": "10m",
+          "weighting": "25%"
+        },
+        "43": {
+          "title": "Writing 43",
+          "duration": "1h",
+          "weighting": "25%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0696."
+      ]
+    },
+    {
+      "syllabusCode": "0547",
+      "syllabusTitle": "Mandarin Chinese",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0509",
+        "0523"
+      ],
+      "options": [
+        {
+          "optionCode": "Y",
+          "componentCodes": [
+            "12",
+            "22",
+            "03",
+            "42"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Listening (Multiple Choice) 12",
+          "duration": "40m",
+          "weighting": "25%"
+        },
+        "22": {
+          "title": "Reading 22",
+          "duration": "1h15m",
+          "weighting": "25%"
+        },
+        "03": {
+          "title": "Speaking 03",
+          "duration": "10m",
+          "weighting": "25%"
+        },
+        "42": {
+          "title": "Writing 42",
+          "duration": "1h15m",
+          "weighting": "25%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0509 or 0523."
+      ]
+    },
+    {
+      "syllabusCode": "0580",
+      "syllabusTitle": "Mathematics (Without Coursework)",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0607",
+        "4024"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "33"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "23",
+            "43"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Paper 13 Non-calculator (Core)",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Paper 23 Non-calculator (Extended)",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "33": {
+          "title": "Paper 33 Calculator (Core)",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "43": {
+          "title": "Paper 43 Calculator (Extended)",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0607 or 4024."
+      ]
+    },
+    {
+      "syllabusCode": "0606",
+      "syllabusTitle": "Additional Mathematics",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "4037"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Paper 12 Non-calculator",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Paper 22 Calculator",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 4037."
+      ]
+    },
+    {
+      "syllabusCode": "0607",
+      "syllabusTitle": "Cambridge International Mathematics",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0580",
+        "4024"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "32",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "22",
+            "42",
+            "62"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Paper 12 Non-calculator (Core)",
+          "duration": "1h15m",
+          "weighting": "40%"
+        },
+        "22": {
+          "title": "Paper 22 Non-calculator (Extended)",
+          "duration": "1h30m",
+          "weighting": "40%"
+        },
+        "32": {
+          "title": "Paper 32 Calculator (Core)",
+          "duration": "1h15m",
+          "weighting": "40%"
+        },
+        "42": {
+          "title": "Paper 42 Calculator (Extended)",
+          "duration": "1h30m",
+          "weighting": "40%"
+        },
+        "52": {
+          "title": "Paper 52 Investigation (Core)",
+          "duration": "1h15m",
+          "weighting": "20%"
+        },
+        "62": {
+          "title": "Paper 62 Investigation & Modelling (Extended)",
+          "duration": "1h30m",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0580 or 4024."
+      ]
+    },
+    {
+      "syllabusCode": "0610",
+      "syllabusTitle": "Biology",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0654",
+        "5090"
+      ],
+      "options": [
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "22",
+            "42",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "22",
+            "42",
+            "62"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FY",
+          "componentCodes": [
+            "12",
+            "32",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "GY",
+          "componentCodes": [
+            "12",
+            "32",
+            "62"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice (Core) 12",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Multiple Choice (Extended) 22",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "32": {
+          "title": "Theory (Core) 32",
+          "duration": "1h15m",
+          "weighting": "50%"
+        },
+        "42": {
+          "title": "Theory (Extended) 42",
+          "duration": "1h15m",
+          "weighting": "50%"
+        },
+        "52": {
+          "title": "Practical Test 52",
+          "duration": "1h15m",
+          "weighting": "20%"
+        },
+        "62": {
+          "title": "Alternative to Practical 62",
+          "duration": "1h",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0654 or 5090."
+      ]
+    },
+    {
+      "syllabusCode": "0620",
+      "syllabusTitle": "Chemistry",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0654",
+        "5070"
+      ],
+      "options": [
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "22",
+            "42",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "22",
+            "42",
+            "62"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FY",
+          "componentCodes": [
+            "12",
+            "32",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "GY",
+          "componentCodes": [
+            "12",
+            "32",
+            "62"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice (Core) 12",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Multiple Choice (Extended) 22",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "32": {
+          "title": "Theory (Core) 32",
+          "duration": "1h15m",
+          "weighting": "50%"
+        },
+        "42": {
+          "title": "Theory (Extended) 42",
+          "duration": "1h15m",
+          "weighting": "50%"
+        },
+        "52": {
+          "title": "Practical Test 52",
+          "duration": "1h15m",
+          "weighting": "20%"
+        },
+        "62": {
+          "title": "Alternative to Practical 62",
+          "duration": "1h",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0654 or 5070."
+      ]
+    },
+    {
+      "syllabusCode": "0625",
+      "syllabusTitle": "Physics",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0654",
+        "5054"
+      ],
+      "options": [
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "22",
+            "42",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "22",
+            "42",
+            "62"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FY",
+          "componentCodes": [
+            "12",
+            "32",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "GY",
+          "componentCodes": [
+            "12",
+            "32",
+            "62"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice (Core) 12",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Multiple Choice (Extended) 22",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "32": {
+          "title": "Theory (Core) 32",
+          "duration": "1h15m",
+          "weighting": "50%"
+        },
+        "42": {
+          "title": "Theory (Extended) 42",
+          "duration": "1h15m",
+          "weighting": "50%"
+        },
+        "52": {
+          "title": "Practical Test 52",
+          "duration": "1h15m",
+          "weighting": "20%"
+        },
+        "62": {
+          "title": "Alternative to Practical 62",
+          "duration": "1h",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0654 or 5054."
+      ]
+    },
+    {
+      "syllabusCode": "0648",
+      "syllabusTitle": "Food & Nutrition",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "6065"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Theory 13",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "02": {
+          "title": "Practical",
+          "duration": "2h30m",
+          "weighting": "50%"
+        },
+        "82": {
+          "title": "June Practical Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "92": {
+          "title": "November Practical Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 6065."
+      ]
+    },
+    {
+      "syllabusCode": "0653",
+      "syllabusTitle": "Combined Science",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0654",
+        "5054",
+        "5070",
+        "5090"
+      ],
+      "options": [
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "22",
+            "42",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "22",
+            "42",
+            "62"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FY",
+          "componentCodes": [
+            "12",
+            "32",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "GY",
+          "componentCodes": [
+            "12",
+            "32",
+            "62"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice (Core) 12",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Multiple Choice (Extended) 22",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "32": {
+          "title": "Theory (Core) 32",
+          "duration": "1h15m",
+          "weighting": "50%"
+        },
+        "42": {
+          "title": "Theory (Extended) 42",
+          "duration": "1h15m",
+          "weighting": "50%"
+        },
+        "52": {
+          "title": "Practical Test 52",
+          "duration": "1h15m",
+          "weighting": "20%"
+        },
+        "62": {
+          "title": "Alternative to Practical 62",
+          "duration": "1h",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0654, 5054, 5070 or 5090."
+      ]
+    },
+    {
+      "syllabusCode": "0654",
+      "syllabusTitle": "Co-ordinated Sciences (Double Award)",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0610",
+        "0620",
+        "0625",
+        "5054",
+        "5070",
+        "5090"
+      ],
+      "options": [
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "22",
+            "42",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "22",
+            "42",
+            "62"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FY",
+          "componentCodes": [
+            "12",
+            "32",
+            "52"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "GY",
+          "componentCodes": [
+            "12",
+            "32",
+            "62"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice (Core) 12",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Multiple Choice (Extended) 22",
+          "duration": "45m",
+          "weighting": "30%"
+        },
+        "32": {
+          "title": "Theory (Core) 32",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "42": {
+          "title": "Theory (Extended) 42",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "52": {
+          "title": "Practical Test 52",
+          "duration": "2h",
+          "weighting": "20%"
+        },
+        "62": {
+          "title": "Alternative to Practical 62",
+          "duration": "1h30m",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0610, 0620, 0625, 5054, 5070 or 5090."
+      ]
+    },
+    {
+      "syllabusCode": "0680",
+      "syllabusTitle": "Environmental Management",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "5014"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Principles of Environmental Management 12",
+          "duration": "1h45m",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Environmental Management in Context 22",
+          "duration": "1h45m",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 5014."
+      ]
+    },
+    {
+      "syllabusCode": "0695",
+      "syllabusTitle": "First Language Vietnamese",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "A",
+          "componentCodes": [
+            "01",
+            "02"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Reading & Directed Writing",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "02": {
+          "title": "Writing",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0696",
+      "syllabusTitle": "First Language Malay",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0546"
+      ],
+      "options": [
+        {
+          "optionCode": "A",
+          "componentCodes": [
+            "01",
+            "02"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Reading & Directed Writing",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "02": {
+          "title": "Composition",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0546."
+      ]
+    },
+    {
+      "syllabusCode": "0697",
+      "syllabusTitle": "Marine Science",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Paper 13 Theory & Data Handling",
+          "duration": "1h45m",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Paper 23 Theory & Practical Skills",
+          "duration": "1h45m",
+          "weighting": "50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "0716",
+      "syllabusTitle": "Foreign Language Japanese",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "A",
+          "componentCodes": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Listening (Multiple Choice)",
+          "duration": "50m",
+          "weighting": "25%"
+        },
+        "02": {
+          "title": "Reading",
+          "duration": "1h",
+          "weighting": "25%"
+        },
+        "03": {
+          "title": "Speaking",
+          "duration": "10m",
+          "weighting": "25%"
+        },
+        "04": {
+          "title": "Writing",
+          "duration": "1h15m",
+          "weighting": "25%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "1123",
+      "syllabusTitle": "English Language",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0472",
+        "0500",
+        "0510",
+        "0511"
+      ],
+      "options": [
+        {
+          "optionCode": "Y",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Paper 1 Reading (12)",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Paper 2 Writing (22)",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0472, 0500, 0510 or 0511."
+      ]
+    },
+    {
+      "syllabusCode": "2010",
+      "syllabusTitle": "Literature in English",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0408",
+        "0475"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Poetry & Prose 13",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Drama 23",
+          "duration": "1h30m",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0408 or 0475."
+      ]
+    },
+    {
+      "syllabusCode": "2058",
+      "syllabusTitle": "Islamiyat",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0493"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Paper 12",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Paper 22",
+          "duration": "1h30m",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0493."
+      ]
+    },
+    {
+      "syllabusCode": "2147",
+      "syllabusTitle": "History",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0470"
+      ],
+      "options": [
+        {
+          "optionCode": "Z",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Structured Questions 13",
+          "duration": "2h",
+          "weighting": "55%"
+        },
+        "23": {
+          "title": "Document Questions 23",
+          "duration": "1h45m",
+          "weighting": "45%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0470."
+      ]
+    },
+    {
+      "syllabusCode": "2210",
+      "syllabusTitle": "Computer Science",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0478"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Paper 12 Computer Systems",
+          "duration": "1h45m",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Paper 22 Algorithms, Programming & Logic",
+          "duration": "1h45m",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0478."
+      ]
+    },
+    {
+      "syllabusCode": "2281",
+      "syllabusTitle": "Economics",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0455"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice 12",
+          "duration": "1h",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Structured Questions 22",
+          "duration": "2h",
+          "weighting": "70%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0455."
+      ]
+    },
+    {
+      "syllabusCode": "3226",
+      "syllabusTitle": "Tamil",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "",
+          "componentCodes": [
+            "01",
+            "02"
+          ],
+          "asLevelOnly": false,
+          "optionCodeBlank": true
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Composition",
+          "duration": "1h30m",
+          "weighting": "45%"
+        },
+        "02": {
+          "title": "Translation & Reading Comprehension",
+          "duration": "1h30m",
+          "weighting": "55%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "4024",
+      "syllabusTitle": "Mathematics Syllabus D",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0580",
+        "0607"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Paper 13 Non-calculator",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "23": {
+          "title": "Paper 23 Calculator",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0580 or 0607."
+      ]
+    },
+    {
+      "syllabusCode": "4037",
+      "syllabusTitle": "Additional Mathematics",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0606"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Paper 12 Non-calculator",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Paper 22 Calculator",
+          "duration": "2h",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0606."
+      ]
+    },
+    {
+      "syllabusCode": "5014",
+      "syllabusTitle": "Environmental Management",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0680"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Principles of Environmental Management 12",
+          "duration": "1h45m",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Environmental Management in Context 22",
+          "duration": "1h45m",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0680."
+      ]
+    },
+    {
+      "syllabusCode": "5054",
+      "syllabusTitle": "Physics",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0625",
+        "0654"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "12",
+            "22",
+            "42"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice 12",
+          "duration": "1h",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Theory 22",
+          "duration": "1h45m",
+          "weighting": "50%"
+        },
+        "32": {
+          "title": "Practical Test 32",
+          "duration": "1h30m",
+          "weighting": "20%"
+        },
+        "42": {
+          "title": "Alternative To Practical 42",
+          "duration": "1h",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0625 or 0654."
+      ]
+    },
+    {
+      "syllabusCode": "5070",
+      "syllabusTitle": "Chemistry",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0620",
+        "0653",
+        "0654"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "12",
+            "22",
+            "42"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice 12",
+          "duration": "1h",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Theory 22",
+          "duration": "1h45m",
+          "weighting": "50%"
+        },
+        "32": {
+          "title": "Practical Test 32",
+          "duration": "1h30m",
+          "weighting": "20%"
+        },
+        "42": {
+          "title": "Alternative To Practical 42",
+          "duration": "1h",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0620, 0653 or 0654."
+      ]
+    },
+    {
+      "syllabusCode": "5090",
+      "syllabusTitle": "Biology",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0610",
+        "0653",
+        "0654"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "12",
+            "22",
+            "42"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice 12",
+          "duration": "1h",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Theory 22",
+          "duration": "1h45m",
+          "weighting": "50%"
+        },
+        "32": {
+          "title": "Practical Test 32",
+          "duration": "1h30m",
+          "weighting": "20%"
+        },
+        "42": {
+          "title": "Alternative To Practical 42",
+          "duration": "1h",
+          "weighting": "20%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0610, 0653 or 0654."
+      ]
+    },
+    {
+      "syllabusCode": "6065",
+      "syllabusTitle": "Food & Nutrition",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0648"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Theory 13",
+          "duration": "2h",
+          "weighting": "50%"
+        },
+        "02": {
+          "title": "Practical",
+          "duration": "2h30m",
+          "weighting": "50%"
+        },
+        "82": {
+          "title": "June Practical Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        },
+        "92": {
+          "title": "November Practical Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0648."
+      ]
+    },
+    {
+      "syllabusCode": "7081",
+      "syllabusTitle": "Business",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0264"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Short Answer & Data Response 12",
+          "duration": "1h30m",
+          "weighting": "50%"
+        },
+        "22": {
+          "title": "Case Study 22",
+          "duration": "1h30m",
+          "weighting": "50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0264."
+      ]
+    },
+    {
+      "syllabusCode": "7100",
+      "syllabusTitle": "Commerce",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "Z",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Multiple Choice 13",
+          "duration": "1h",
+          "weighting": "30%"
+        },
+        "23": {
+          "title": "Written 23",
+          "duration": "2h",
+          "weighting": "70%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "7707",
+      "syllabusTitle": "Accounting",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "0452"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Multiple Choice Paper 12",
+          "duration": "1h30m",
+          "weighting": "30%"
+        },
+        "22": {
+          "title": "Structured Written Paper 22",
+          "duration": "1h45m",
+          "weighting": "70%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 0452."
+      ]
+    },
+    {
+      "syllabusCode": "8021",
+      "syllabusTitle": "English General Paper",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "Y",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Essay 12",
+          "duration": "1h15m",
+          "weighting": "AS 50%"
+        },
+        "22": {
+          "title": "Comprehension 22",
+          "duration": "1h45m",
+          "weighting": "AS 50%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an AS Level."
+      ]
+    },
+    {
+      "syllabusCode": "8022",
+      "syllabusTitle": "Spanish Language",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "9844"
+      ],
+      "options": [
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "04"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening (Multiple Choice) 13",
+          "duration": "1h",
+          "weighting": "AS 25%"
+        },
+        "23": {
+          "title": "Reading (Multiple Choice) 23",
+          "duration": "1h30m",
+          "weighting": "AS 25%"
+        },
+        "33": {
+          "title": "Writing 33",
+          "duration": "1h30m",
+          "weighting": "AS 25%"
+        },
+        "04": {
+          "title": "Speaking",
+          "duration": "16m",
+          "weighting": "AS 25%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an AS Level.",
+        "Candidates may not sit this syllabus in the same series as 9844."
+      ]
+    },
+    {
+      "syllabusCode": "8027",
+      "syllabusTitle": "German Language",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "9897"
+      ],
+      "options": [
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "04"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening (Multiple Choice) 13",
+          "duration": "1h",
+          "weighting": "AS 25%"
+        },
+        "23": {
+          "title": "Reading (Multiple Choice) 23",
+          "duration": "1h30m",
+          "weighting": "AS 25%"
+        },
+        "33": {
+          "title": "Writing 33",
+          "duration": "1h30m",
+          "weighting": "AS 25%"
+        },
+        "04": {
+          "title": "Speaking 04",
+          "duration": "16m",
+          "weighting": "AS 25%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an AS Level.",
+        "Candidates may not sit this syllabus in the same series as 9897."
+      ]
+    },
+    {
+      "syllabusCode": "8028",
+      "syllabusTitle": "French Language",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "9898"
+      ],
+      "options": [
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "04"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening (Multiple Choice) 13",
+          "duration": "1h",
+          "weighting": "AS 25%"
+        },
+        "23": {
+          "title": "Reading (Multiple Choice) 23",
+          "duration": "1h30m",
+          "weighting": "AS 25%"
+        },
+        "33": {
+          "title": "Writing 33",
+          "duration": "1h30m",
+          "weighting": "AS 25%"
+        },
+        "04": {
+          "title": "Speaking 04",
+          "duration": "16m",
+          "weighting": "AS 25%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an AS Level.",
+        "Candidates may not sit this syllabus in the same series as 9898."
+      ]
+    },
+    {
+      "syllabusCode": "8238",
+      "syllabusTitle": "Chinese Language",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "9868"
+      ],
+      "options": [
+        {
+          "optionCode": "SY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "04"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Listening (Multiple Choice) 12",
+          "duration": "1h",
+          "weighting": "AS 25%"
+        },
+        "22": {
+          "title": "Reading (Multiple Choice) 22",
+          "duration": "1h30m",
+          "weighting": "AS 25%"
+        },
+        "32": {
+          "title": "Writing 32",
+          "duration": "1h30m",
+          "weighting": "AS 25%"
+        },
+        "04": {
+          "title": "Speaking",
+          "duration": "16m",
+          "weighting": "AS 25%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an AS Level.",
+        "Candidates may not sit this syllabus in the same series as 9868."
+      ]
+    },
+    {
+      "syllabusCode": "8291",
+      "syllabusTitle": "Environmental Management",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Principles of Environmental Management - Paper 13",
+          "duration": "1h45m",
+          "weighting": "AS 50%"
+        },
+        "23": {
+          "title": "Management in Context - Paper 23",
+          "duration": "1h45m",
+          "weighting": "AS 50%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an AS Level."
+      ]
+    },
+    {
+      "syllabusCode": "8386",
+      "syllabusTitle": "Sport & Physical Education",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "TZ",
+          "componentCodes": [
+            "13",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Theory 13",
+          "duration": "1h45m",
+          "weighting": "AS 50%"
+        },
+        "02": {
+          "title": "Coursework",
+          "duration": "-",
+          "weighting": "AS 50%"
+        },
+        "82": {
+          "title": "June Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50%"
+        },
+        "92": {
+          "title": "November Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an AS Level."
+      ]
+    },
+    {
+      "syllabusCode": "8684",
+      "syllabusTitle": "Portuguese Language",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "9718"
+      ],
+      "options": [
+        {
+          "optionCode": "",
+          "componentCodes": [
+            "01",
+            "02",
+            "03"
+          ],
+          "asLevelOnly": true,
+          "optionCodeBlank": true
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Speaking",
+          "duration": "20m",
+          "weighting": "AS 29%"
+        },
+        "02": {
+          "title": "Reading & Writing",
+          "duration": "1h45m",
+          "weighting": "AS 50%"
+        },
+        "03": {
+          "title": "Essay",
+          "duration": "1h30m",
+          "weighting": "AS 21%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an AS Level.",
+        "Candidates may not sit this syllabus in the same series as 9718."
+      ]
+    },
+    {
+      "syllabusCode": "8695",
+      "syllabusTitle": "Language & Literature in English",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "9093",
+        "9695"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Writing Paper 12",
+          "duration": "2h",
+          "weighting": "AS 50%"
+        },
+        "22": {
+          "title": "Drama, Poetry & Prose Paper 22",
+          "duration": "2h",
+          "weighting": "AS 50%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an AS Level.",
+        "Candidates may not sit this syllabus in the same series as 9093 or 9695."
+      ]
+    },
+    {
+      "syllabusCode": "9084",
+      "syllabusTitle": "Law",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "32",
+            "42",
+            "88"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "32",
+            "42",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42",
+            "88",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "English Legal System 12",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "22": {
+          "title": "Criminal Law 22",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "32": {
+          "title": "Law of Contract 32",
+          "duration": "1h30m",
+          "weighting": "A Level 25%"
+        },
+        "42": {
+          "title": "Law of Tort 42",
+          "duration": "1h30m",
+          "weighting": "A Level 25%"
+        },
+        "88": {
+          "title": "June AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "98": {
+          "title": "November AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9093",
+      "syllabusTitle": "English Language",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [
+        "8695"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "32",
+            "42",
+            "88"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CR",
+          "componentCodes": [
+            "32",
+            "42",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FR",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42",
+            "88",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Reading Paper 12",
+          "duration": "2h15m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "22": {
+          "title": "Writing Paper 22",
+          "duration": "2h",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "32": {
+          "title": "Language Analysis Paper 32",
+          "duration": "2h15m",
+          "weighting": "A Level 25%"
+        },
+        "42": {
+          "title": "Language Topics Paper 42",
+          "duration": "2h15m",
+          "weighting": "A Level 25%"
+        },
+        "88": {
+          "title": "June AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "99": {
+          "title": "November AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 8695."
+      ]
+    },
+    {
+      "syllabusCode": "9231",
+      "syllabusTitle": "Further Mathematics",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AC",
+          "componentCodes": [
+            "14",
+            "24",
+            "34",
+            "44"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BC",
+          "componentCodes": [
+            "24",
+            "44",
+            "62"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CC",
+          "componentCodes": [
+            "24",
+            "34",
+            "63"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DC",
+          "componentCodes": [
+            "24",
+            "44",
+            "72"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "EC",
+          "componentCodes": [
+            "24",
+            "34",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FC",
+          "componentCodes": [
+            "14",
+            "24",
+            "34",
+            "44",
+            "62",
+            "63",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "S7",
+          "componentCodes": [
+            "14",
+            "34"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "S8",
+          "componentCodes": [
+            "14",
+            "44"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "14": {
+          "title": "Further Pure Mathematics 14",
+          "duration": "2h",
+          "weighting": "AS 60% / A Level 30%"
+        },
+        "24": {
+          "title": "Further Pure Mathematics 24",
+          "duration": "2h",
+          "weighting": "A Level 30%"
+        },
+        "34": {
+          "title": "Further Mechanics 34",
+          "duration": "1h30m",
+          "weighting": "AS 40% / A Level 20%"
+        },
+        "44": {
+          "title": "Further Probability & Statistics 44",
+          "duration": "1h30m",
+          "weighting": "AS 40% / A Level 20%"
+        },
+        "62": {
+          "title": "June Further Mechanics AS Mark (14, 34) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "63": {
+          "title": "June Further Statistics AS Mark (14, 44) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "72": {
+          "title": "November Further Mechanics AS Mark (14, 34) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "73": {
+          "title": "November Further Statistics AS Mark (14, 44) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9239",
+      "syllabusTitle": "Global Perspectives & Research",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [
+        "9980"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "02",
+            "03",
+            "04"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "04",
+            "88"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "04",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DY",
+          "componentCodes": [
+            "12",
+            "02",
+            "03",
+            "04",
+            "88",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HY",
+          "componentCodes": [
+            "12",
+            "02",
+            "38",
+            "39"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "KY",
+          "componentCodes": [
+            "12",
+            "02",
+            "38",
+            "39",
+            "04"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SY",
+          "componentCodes": [
+            "12",
+            "02",
+            "03"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Written Exam 12",
+          "duration": "1h30m",
+          "weighting": "AS 36% / A Level 18%"
+        },
+        "02": {
+          "title": "Essay 02",
+          "duration": "-",
+          "weighting": "AS 32% / A Level 16%"
+        },
+        "03": {
+          "title": "Team Project 03",
+          "duration": "-",
+          "weighting": "AS 32% / A Level 16%"
+        },
+        "04": {
+          "title": "Research Report 04",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "38": {
+          "title": "June Team Project Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 32% / A Level 16%"
+        },
+        "39": {
+          "title": "November Team Project Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 32% / A Level 16%"
+        },
+        "88": {
+          "title": "June AS Mark (12, 02, 03) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "98": {
+          "title": "November AS Mark (12, 02, 03) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": [
+        "Candidates cannot carry forward AS Level marks achieved using option codes HY & KY to complete an A Level. This is because the AS Level components in these options",
+        "Candidates may not sit this syllabus in the same series as 9980.",
+        "come from different exam series. AS Level marks can only be carried forward to complete an A Level when all the AS Level marks were achieved in the same series."
+      ]
+    },
+    {
+      "syllabusCode": "9395",
+      "syllabusTitle": "Travel & Tourism",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "33",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "33",
+            "43",
+            "89",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HZ",
+          "componentCodes": [
+            "13",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "KZ",
+          "componentCodes": [
+            "13",
+            "33",
+            "43",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Themes & Concepts 13",
+          "duration": "2h",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "02": {
+          "title": "Planning & Managing a Travel & Tourism Event",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "33": {
+          "title": "Destination Marketing 33",
+          "duration": "1h30m",
+          "weighting": "A Level 25%"
+        },
+        "43": {
+          "title": "Destination Development & Management 43",
+          "duration": "1h30m",
+          "weighting": "A Level 25%"
+        },
+        "82": {
+          "title": "June Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "92": {
+          "title": "November Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "99": {
+          "title": "November AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": [
+        "Candidates cannot carry forward AS Level marks achieved using option codes HZ & KZ to complete an A Level. This is because the AS Level components in these options",
+        "come from different exam series. AS Level marks can only be carried forward to complete an A Level when all the AS Level marks were achieved in the same series."
+      ]
+    },
+    {
+      "syllabusCode": "9479",
+      "syllabusTitle": "Art & Design",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "A",
+          "componentCodes": [
+            "01",
+            "02",
+            "03"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "B",
+          "componentCodes": [
+            "03",
+            "66"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "C",
+          "componentCodes": [
+            "03",
+            "67"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "D",
+          "componentCodes": [
+            "01",
+            "02",
+            "03",
+            "66",
+            "67"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "H",
+          "componentCodes": [
+            "02",
+            "81",
+            "91"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "K",
+          "componentCodes": [
+            "02",
+            "03",
+            "81",
+            "91"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "S",
+          "componentCodes": [
+            "01",
+            "02"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Coursework",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "02": {
+          "title": "Externally Set Assignment",
+          "duration": "15h",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "03": {
+          "title": "Personal Investigation",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "66": {
+          "title": "June AS Mark (01, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "67": {
+          "title": "November AS Mark (01, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "81": {
+          "title": "June Coursework Mark (01) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "91": {
+          "title": "November Coursework Mark (01) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        }
+      },
+      "notes": [
+        "Candidates cannot carry forward AS Level marks achieved using option codes H & K to complete an A Level. This is because the AS Level components in these options",
+        "come from different exam series. AS Level marks can only be `"
+      ]
+    },
+    {
+      "syllabusCode": "9481",
+      "syllabusTitle": "Digital Media & Design",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "A",
+          "componentCodes": [
+            "01",
+            "02",
+            "03"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "B",
+          "componentCodes": [
+            "03",
+            "66"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "C",
+          "componentCodes": [
+            "03",
+            "67"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "D",
+          "componentCodes": [
+            "01",
+            "02",
+            "03",
+            "66",
+            "67"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "H",
+          "componentCodes": [
+            "02",
+            "81",
+            "91"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "K",
+          "componentCodes": [
+            "02",
+            "03",
+            "81",
+            "91"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "S",
+          "componentCodes": [
+            "01",
+            "02"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Portfolio",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "02": {
+          "title": "Externally Set Assignment",
+          "duration": "10h",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "03": {
+          "title": "Personal Investigation",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "66": {
+          "title": "June AS Mark (01, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "67": {
+          "title": "November AS Mark (01, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "81": {
+          "title": "June Portfolio Mark (01) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "91": {
+          "title": "November Portfolio Mark (01) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        }
+      },
+      "notes": [
+        "Candidates cannot carry forward AS Level marks achieved using option codes H & K to complete an A Level. This is because the AS Level components in these options",
+        "come from different exam series. AS Level marks can only be carried forward to complete an A Level when all the AS Level marks were achieved in the same series."
+      ]
+    },
+    {
+      "syllabusCode": "9482",
+      "syllabusTitle": "Drama",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "03",
+            "04"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "03",
+            "04",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "03",
+            "04",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "03",
+            "04",
+            "89",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HZ",
+          "componentCodes": [
+            "13",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "KZ",
+          "componentCodes": [
+            "13",
+            "03",
+            "04",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Open-Book Written Examination 13",
+          "duration": "2h",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "02": {
+          "title": "Practical Drama",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "03": {
+          "title": "Theatre-Making & Performing",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "04": {
+          "title": "Theatre In Context",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "82": {
+          "title": "June Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "92": {
+          "title": "November Coursework Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "99": {
+          "title": "November AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": [
+        "Candidates cannot carry forward AS Level marks achieved using option codes HZ & KZ to complete an A Level. This is because the AS Level components in these options",
+        "come from different exam series. AS Level marks can only be carried forward to complete an A Level when all the AS Level marks were achieved in the same series."
+      ]
+    },
+    {
+      "syllabusCode": "9483",
+      "syllabusTitle": "Music",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "03",
+            "04"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "03",
+            "05"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "04",
+            "05"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "03",
+            "04",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "EZ",
+          "componentCodes": [
+            "03",
+            "05",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FZ",
+          "componentCodes": [
+            "04",
+            "05",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HZ",
+          "componentCodes": [
+            "03",
+            "04",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "JZ",
+          "componentCodes": [
+            "03",
+            "05",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "KZ",
+          "componentCodes": [
+            "04",
+            "05",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "LZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "03",
+            "04",
+            "89",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "MZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "03",
+            "05",
+            "89",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "NZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "04",
+            "05",
+            "89",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "PZ",
+          "componentCodes": [
+            "13",
+            "03",
+            "04",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "QZ",
+          "componentCodes": [
+            "13",
+            "03",
+            "05",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "RZ",
+          "componentCodes": [
+            "13",
+            "04",
+            "05",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SC",
+          "componentCodes": [
+            "13",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Listening 13",
+          "duration": "2h",
+          "weighting": "AS 60% / A Level 30%"
+        },
+        "02": {
+          "title": "Practical Music",
+          "duration": "-",
+          "weighting": "AS 40% / A Level 20%"
+        },
+        "03": {
+          "title": "Extended Performance",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "04": {
+          "title": "Extended Composition",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "05": {
+          "title": "Investigating Music",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "82": {
+          "title": "June Practical Music Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 40% / A Level 20%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "92": {
+          "title": "November Practical Music Mark (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 40% / A Level 20%"
+        },
+        "99": {
+          "title": "November AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": [
+        "Candidates cannot carry forward AS Level marks achieved using option codes PZ, QZ, RZ & SC to complete an A Level. This is because the AS Level components in these options",
+        "come from different exam series. AS Level marks can only be carried forward to complete an A Level when all the AS Level marks were achieved in the same series."
+      ]
+    },
+    {
+      "syllabusCode": "9489",
+      "syllabusTitle": "History",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CU",
+          "componentCodes": [
+            "33",
+            "43",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FU",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43",
+            "89",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Historical Sources 13",
+          "duration": "1h15m",
+          "weighting": "AS 40% / A Level 20%"
+        },
+        "23": {
+          "title": "Outline Study 23",
+          "duration": "1h45m",
+          "weighting": "AS 60% / A Level 30%"
+        },
+        "33": {
+          "title": "Historical Interpretations 33",
+          "duration": "1h15m",
+          "weighting": "A Level 20%"
+        },
+        "43": {
+          "title": "Depth Study 43",
+          "duration": "1h45m",
+          "weighting": "A Level 30%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "98": {
+          "title": "November AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9607",
+      "syllabusTitle": "Media Studies",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "01",
+            "22",
+            "03",
+            "42"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "03",
+            "42",
+            "88"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "03",
+            "42",
+            "67"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DY",
+          "componentCodes": [
+            "01",
+            "22",
+            "03",
+            "42",
+            "67",
+            "88"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HY",
+          "componentCodes": [
+            "22",
+            "81",
+            "91"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "KY",
+          "componentCodes": [
+            "22",
+            "03",
+            "42",
+            "81",
+            "91"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "LY",
+          "componentCodes": [
+            "22",
+            "42",
+            "81",
+            "83",
+            "91",
+            "93"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SY",
+          "componentCodes": [
+            "01",
+            "22"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Foundation Portfolio",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "22": {
+          "title": "Media Texts & Contexts 22",
+          "duration": "2h",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "03": {
+          "title": "Advanced Portfolio",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "42": {
+          "title": "Critical Perspectives 42",
+          "duration": "2h",
+          "weighting": "A Level 25%"
+        },
+        "67": {
+          "title": "November AS Mark (01, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "81": {
+          "title": "June Foundation Portfolio Mark (01) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "83": {
+          "title": "June Advanced Portfolio Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "88": {
+          "title": "June AS Mark (01, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "91": {
+          "title": "November Foundation Portfolio Mark (01) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "93": {
+          "title": "November Advanced Portfolio Mark (03) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        }
+      },
+      "notes": [
+        "Candidates cannot carry forward AS Level marks achieved using option codes HY, KY & LY to complete an A Level. This is because the AS Level components in these options",
+        "come from different exam series. AS Level marks can only be carried forward to complete an A Level when all the AS Level marks were achieved in the same series."
+      ]
+    },
+    {
+      "syllabusCode": "9609",
+      "syllabusTitle": "Business",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CU",
+          "componentCodes": [
+            "33",
+            "43",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FU",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43",
+            "89",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Business Concepts 1 Paper 13",
+          "duration": "1h15m",
+          "weighting": "AS 40% / A Level 20%"
+        },
+        "23": {
+          "title": "Business Concepts 2 Paper 23",
+          "duration": "1h30m",
+          "weighting": "AS 60% / A Level 30%"
+        },
+        "33": {
+          "title": "Business Decision-Making Paper 33",
+          "duration": "1h45m",
+          "weighting": "A Level 30%"
+        },
+        "43": {
+          "title": "Business Strategy Paper 43",
+          "duration": "1h15m",
+          "weighting": "A Level 20%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "98": {
+          "title": "November AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9618",
+      "syllabusTitle": "Computer Science",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [
+        "9626"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CU",
+          "componentCodes": [
+            "33",
+            "43",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FU",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43",
+            "89",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Theory Fundamentals 13",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "23": {
+          "title": "Fundamental Problem Solving & Programming Skills 23",
+          "duration": "2h",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "33": {
+          "title": "Advanced Theory 33",
+          "duration": "1h30m",
+          "weighting": "A Level 25%"
+        },
+        "43": {
+          "title": "Practical 43",
+          "duration": "2h30m",
+          "weighting": "A Level 25%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "98": {
+          "title": "November AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 9626."
+      ]
+    },
+    {
+      "syllabusCode": "9626",
+      "syllabusTitle": "Information Technology",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [
+        "9618"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "33",
+            "04"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "04",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "33",
+            "04",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "33",
+            "04",
+            "89",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Theory 13",
+          "duration": "1h45m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "02": {
+          "title": "Practical",
+          "duration": "2h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "33": {
+          "title": "Advanced Theory 33",
+          "duration": "1h45m",
+          "weighting": "A Level 25%"
+        },
+        "04": {
+          "title": "Advanced Practical",
+          "duration": "2h30m",
+          "weighting": "A Level 25%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "99": {
+          "title": "November AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 9618."
+      ]
+    },
+    {
+      "syllabusCode": "9693",
+      "syllabusTitle": "Marine Science",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43",
+            "89",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "AS Level Theory Paper 13",
+          "duration": "1h45m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "23": {
+          "title": "AS Level Data-Handling & Investigative Skills 23",
+          "duration": "1h45m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "33": {
+          "title": "A Level Theory Paper 33",
+          "duration": "1h45m",
+          "weighting": "A Level 25%"
+        },
+        "43": {
+          "title": "A Level Data-Handling & Investigative Skills 43",
+          "duration": "1h45m",
+          "weighting": "A Level 25%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "99": {
+          "title": "November AS Mark (13,23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9694",
+      "syllabusTitle": "Thinking Skills",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43",
+            "89",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Problem Solving 13",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "23": {
+          "title": "Critical Thinking 23",
+          "duration": "1h45m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "33": {
+          "title": "Problem Analysis & Solution 33",
+          "duration": "2h",
+          "weighting": "A Level 25%"
+        },
+        "43": {
+          "title": "Applied Reasoning 43",
+          "duration": "1h45m",
+          "weighting": "A Level 25%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "99": {
+          "title": "November AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9695",
+      "syllabusTitle": "Literature in English",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [
+        "8695"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "32",
+            "42",
+            "88"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CR",
+          "componentCodes": [
+            "32",
+            "42",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FR",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42",
+            "88",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Drama & Poetry 12",
+          "duration": "2h",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "22": {
+          "title": "Prose & Unseen 22",
+          "duration": "2h",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "32": {
+          "title": "Shakespeare & Drama 32",
+          "duration": "2h",
+          "weighting": "A Level 25%"
+        },
+        "42": {
+          "title": "Pre- & Post-1900 Poetry & Prose 42",
+          "duration": "2h",
+          "weighting": "A Level 25%"
+        },
+        "88": {
+          "title": "June AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "99": {
+          "title": "November AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 8695."
+      ]
+    },
+    {
+      "syllabusCode": "9696",
+      "syllabusTitle": "Geography",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "32",
+            "42",
+            "88"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CR",
+          "componentCodes": [
+            "32",
+            "42",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FR",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42",
+            "88",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Physical Geography 12",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "22": {
+          "title": "Human Geography 22",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "32": {
+          "title": "Global Environments 32",
+          "duration": "1h30m",
+          "weighting": "A Level 25%"
+        },
+        "42": {
+          "title": "Global Themes 42",
+          "duration": "1h30m",
+          "weighting": "A Level 25%"
+        },
+        "88": {
+          "title": "June AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "99": {
+          "title": "November AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9699",
+      "syllabusTitle": "Sociology",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CU",
+          "componentCodes": [
+            "33",
+            "43",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FU",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43",
+            "89",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Socialisation, Identity & Methods of Research 13",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "23": {
+          "title": "The Family 23",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "33": {
+          "title": "Education 33",
+          "duration": "1h15m",
+          "weighting": "A Level 21%"
+        },
+        "43": {
+          "title": "Globalisation, Media & Religion 43",
+          "duration": "1h45m",
+          "weighting": "A Level 29%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "98": {
+          "title": "November AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9700",
+      "syllabusTitle": "Biology",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AC",
+          "componentCodes": [
+            "14",
+            "24",
+            "37",
+            "44",
+            "54"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BC",
+          "componentCodes": [
+            "44",
+            "54",
+            "62",
+            "63"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CC",
+          "componentCodes": [
+            "44",
+            "54",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DC",
+          "componentCodes": [
+            "14",
+            "24",
+            "37",
+            "44",
+            "54",
+            "62",
+            "63",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HC",
+          "componentCodes": [
+            "14",
+            "24",
+            "38",
+            "44",
+            "54"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "IC",
+          "componentCodes": [
+            "14",
+            "24",
+            "38",
+            "44",
+            "54",
+            "62",
+            "63",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "S7",
+          "componentCodes": [
+            "14",
+            "24",
+            "37"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "S8",
+          "componentCodes": [
+            "14",
+            "24",
+            "38"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "14": {
+          "title": "Multiple Choice 14",
+          "duration": "1h15m",
+          "weighting": "AS 31% / A Level 15.5%"
+        },
+        "24": {
+          "title": "AS Level Structured Questions 24",
+          "duration": "1h15m",
+          "weighting": "AS 46% / A Level 23%"
+        },
+        "37": {
+          "title": "Advanced Practical Skills 37",
+          "duration": "2h",
+          "weighting": "AS 23% / A Level 11.5%"
+        },
+        "38": {
+          "title": "Advanced Practical Skills 38",
+          "duration": "2h",
+          "weighting": "AS 23% / A Level 11.5%"
+        },
+        "44": {
+          "title": "A Level Structured Questions 44",
+          "duration": "2h",
+          "weighting": "A Level 38.5%"
+        },
+        "54": {
+          "title": "Planning, Analysis & Evaluation 54",
+          "duration": "1h15m",
+          "weighting": "A Level 11.5%"
+        },
+        "62": {
+          "title": "June AS Mark (14, 24, 37) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "63": {
+          "title": "June AS Mark (14, 24, 38) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "72": {
+          "title": "November AS Mark (14, 24, 37) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "73": {
+          "title": "November AS Mark (14, 24, 38) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9701",
+      "syllabusTitle": "Chemistry",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AC",
+          "componentCodes": [
+            "14",
+            "24",
+            "37",
+            "44",
+            "54"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BC",
+          "componentCodes": [
+            "44",
+            "54",
+            "62",
+            "63"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CC",
+          "componentCodes": [
+            "44",
+            "54",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DC",
+          "componentCodes": [
+            "14",
+            "24",
+            "37",
+            "44",
+            "54",
+            "62",
+            "63",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HC",
+          "componentCodes": [
+            "14",
+            "24",
+            "38",
+            "44",
+            "54"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "IC",
+          "componentCodes": [
+            "14",
+            "24",
+            "38",
+            "44",
+            "54",
+            "62",
+            "63",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "S7",
+          "componentCodes": [
+            "14",
+            "24",
+            "37"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "S8",
+          "componentCodes": [
+            "14",
+            "24",
+            "38"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "14": {
+          "title": "Multiple Choice 14",
+          "duration": "1h15m",
+          "weighting": "AS 31% / A Level 15.5%"
+        },
+        "24": {
+          "title": "AS Level Structured Questions 24",
+          "duration": "1h15m",
+          "weighting": "AS 46% / A Level 23%"
+        },
+        "37": {
+          "title": "Advanced Practical Skills 37",
+          "duration": "2h",
+          "weighting": "AS 23% / A Level 11.5%"
+        },
+        "38": {
+          "title": "Advanced Practical Skills 38",
+          "duration": "2h",
+          "weighting": "AS 23% / A Level 11.5%"
+        },
+        "44": {
+          "title": "A Level Structured Questions 44",
+          "duration": "2h",
+          "weighting": "A Level 38.5%"
+        },
+        "54": {
+          "title": "Planning, Analysis & Evaluation 54",
+          "duration": "1h15m",
+          "weighting": "A Level 11.5%"
+        },
+        "62": {
+          "title": "June AS Mark (14, 24, 37) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "63": {
+          "title": "June AS Mark (14, 24, 38) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "72": {
+          "title": "November AS Mark (14, 24, 37) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "73": {
+          "title": "November AS Mark (14, 24, 38) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9702",
+      "syllabusTitle": "Physics",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AC",
+          "componentCodes": [
+            "14",
+            "24",
+            "37",
+            "44",
+            "54"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BC",
+          "componentCodes": [
+            "44",
+            "54",
+            "62",
+            "63"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CC",
+          "componentCodes": [
+            "44",
+            "54",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DC",
+          "componentCodes": [
+            "14",
+            "24",
+            "37",
+            "44",
+            "54",
+            "62",
+            "63",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HC",
+          "componentCodes": [
+            "14",
+            "24",
+            "38",
+            "44",
+            "54"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "IC",
+          "componentCodes": [
+            "14",
+            "24",
+            "38",
+            "44",
+            "54",
+            "62",
+            "63",
+            "72",
+            "73"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SA",
+          "componentCodes": [
+            "14",
+            "24",
+            "37"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "SB",
+          "componentCodes": [
+            "14",
+            "24",
+            "38"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "14": {
+          "title": "Multiple Choice 14",
+          "duration": "1h15m",
+          "weighting": "AS 31% / A Level 15.5%"
+        },
+        "24": {
+          "title": "AS Level Structured Questions 24",
+          "duration": "1h15m",
+          "weighting": "AS 46% / A Level 23%"
+        },
+        "37": {
+          "title": "Advanced Practical Skills 37",
+          "duration": "2h",
+          "weighting": "AS 23% / A Level 11.5%"
+        },
+        "38": {
+          "title": "Advanced Practical Skills 38",
+          "duration": "2h",
+          "weighting": "AS 23% / A Level 11.5%"
+        },
+        "44": {
+          "title": "A Level Structured Questions 44",
+          "duration": "2h",
+          "weighting": "A Level 38.5%"
+        },
+        "54": {
+          "title": "Planning, Analysis & Evaluation 54",
+          "duration": "1h15m",
+          "weighting": "A Level 11.5%"
+        },
+        "62": {
+          "title": "June AS Mark (14, 24, 37) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "63": {
+          "title": "June AS Mark (14, 24, 38) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "72": {
+          "title": "November AS Mark (14, 24, 37) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "73": {
+          "title": "November AS Mark (14, 24, 38) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9705",
+      "syllabusTitle": "Design & Technology",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "33",
+            "04"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "04",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CZ",
+          "componentCodes": [
+            "33",
+            "04",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DZ",
+          "componentCodes": [
+            "13",
+            "02",
+            "33",
+            "04",
+            "89",
+            "99"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HZ",
+          "componentCodes": [
+            "13",
+            "33",
+            "04",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "IZ",
+          "componentCodes": [
+            "13",
+            "33",
+            "82",
+            "84",
+            "92",
+            "94"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "02"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "TZ",
+          "componentCodes": [
+            "13",
+            "82",
+            "92"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "AS Level Written Paper 13",
+          "duration": "2h15m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "02": {
+          "title": "Product Analysis & Improvement Project 02",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "33": {
+          "title": "A Level Written Paper 33",
+          "duration": "2h30m",
+          "weighting": "A Level 25%"
+        },
+        "04": {
+          "title": "Design, Realisation, Manufacture Project 04",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "82": {
+          "title": "June AS Project (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "84": {
+          "title": "June AL Project (04) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "92": {
+          "title": "November AS Project (02) Carried Forward",
+          "duration": "-",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "94": {
+          "title": "November AL Project (04) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 25%"
+        },
+        "99": {
+          "title": "November AS Mark (13, 02) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": [
+        "Candidates cannot carry forward AS Level marks achieved using option codes HZ, IZ & TZ to complete an A Level. This is because the AS Level components in these options",
+        "come from different exam series. AS Level marks can only be carried forward to complete an A Level when all the AS Level marks were achieved in the same series."
+      ]
+    },
+    {
+      "syllabusCode": "9706",
+      "syllabusTitle": "Accounting",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BZ",
+          "componentCodes": [
+            "33",
+            "43",
+            "89"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CU",
+          "componentCodes": [
+            "33",
+            "43",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "FU",
+          "componentCodes": [
+            "13",
+            "23",
+            "33",
+            "43",
+            "89",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SZ",
+          "componentCodes": [
+            "13",
+            "23"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "AS Level Multiple Choice 13",
+          "duration": "1h",
+          "weighting": "AS 28% / A Level 14%"
+        },
+        "23": {
+          "title": "AS Level Fundamentals of Accounting 23",
+          "duration": "1h45m",
+          "weighting": "AS 72% / A Level 36%"
+        },
+        "33": {
+          "title": "A Level Financial Accounting 33",
+          "duration": "1h30m",
+          "weighting": "A Level 30%"
+        },
+        "43": {
+          "title": "A Level Cost & Management Accounting 43",
+          "duration": "1h",
+          "weighting": "A Level 20%"
+        },
+        "89": {
+          "title": "June AS Mark (13, 23) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "98": {
+          "title": "November AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9708",
+      "syllabusTitle": "Economics",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AC",
+          "componentCodes": [
+            "14",
+            "24",
+            "34",
+            "44"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BC",
+          "componentCodes": [
+            "34",
+            "44",
+            "84"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CC",
+          "componentCodes": [
+            "34",
+            "44",
+            "94"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DC",
+          "componentCodes": [
+            "14",
+            "24",
+            "34",
+            "44",
+            "84",
+            "94"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SC",
+          "componentCodes": [
+            "14",
+            "24"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "14": {
+          "title": "AS Level Multiple Choice 14",
+          "duration": "1h",
+          "weighting": "AS 33% / A Level 17%"
+        },
+        "24": {
+          "title": "AS Level Data Response & Essays 24",
+          "duration": "2h",
+          "weighting": "AS 67% / A Level 33%"
+        },
+        "34": {
+          "title": "A Level Multiple Choice 34",
+          "duration": "1h15m",
+          "weighting": "A Level 17%"
+        },
+        "44": {
+          "title": "A Level Data Response & Essays 44",
+          "duration": "2h",
+          "weighting": "A Level 33%"
+        },
+        "84": {
+          "title": "June AS Mark (14, 24) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "94": {
+          "title": "November AS Mark (14, 24) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9709",
+      "syllabusTitle": "Mathematics",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AC",
+          "componentCodes": [
+            "15",
+            "35",
+            "45",
+            "55"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CC",
+          "componentCodes": [
+            "15",
+            "35",
+            "55",
+            "65"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DC",
+          "componentCodes": [
+            "35",
+            "55",
+            "82"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "EC",
+          "componentCodes": [
+            "35",
+            "45",
+            "83"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "GC",
+          "componentCodes": [
+            "35",
+            "65",
+            "83"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "HC",
+          "componentCodes": [
+            "35",
+            "55",
+            "92"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "IC",
+          "componentCodes": [
+            "35",
+            "45",
+            "93"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "KC",
+          "componentCodes": [
+            "35",
+            "65",
+            "93"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "LC",
+          "componentCodes": [
+            "15",
+            "35",
+            "45",
+            "55",
+            "82",
+            "83",
+            "92",
+            "93"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "NC",
+          "componentCodes": [
+            "15",
+            "35",
+            "55",
+            "65",
+            "83",
+            "93"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SA",
+          "componentCodes": [
+            "15",
+            "25"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "SB",
+          "componentCodes": [
+            "15",
+            "45"
+          ],
+          "asLevelOnly": true
+        },
+        {
+          "optionCode": "SC",
+          "componentCodes": [
+            "15",
+            "55"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "15": {
+          "title": "Pure Mathematics 1 (15)",
+          "duration": "1h50m",
+          "weighting": "AS 60% / A Level 30%"
+        },
+        "25": {
+          "title": "Pure Mathematics 2 (25)",
+          "duration": "1h15m",
+          "weighting": "AS 40%"
+        },
+        "35": {
+          "title": "Pure Mathematics 3 (35)",
+          "duration": "1h50m",
+          "weighting": "A Level 30%"
+        },
+        "45": {
+          "title": "Mechanics (45)",
+          "duration": "1h15m",
+          "weighting": "AS 40% / A Level 20%"
+        },
+        "55": {
+          "title": "Probability & Statistics 1 (55)",
+          "duration": "1h15m",
+          "weighting": "AS 40% / A Level 20%"
+        },
+        "65": {
+          "title": "Probability & Statistics 2 (65)",
+          "duration": "1h15m",
+          "weighting": "A Level 20%"
+        },
+        "82": {
+          "title": "June Mechanics AS Mark (15, 45) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "83": {
+          "title": "June Statistics AS Mark (15, 55) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "92": {
+          "title": "November Mechanics AS Mark (15, 45) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "93": {
+          "title": "November Statistics AS Mark (15, 55) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    },
+    {
+      "syllabusCode": "9718",
+      "syllabusTitle": "Portuguese",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "8684"
+      ],
+      "options": [
+        {
+          "optionCode": "",
+          "componentCodes": [
+            "01",
+            "02",
+            "03",
+            "04"
+          ],
+          "asLevelOnly": false,
+          "optionCodeBlank": true
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Speaking",
+          "duration": "20m",
+          "weighting": "A Level 20%"
+        },
+        "02": {
+          "title": "Reading & Writing",
+          "duration": "1h45m",
+          "weighting": "A Level 35%"
+        },
+        "03": {
+          "title": "Essay",
+          "duration": "1h30m",
+          "weighting": "A Level 15%"
+        },
+        "04": {
+          "title": "Texts",
+          "duration": "2h30m",
+          "weighting": "A Level 30%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an A Level.",
+        "Candidates may not sit this syllabus in the same series as 8684."
+      ]
+    },
+    {
+      "syllabusCode": "9844",
+      "syllabusTitle": "Spanish Language & Literature",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "8022"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Reading (Multiple Choice) 13",
+          "duration": "1h30m",
+          "weighting": "A Level c.33%"
+        },
+        "23": {
+          "title": "Writing 23",
+          "duration": "2h",
+          "weighting": "A Level c.33%"
+        },
+        "33": {
+          "title": "Literature 33",
+          "duration": "2h",
+          "weighting": "A Level c.33%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an A Level.",
+        "Candidates may not sit this syllabus in the same series as 8022."
+      ]
+    },
+    {
+      "syllabusCode": "9868",
+      "syllabusTitle": "Chinese Language & Literature",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "8238"
+      ],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Reading (Multiple Choice) 12",
+          "duration": "1h30m",
+          "weighting": "A Level c.33%"
+        },
+        "22": {
+          "title": "Writing 22",
+          "duration": "2h",
+          "weighting": "A Level c.33%"
+        },
+        "32": {
+          "title": "Literature 32",
+          "duration": "2h",
+          "weighting": "A Level c.33%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an A Level.",
+        "Candidates may not sit this syllabus in the same series as 8238."
+      ]
+    },
+    {
+      "syllabusCode": "9897",
+      "syllabusTitle": "German Language & Literature",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "8027"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Reading (Multiple Choice) 13",
+          "duration": "1h30m",
+          "weighting": "A Level c.33%"
+        },
+        "23": {
+          "title": "Writing 23",
+          "duration": "2h",
+          "weighting": "A Level c.33%"
+        },
+        "33": {
+          "title": "Literature 33",
+          "duration": "2h",
+          "weighting": "A Level c.33%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an A Level.",
+        "Candidates may not sit this syllabus in the same series as 8027."
+      ]
+    },
+    {
+      "syllabusCode": "9898",
+      "syllabusTitle": "French Language & Literature",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "8028"
+      ],
+      "options": [
+        {
+          "optionCode": "AZ",
+          "componentCodes": [
+            "13",
+            "23",
+            "33"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "13": {
+          "title": "Reading (Multiple Choice) 13",
+          "duration": "1h30m",
+          "weighting": "A Level c.33%"
+        },
+        "23": {
+          "title": "Writing 23",
+          "duration": "2h",
+          "weighting": "A Level c.33%"
+        },
+        "33": {
+          "title": "Literature 33",
+          "duration": "2h",
+          "weighting": "A Level c.33%"
+        }
+      },
+      "notes": [
+        "This syllabus is only available as an A Level.",
+        "Candidates may not sit this syllabus in the same series as 8028."
+      ]
+    },
+    {
+      "syllabusCode": "9980",
+      "syllabusTitle": "Cambridge International Project",
+      "stagedAssessment": false,
+      "disallowedSyllabusCodes": [
+        "9239"
+      ],
+      "options": [
+        {
+          "optionCode": "A",
+          "componentCodes": [
+            "01"
+          ],
+          "asLevelOnly": false
+        }
+      ],
+      "components": {
+        "01": {
+          "title": "Project",
+          "duration": "-",
+          "weighting": "100%"
+        }
+      },
+      "notes": [
+        "Candidates may not sit this syllabus in the same series as 9239."
+      ]
+    },
+    {
+      "syllabusCode": "9990",
+      "syllabusTitle": "Psychology",
+      "stagedAssessment": true,
+      "disallowedSyllabusCodes": [],
+      "options": [
+        {
+          "optionCode": "AY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "BY",
+          "componentCodes": [
+            "32",
+            "42",
+            "88"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "CY",
+          "componentCodes": [
+            "32",
+            "42",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "DY",
+          "componentCodes": [
+            "12",
+            "22",
+            "32",
+            "42",
+            "88",
+            "98"
+          ],
+          "asLevelOnly": false
+        },
+        {
+          "optionCode": "SY",
+          "componentCodes": [
+            "12",
+            "22"
+          ],
+          "asLevelOnly": true
+        }
+      ],
+      "components": {
+        "12": {
+          "title": "Approaches, Issues & Debates 12",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "22": {
+          "title": "Research Methods 22",
+          "duration": "1h30m",
+          "weighting": "AS 50% / A Level 25%"
+        },
+        "32": {
+          "title": "Specialist Options: Approaches, Issues & Debates 32",
+          "duration": "1h30m",
+          "weighting": "A Level 25%"
+        },
+        "42": {
+          "title": "Specialist Options: Application & Research Methods 42",
+          "duration": "1h30m",
+          "weighting": "A Level 25%"
+        },
+        "88": {
+          "title": "June AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        },
+        "98": {
+          "title": "November AS Mark (12, 22) Carried Forward",
+          "duration": "-",
+          "weighting": "A Level 50%"
+        }
+      },
+      "notes": []
+    }
+  ]
+}

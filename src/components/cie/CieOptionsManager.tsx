@@ -333,8 +333,9 @@ export function CieOptionsManager() {
         <h2 className="text-base font-semibold text-slate-900">Import official option data</h2>
         <p className="text-sm text-slate-600">
           Paste JSON or CSV with syllabus, option, component code, official title, duration, and
-          weighting. Classification uses those titles. A May 2027 series needs that series official
-          guide; November 2026 China data is not treated as the May 2027 catalogue.
+          weighting. Classification uses those titles. A May 2027 series uses the June 2027 China
+          Guide catalogue. Importing that official series file also deactivates option codes that
+          are not in the guide. November 2026 China data is not treated as the May 2027 catalogue.
         </p>
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="block text-sm">

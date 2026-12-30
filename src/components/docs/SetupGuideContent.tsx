@@ -92,8 +92,10 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
             </Step>
             <Step n={3} title="CIE syllabus options" href={shared("/cie-options")}>
               Cambridge only: for each series, maintain the Direct option catalogue (syllabus + option
-              code + component list). Mark carry-forward and other assessment components on each
-              option. Required before students can register by option.
+              code + component list). Import the official June 2027 China Guide for a May 2027
+              series so titles and option codes match that sitting, and old option codes from
+              another series are deactivated. Mark carry-forward and other assessment components on
+              each option. Required before students can register by option.
             </Step>
           </ol>
         </Card>

@@ -9,9 +9,20 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.4";
+export const CURRENT_VERSION = "1.8.5";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.5",
+    releaseDate: "2026-12-30",
+    summary:
+      "Cambridge May 2027 option catalogues can be repaired from the official June 2027 China Guide, including titles and current option codes.",
+    changes: [
+      "The official June 2027 China Zone 5 option and component catalogue is available for import into a Cambridge series",
+      "Importing that official catalogue writes component titles, updates option combinations, and deactivates option codes that are not in the guide",
+      "CIE Options import describes that a May 2027 series uses the June 2027 China catalogue",
+    ],
+  },
   {
     version: "1.8.4",
     releaseDate: "2026-12-30",

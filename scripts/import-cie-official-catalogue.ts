@@ -4,11 +4,12 @@
  * Dry-run by default. Does not treat November 2026 China JSON as a May 2027 catalogue.
  *
  * Local:
- *   npx tsx scripts/import-cie-official-catalogue.ts --series-id=<id> --file=./catalogue.json
- *   npx tsx scripts/import-cie-official-catalogue.ts --series-id=<id> --file=./catalogue.csv --apply
+ *   npx tsx scripts/import-cie-official-catalogue.ts --series-id=<id> --file=./src/lib/cie/data/june-2027-china-options.json
+ *   npx tsx scripts/import-cie-official-catalogue.ts --series-id=<id> --file=./src/lib/cie/data/june-2027-china-options.json --apply
  *
  * Production:
- *   docker compose exec app npx tsx scripts/import-cie-official-catalogue.ts --series-id=<id> --file=/tmp/catalogue.json --apply
+ *   docker compose exec app npx tsx scripts/import-cie-official-catalogue.ts --series-id=<id> --file=/tmp/june-2027-china-options.json
+ *   docker compose exec app npx tsx scripts/import-cie-official-catalogue.ts --series-id=<id> --file=/tmp/june-2027-china-options.json --apply
  *
  * Options:
  *   --apply
@@ -24,6 +25,7 @@ import {
   importOfficialCieCatalogue,
   parseOfficialCatalogueCsv,
   parseOfficialCatalogueJson,
+  previewOfficialCieCatalogue,
 } from "@/lib/cie/official-catalogue";
 import { disconnectPrismaClient, exitAfterPrismaScript, prisma } from "@/lib/prisma";
 
@@ -76,7 +78,13 @@ async function main() {
     console.log("This import is not the official catalogue for the target series and will stay NEEDS_REVIEW.");
   }
   if (!args.apply) {
-    console.log("Dry-run only. Re-run with --apply to write titles and classify options.");
+    const preview = await previewOfficialCieCatalogue({
+      examSeriesId: series.id,
+      payload,
+      sourceKind: args.sourceKind,
+    });
+    console.log(JSON.stringify(preview, null, 2));
+    console.log("Dry-run only. Re-run with --apply to write titles, classify options, and deactivate stale option codes.");
     return;
   }
 

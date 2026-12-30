@@ -59,11 +59,14 @@ export async function importOfficialCieCatalogue(params: {
 
   let componentsUpserted = 0;
   let optionsUpserted = 0;
+  let optionsDeactivated = 0;
+  const deactivateStale = sourceKind === "OFFICIAL_SERIES";
 
   for (const syllabus of params.payload.syllabuses) {
     const syllabusCode = syllabus.syllabusCode.trim().toUpperCase();
     if (!syllabusCode) continue;
     const components = componentList(syllabus.components);
+    const officialOptionCodes: string[] = [];
 
     for (const component of components) {
       const classified = classifyOfficialComponent(component);
@@ -114,6 +117,7 @@ export async function importOfficialCieCatalogue(params: {
       const optionCode = option.optionCode.trim().toUpperCase();
       const componentCodes = sortComponentCodes(option.componentCodes);
       if (!optionCode || componentCodes.length === 0) continue;
+      officialOptionCodes.push(optionCode);
       await prisma.cieSyllabusOption.upsert({
         where: {
           examSeriesId_syllabusCode_optionCode: {
@@ -139,9 +143,26 @@ export async function importOfficialCieCatalogue(params: {
           syllabusTitle: syllabus.syllabusTitle?.trim() || null,
           componentCodes,
           asLevelOnly: Boolean(option.asLevelOnly),
+          disallowedSyllabusCodes: (syllabus.disallowedSyllabusCodes ?? []).map((code) =>
+            code.trim().toUpperCase(),
+          ),
+          active: true,
         },
       });
       optionsUpserted += 1;
+    }
+
+    if (deactivateStale && officialOptionCodes.length > 0) {
+      const stale = await prisma.cieSyllabusOption.updateMany({
+        where: {
+          examSeriesId: params.examSeriesId,
+          syllabusCode,
+          optionCode: { notIn: officialOptionCodes },
+          active: true,
+        },
+        data: { active: false },
+      });
+      optionsDeactivated += stale.count;
     }
   }
 
@@ -153,7 +174,111 @@ export async function importOfficialCieCatalogue(params: {
     forceReview: fallbackNeedsReview,
   });
 
-  return { componentsUpserted, optionsUpserted, classified };
+  return { componentsUpserted, optionsUpserted, optionsDeactivated, classified };
+}
+
+export async function previewOfficialCieCatalogue(params: {
+  examSeriesId: string;
+  payload: OfficialCataloguePayload;
+  sourceKind?: CieOfficialDataSourceKind | string | null;
+}) {
+  const sourceKind = asSourceKind(params.sourceKind ?? params.payload.sourceKind ?? null);
+  const deactivateStale = sourceKind === "OFFICIAL_SERIES";
+  const existingOptions = await prisma.cieSyllabusOption.findMany({
+    where: { examSeriesId: params.examSeriesId },
+    select: {
+      syllabusCode: true,
+      optionCode: true,
+      componentCodes: true,
+      active: true,
+      asLevelOnly: true,
+    },
+  });
+  const existingComponents = await prisma.cieSyllabusComponent.findMany({
+    where: { examSeriesId: params.examSeriesId },
+    select: {
+      syllabusCode: true,
+      componentCode: true,
+      officialTitle: true,
+    },
+  });
+
+  const optionsBySyllabus = new Map<string, typeof existingOptions>();
+  for (const row of existingOptions) {
+    const key = row.syllabusCode.trim().toUpperCase();
+    const list = optionsBySyllabus.get(key) ?? [];
+    list.push(row);
+    optionsBySyllabus.set(key, list);
+  }
+  const titlesBySyllabus = new Map<string, Map<string, string | null>>();
+  for (const row of existingComponents) {
+    const syllabus = row.syllabusCode.trim().toUpperCase();
+    const lookup = titlesBySyllabus.get(syllabus) ?? new Map<string, string | null>();
+    lookup.set(normalizeComponentCode(row.componentCode), row.officialTitle);
+    titlesBySyllabus.set(syllabus, lookup);
+  }
+
+  const syllabuses = [];
+  for (const syllabus of params.payload.syllabuses) {
+    const syllabusCode = syllabus.syllabusCode.trim().toUpperCase();
+    if (!syllabusCode) continue;
+    const officialOptions = syllabus.options
+      .map((option) => ({
+        optionCode: option.optionCode.trim().toUpperCase(),
+        componentCodes: sortComponentCodes(option.componentCodes),
+        asLevelOnly: Boolean(option.asLevelOnly),
+      }))
+      .filter((option) => option.optionCode && option.componentCodes.length > 0);
+    const officialCodes = officialOptions.map((option) => option.optionCode);
+    const current = optionsBySyllabus.get(syllabusCode) ?? [];
+    const currentByCode = new Map(current.map((row) => [row.optionCode.trim().toUpperCase(), row]));
+    const titles = titlesBySyllabus.get(syllabusCode) ?? new Map<string, string | null>();
+    const components = componentList(syllabus.components);
+
+    syllabuses.push({
+      syllabusCode,
+      syllabusTitle: syllabus.syllabusTitle ?? null,
+      optionsToAdd: officialOptions
+        .filter((option) => !currentByCode.has(option.optionCode))
+        .map((option) => option.optionCode),
+      optionsToUpdate: officialOptions
+        .filter((option) => {
+          const row = currentByCode.get(option.optionCode);
+          if (!row) return false;
+          const currentCodes = sortComponentCodes(parseJsonStringArray(row.componentCodes));
+          return (
+            currentCodes.join(",") !== option.componentCodes.join(",") ||
+            Boolean(row.asLevelOnly) !== option.asLevelOnly ||
+            row.active === false
+          );
+        })
+        .map((option) => option.optionCode),
+      optionsToDeactivate:
+        deactivateStale && officialCodes.length > 0
+          ? current
+              .filter(
+                (row) =>
+                  row.active && !officialCodes.includes(row.optionCode.trim().toUpperCase()),
+              )
+              .map((row) => row.optionCode)
+          : [],
+      missingTitlesNow: components
+        .filter((component) => !titles.get(normalizeComponentCode(component.componentCode)))
+        .map((component) => component.componentCode),
+      skippedBlankOptionCodes: syllabus.options.filter(
+        (option) => !option.optionCode.trim() && option.componentCodes.length > 0,
+      ).length,
+    });
+  }
+
+  return {
+    sourceKind,
+    syllabusCount: syllabuses.length,
+    optionsToAdd: syllabuses.reduce((sum, row) => sum + row.optionsToAdd.length, 0),
+    optionsToUpdate: syllabuses.reduce((sum, row) => sum + row.optionsToUpdate.length, 0),
+    optionsToDeactivate: syllabuses.reduce((sum, row) => sum + row.optionsToDeactivate.length, 0),
+    syllabuses,
+  };
 }
 
 export async function reclassifyCieOptionsForSeries(params: {
