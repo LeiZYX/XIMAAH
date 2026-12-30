@@ -4,6 +4,7 @@ import {
   sortComponentCodes,
 } from "@/lib/cie/option-match";
 import type { CieComponentKind } from "@/lib/cie/component-kind";
+import { classifyOfficialComponentKind } from "@/lib/cie/entry-classification";
 
 export type OfficialComponentRecord = {
   title: string;
@@ -79,14 +80,12 @@ export function classifyOfficialComponent(
   if (!syllabus) return null;
   const code = normalizeComponentCode(componentCode);
   const official = syllabus.components[code];
-  if (official) return official.kind;
-
-  // 9618 Papers 1–4 are timed examinations, including Paper 4 Practical.
-  // Variant digits change by series/zone; carry-forward uses separate mark codes.
-  if (syllabus.syllabusCode === "9618" && /^[1-4][0-9]$/.test(code)) {
-    return "EXAMINATION";
-  }
-  return null;
+  if (!official) return null;
+  const kind = classifyOfficialComponentKind({
+    title: official.title,
+    duration: official.duration,
+  });
+  return kind === "UNKNOWN" ? null : kind;
 }
 
 function uniqueSorted(codes: string[]): string[] {
@@ -154,12 +153,6 @@ export function planOfficialOptionMarks(params: {
   if (unknownComponentCodes.length > 0) {
     reviewReasons.push(
       `No official November 2026 component title for ${syllabusCode}: ${unknownComponentCodes.join(", ")}.`,
-    );
-  }
-
-  if (syllabusCode === "9618" && componentCodes.includes("43")) {
-    reviewReasons.push(
-      "9618 component 43 is Paper 4 Practical, a timed examination paper, not a carry-forward mark.",
     );
   }
 

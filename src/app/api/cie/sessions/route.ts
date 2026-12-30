@@ -43,8 +43,14 @@ export async function GET(request: NextRequest) {
       }));
 
     if (!subject) {
-      return NextResponse.json({ sessions: [] });
+      return NextResponse.json({ sessions: [], papers: [] });
     }
+
+    const papers = await prisma.paper.findMany({
+      where: { subjectId: subject.id },
+      select: { code: true, title: true },
+      orderBy: { code: "asc" },
+    });
 
     const includedSeriesIds = window.includedSeries.map((row) => row.examSeriesId);
     const seriesIds = [...new Set([window.examSeriesId, ...includedSeriesIds])];
@@ -77,6 +83,10 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       subjectId: subject.id,
       syllabusCode,
+      papers: papers.map((paper) => ({
+        paperCode: normalizeComponentCode(paper.code) || paper.code,
+        paperTitle: paper.title,
+      })),
       sessions: visible.map((session) => ({
         id: session.id,
         paperCode: normalizeComponentCode(session.paper.code) || session.paper.code,

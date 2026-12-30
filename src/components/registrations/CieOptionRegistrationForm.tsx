@@ -1,7 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { classifyOptionComponent } from "@/lib/cie/component-kind";
+import {
+  cieComponentKindLabel,
+  classifySyllabusComponent,
+} from "@/lib/cie/component-kind";
+import { optionVisibleToStudents } from "@/lib/cie/entry-classification";
 import { normalizeComponentCode } from "@/lib/cie/option-match";
 
 function matchesSyllabusQuery(label: string, query: string): boolean {
@@ -105,6 +109,16 @@ export type CieOptionRow = {
   carryForwardMinRecords?: number;
   carryForwardMaxRecords?: number;
   subjectId: string | null;
+  derivedRoute?: string;
+  reviewStatus?: string;
+  officialComponentSnapshot?: unknown;
+  allowedPreviousSeries?: string[];
+  components?: Array<{
+    code: string;
+    title: string | null;
+    kind: "EXAMINATION" | "CARRY_FORWARD" | "OTHER" | "UNKNOWN";
+  }>;
+  guide?: { lines: string[]; previousResultsNeeded?: boolean; routeLabel?: string };
 };
 
 type SyllabusSession = {
@@ -114,12 +128,18 @@ type SyllabusSession = {
   date: string;
 };
 
+type SyllabusPaper = {
+  paperCode: string;
+  paperTitle: string;
+};
+
 type ComponentDisplay = {
   key: string;
   code: string;
   title: string;
   date: string | null;
   inCombination: boolean;
+  kindLabel: string;
 };
 
 export type CieOptionRegistrationFormProps = {
@@ -149,6 +169,8 @@ export function CieOptionRegistrationForm({
   const [syllabusCodeState, setSyllabusCode] = useState(initialSyllabusCode ?? "");
   const [optionCodeState, setOptionCode] = useState("");
   const [sessions, setSessions] = useState<SyllabusSession[]>([]);
+  const [papers, setPapers] = useState<SyllabusPaper[]>([]);
+  const [hasPreviousResults, setHasPreviousResults] = useState<"yes" | "no" | "">("");
   const [carrySource, setCarrySource] = useState<"INTERNAL" | "EXTERNAL">("INTERNAL");
   const [externalCentre, setExternalCentre] = useState("");
   const [externalCandidate, setExternalCandidate] = useState("");
@@ -209,6 +231,17 @@ export function CieOptionRegistrationForm({
     [options, syllabusCode],
   );
 
+  const officialTitles = useMemo(() => {
+    const titles = new Map<string, string>();
+    for (const option of optionsForSyllabus) {
+      for (const component of option.components ?? []) {
+        const code = normalizeComponentCode(component.code);
+        if (code && component.title && !titles.has(code)) titles.set(code, component.title);
+      }
+    }
+    return titles;
+  }, [optionsForSyllabus]);
+
   const optionCode = optionsForSyllabus.some((row) => row.optionCode === optionCodeState)
     ? optionCodeState
     : (optionsForSyllabus[0]?.optionCode ?? "");
@@ -220,6 +253,7 @@ export function CieOptionRegistrationForm({
   const loadSessions = useCallback(async () => {
     if (!registrationWindowId || !syllabusCode) {
       setSessions([]);
+      setPapers([]);
       return;
     }
     const subjectId = optionsForSyllabus[0]?.subjectId;
@@ -229,13 +263,19 @@ export function CieOptionRegistrationForm({
     });
     if (subjectId) params.set("subjectId", subjectId);
     const res = await fetch(`/api/cie/sessions?${params.toString()}`);
-    const data = (await res.json()) as { sessions?: SyllabusSession[]; error?: string };
+    const data = (await res.json()) as {
+      sessions?: SyllabusSession[];
+      papers?: SyllabusPaper[];
+      error?: string;
+    };
     if (!res.ok) {
       setSessions([]);
+      setPapers([]);
       reportError(data.error ?? "Failed to load sessions");
       return;
     }
     setSessions(data.sessions ?? []);
+    setPapers(data.papers ?? []);
   }, [optionsForSyllabus, registrationWindowId, reportError, syllabusCode]);
 
   useEffect(() => {
@@ -251,7 +291,17 @@ export function CieOptionRegistrationForm({
         const data = (await res.json()) as {
           schoolReady?: boolean;
           schoolError?: string;
+          error?: string;
         };
+        if (!res.ok) {
+          setSchoolReady(false);
+          setSchoolError(
+            data.schoolError ??
+              data.error ??
+              "Could not load school centre and candidate number.",
+          );
+          return;
+        }
         setSchoolReady(Boolean(data.schoolReady));
         setSchoolError(data.schoolError ?? null);
       })
@@ -265,19 +315,31 @@ export function CieOptionRegistrationForm({
     const selected = new Set(
       (selectedOption?.componentCodes ?? []).map((code) => normalizeComponentCode(code)),
     );
+    const titles = new Map<string, string>();
+    for (const paper of papers) {
+      const code = normalizeComponentCode(paper.paperCode) || paper.paperCode;
+      if (code && paper.paperTitle && !titles.has(code)) titles.set(code, paper.paperTitle);
+    }
     const seen = new Set<string>();
     const rows: ComponentDisplay[] = [];
+
+    const pushRow = (row: Omit<ComponentDisplay, "kindLabel" | "inCombination">) => {
+      rows.push({
+        ...row,
+        inCombination: selected.has(row.code),
+        kindLabel: cieComponentKindLabel(classifySyllabusComponent(row.code, optionsForSyllabus)),
+      });
+    };
 
     for (const session of sessions) {
       const code = normalizeComponentCode(session.paperCode) || session.paperCode;
       if (!code || seen.has(code)) continue;
       seen.add(code);
-      rows.push({
+      pushRow({
         key: session.id,
         code,
-        title: session.paperTitle,
+        title: officialTitles.get(code) || session.paperTitle || titles.get(code) || "",
         date: session.date,
-        inCombination: selected.has(code),
       });
     }
 
@@ -292,20 +354,27 @@ export function CieOptionRegistrationForm({
     for (const code of catalogueCodes) {
       if (seen.has(code)) continue;
       seen.add(code);
-      rows.push({
+      pushRow({
         key: `code-${code}`,
         code,
-        title: "",
+        title: officialTitles.get(code) || titles.get(code) || "",
         date: null,
-        inCombination: selected.has(code),
       });
     }
 
     return rows.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
-  }, [optionsForSyllabus, selectedOption?.componentCodes, sessions]);
+  }, [officialTitles, optionsForSyllabus, papers, selectedOption?.componentCodes, sessions]);
 
   async function submit() {
     if (!registrationWindowId || !syllabusCode || !optionCode) return;
+    if (needsCarryForward && hasPreviousResults !== "yes") {
+      reportError(
+        hasPreviousResults === "no"
+          ? "This option needs previous results. Choose an option that does not carry forward."
+          : "Say whether you have previous results before registering this option.",
+      );
+      return;
+    }
     setSubmitting(true);
     setMessage(null);
     setError(null);
@@ -379,6 +448,7 @@ export function CieOptionRegistrationForm({
         onChange={(value) => {
           setSyllabusCode(value);
           setOptionCode("");
+          setHasPreviousResults("");
         }}
       />
 
@@ -401,7 +471,10 @@ export function CieOptionRegistrationForm({
                   aria-selected={selected}
                   aria-label={`${option.optionCode} (${papers})`}
                   title={papers}
-                  onClick={() => setOptionCode(option.optionCode)}
+                  onClick={() => {
+                    setOptionCode(option.optionCode);
+                    setHasPreviousResults("");
+                  }}
                   className={`rounded-md px-3 py-1.5 text-sm font-medium ${
                     selected
                       ? "bg-indigo-600 text-white"
@@ -418,6 +491,32 @@ export function CieOptionRegistrationForm({
 
       {selectedOption ? (
         <div className="space-y-2">
+          {selectedOption.guide?.lines?.length ? (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
+              <p className="font-medium text-slate-800">
+                {selectedOption.guide.routeLabel ?? "Option guide"}
+              </p>
+              <ul className="mt-1 list-disc space-y-1 pl-5">
+                {selectedOption.guide.lines.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
+              <p className="font-medium text-slate-800">Option guide</p>
+              <p className="mt-1">
+                {needsCarryForward
+                  ? "This option carries forward previous results. Previous results are needed."
+                  : "This option is sat in this series. Previous results are not needed."}
+              </p>
+            </div>
+          )}
+          {!optionVisibleToStudents(selectedOption) ? (
+            <p className="text-sm text-amber-800">
+              The Exams Office must confirm this option before students can register it.
+            </p>
+          ) : null}
           <p className="text-sm text-slate-600">
             Components in {selectedOption.optionCode} are ticked. Other syllabus components are shown
             in grey.
@@ -443,14 +542,7 @@ export function CieOptionRegistrationForm({
                     <span>
                       {component.code}
                       {component.title ? ` — ${component.title}` : ""}
-                      {component.inCombination && selectedOption
-                        ? classifyOptionComponent(component.code, selectedOption) ===
-                          "CARRY_FORWARD"
-                          ? " · Carry forward"
-                          : classifyOptionComponent(component.code, selectedOption) === "OTHER"
-                            ? " · Other assessment"
-                            : " · Examination"
-                        : ""}
+                      {` · ${component.kindLabel}`}
                       {component.date ? (
                         <span className="block text-xs text-slate-500">
                           {new Date(component.date).toLocaleString()}
@@ -467,6 +559,36 @@ export function CieOptionRegistrationForm({
 
       {needsCarryForward ? (
         <div className="space-y-2 rounded-lg border border-slate-200 p-3">
+          <p className="text-sm font-medium text-slate-800">Previous results</p>
+          <p className="text-xs text-slate-600">Do you have previous results?</p>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name="cie-previous-results"
+              checked={hasPreviousResults === "yes"}
+              onChange={() => setHasPreviousResults("yes")}
+            />
+            Yes
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input
+              type="radio"
+              name="cie-previous-results"
+              checked={hasPreviousResults === "no"}
+              onChange={() => setHasPreviousResults("no")}
+            />
+            No
+          </label>
+          {hasPreviousResults === "no" ? (
+            <p className="text-sm text-amber-800">
+              This option needs previous results. Choose an option that does not carry forward.
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {needsCarryForward && hasPreviousResults === "yes" ? (
+        <div className="space-y-2 rounded-lg border border-slate-200 p-3">
           <p className="text-sm font-medium text-slate-800">Carry forward</p>
           <p className="text-xs text-slate-600">
             Carry-forward components: {carryForwardCodes.join(", ")}. Choose this school or enter
@@ -482,7 +604,10 @@ export function CieOptionRegistrationForm({
             This school
           </label>
           {carrySource === "INTERNAL" && !schoolReady ? (
-            <p className="text-sm text-amber-800">{schoolError}</p>
+            <p className="text-sm text-amber-800">
+              {schoolError ??
+                "This school carry forward needs the Cambridge centre number and this student's CIE candidate number. The Exams Office must fill those in. Students do not enter them for This school."}
+            </p>
           ) : null}
           <label className="flex items-center gap-2 text-sm">
             <input
@@ -519,7 +644,13 @@ export function CieOptionRegistrationForm({
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          disabled={submitting || !optionCode || (needsCarryForward && carrySource === "INTERNAL" && !schoolReady)}
+          disabled={
+            submitting ||
+            !optionCode ||
+            (needsCarryForward && hasPreviousResults !== "yes") ||
+            (needsCarryForward && carrySource === "INTERNAL" && !schoolReady) ||
+            Boolean(selectedOption && !candidateId && !optionVisibleToStudents(selectedOption))
+          }
           onClick={() => void submit()}
           className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
         >

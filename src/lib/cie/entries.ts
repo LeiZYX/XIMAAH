@@ -7,7 +7,12 @@ export type CieEntriesCandidateRow = {
   englishName: string;
   candidateNumber: string | null;
   centreNumber: string | null;
-  entries: Array<{ syllabusCode: string; optionCode: string }>;
+  entries: Array<{
+    syllabusCode: string;
+    optionCode: string;
+    previousCentreNumber: string | null;
+    previousCandidateNumber: string | null;
+  }>;
   issues: string[];
 };
 
@@ -57,6 +62,11 @@ export async function buildCieEntriesPreview(
           },
         },
       },
+      carryForwardRecords: {
+        orderBy: { createdAt: "asc" },
+        take: 1,
+        select: { previousCentreNumber: true, previousCandidateNumber: true },
+      },
     },
     orderBy: [{ syllabusCode: "asc" }, { optionCode: "asc" }],
   });
@@ -77,9 +87,12 @@ export async function buildCieEntriesPreview(
       };
       byCandidate.set(assignment.candidateId, row);
     }
+    const previous = assignment.carryForwardRecords[0];
     row.entries.push({
       syllabusCode: assignment.syllabusCode,
       optionCode: assignment.optionCode,
+      previousCentreNumber: previous?.previousCentreNumber ?? null,
+      previousCandidateNumber: previous?.previousCandidateNumber ?? null,
     });
   }
 
@@ -116,7 +129,9 @@ export async function buildCieEntriesPreview(
 
 /** Simple Direct-style candidate CSV: Centre, Candidate, Name, Syllabus, Option */
 export function buildCieEntriesCsv(preview: CieEntriesPreview): string {
-  const lines = ["CentreNumber,CandidateNumber,CandidateName,SyllabusCode,OptionCode"];
+  const lines = [
+    "CentreNumber,CandidateNumber,CandidateName,SyllabusCode,OptionCode,PreviousCentreNumber,PreviousCandidateNumber",
+  ];
   for (const row of preview.candidates) {
     for (const entry of row.entries) {
       lines.push(
@@ -126,6 +141,8 @@ export function buildCieEntriesCsv(preview: CieEntriesPreview): string {
           csvEscape(row.englishName),
           csvEscape(entry.syllabusCode),
           csvEscape(entry.optionCode),
+          csvEscape(entry.previousCentreNumber ?? ""),
+          csvEscape(entry.previousCandidateNumber ?? ""),
         ].join(","),
       );
     }

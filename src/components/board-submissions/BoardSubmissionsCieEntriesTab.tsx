@@ -15,7 +15,12 @@ type CiePreview = {
     englishName: string;
     candidateNumber: string | null;
     centreNumber: string | null;
-    entries: Array<{ syllabusCode: string; optionCode: string }>;
+    entries: Array<{
+      syllabusCode: string;
+      optionCode: string;
+      previousCentreNumber?: string | null;
+      previousCandidateNumber?: string | null;
+    }>;
     issues: string[];
   }>;
 };
@@ -143,7 +148,15 @@ export function BoardSubmissionsCieEntriesTab({
                 <td className="px-3 py-2">{row.centreNumber ?? "—"}</td>
                 <td className="px-3 py-2">{row.candidateNumber ?? "—"}</td>
                 <td className="px-3 py-2">
-                  {row.entries.map((e) => `${e.syllabusCode}/${e.optionCode}`).join(", ")}
+                  {row.entries
+                    .map((e) => {
+                      const previous =
+                        e.previousCentreNumber && e.previousCandidateNumber
+                          ? ` · previous ${e.previousCentreNumber}/${e.previousCandidateNumber}`
+                          : "";
+                      return `${e.syllabusCode}/${e.optionCode}${previous}`;
+                    })
+                    .join(", ")}
                 </td>
                 <td className="px-3 py-2 text-amber-800">
                   {row.issues.length ? row.issues.join("; ") : "—"}

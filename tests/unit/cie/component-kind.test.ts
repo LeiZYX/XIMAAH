@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   carryForwardRecordLimits,
+  cieComponentKindLabel,
   classifyOptionComponent,
+  classifySyllabusComponent,
   optionRequiresCarryForward,
   sittingComponentCodes,
 } from "@/lib/cie/component-kind";
@@ -27,9 +29,34 @@ describe("CIE component kinds", () => {
     expect(optionRequiresCarryForward(option)).toBe(true);
     expect(optionRequiresCarryForward({ carryForwardComponentCodes: [] })).toBe(false);
     expect(carryForwardRecordLimits(option)).toEqual({ min: 1, max: 1 });
+    expect(
+      carryForwardRecordLimits({
+        carryForwardComponentCodes: ["71", "72"],
+        carryForwardMinRecords: 1,
+        carryForwardMaxRecords: 2,
+      }),
+    ).toEqual({ min: 1, max: 1 });
     expect(carryForwardRecordLimits({ carryForwardComponentCodes: [] })).toEqual({
       min: 0,
       max: 0,
     });
+  });
+
+  it("keeps the same kind for a component across syllabus options", () => {
+    const options = [
+      {
+        componentCodes: ["13", "23", "33", "43"],
+        carryForwardComponentCodes: [],
+        otherComponentCodes: [],
+      },
+      {
+        componentCodes: ["33", "43", "89"],
+        carryForwardComponentCodes: ["89"],
+        otherComponentCodes: [],
+      },
+    ];
+    expect(classifySyllabusComponent("13", options)).toBe("EXAMINATION");
+    expect(classifySyllabusComponent("89", options)).toBe("CARRY_FORWARD");
+    expect(cieComponentKindLabel(classifySyllabusComponent("89", options))).toBe("Carry forward");
   });
 });

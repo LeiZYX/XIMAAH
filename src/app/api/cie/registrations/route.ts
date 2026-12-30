@@ -25,7 +25,10 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const options = await listCieOptionsForWindow(registrationWindowId);
+    const options = await listCieOptionsForWindow(
+      registrationWindowId,
+      auth.user.role === "STUDENT",
+    );
     return NextResponse.json({ options });
   } catch (error) {
     if (error instanceof RegistrationError) {

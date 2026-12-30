@@ -9,9 +9,25 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.6.0";
+export const CURRENT_VERSION = "1.7.0";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.7.0",
+    releaseDate: "2026-12-30",
+    summary:
+      "Cambridge registration now follows each option's own Linear, Staged, Best of Both, or AS Level route, with previous-result checks for carry forward.",
+    changes: [
+      "Students choose a syllabus and one option; the route is identified from that option and shown in a guide with papers sat this series and any carry-forward titles",
+      "Each Cambridge component lists the same code, official title when known, and Examination, Carry forward, or Other assessment label on every option",
+      "Carry-forward options ask whether the student has previous results; No means they must choose an option that does not carry forward",
+      "This school carry forward uses the CIE board centre number and the student's CIE candidate number, without asking the student to type them",
+      "If those numbers are missing, registration explains that the Exams Office must fill in the CIE board centre number and/or the student's CIE candidate number",
+      "Best of Both needs at least one valid previous AS result; first phase still stores one previous centre and candidate record",
+      "CIE Option Management shows the auto-classified route first, and options that need Exams Office confirmation stay hidden from students until confirmed",
+      "CIE entries export includes Previous Centre Number and Previous Candidate Number for carry-forward entries",
+    ],
+  },
   {
     version: "1.6.0",
     releaseDate: "2026-12-29",

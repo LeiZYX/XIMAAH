@@ -22,6 +22,14 @@ type OptionRow = {
   subjectId: string | null;
   notes: string | null;
   active: boolean;
+  derivedRoute?: string;
+  reviewStatus?: string;
+  classificationSource?: string | null;
+  classificationSourceVersion?: string | null;
+  classificationSourceKind?: string | null;
+  allowedPreviousSeries?: string[];
+  reviewReasons?: string[];
+  components?: Array<{ code: string; title: string | null; kind: string }>;
 };
 
 function splitCodes(value: string) {
@@ -52,6 +60,10 @@ export function CieOptionsManager() {
   const [carryForwardMaxRecords, setCarryForwardMaxRecords] = useState("");
   const [disallowed, setDisallowed] = useState("");
   const [notes, setNotes] = useState("");
+  const [importText, setImportText] = useState("");
+  const [sourceKind, setSourceKind] = useState("OFFICIAL_SERIES");
+  const [sourceLabel, setSourceLabel] = useState("");
+  const [sourceVersion, setSourceVersion] = useState("");
 
   useEffect(() => {
     fetch("/api/exam-boards")
@@ -317,6 +329,135 @@ export function CieOptionsManager() {
         {error ? <p className="mt-3 text-sm text-rose-700">{error}</p> : null}
       </Card>
 
+      <Card className="space-y-3">
+        <h2 className="text-base font-semibold text-slate-900">Import official option data</h2>
+        <p className="text-sm text-slate-600">
+          Paste JSON or CSV with syllabus, option, component code, official title, duration, and
+          weighting. Classification uses those titles. A May 2027 series needs that series official
+          guide; November 2026 China data is not treated as the May 2027 catalogue.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <label className="block text-sm">
+            <span className="mb-1 block text-slate-600">Source kind</span>
+            <select
+              value={sourceKind}
+              onChange={(e) => setSourceKind(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            >
+              <option value="OFFICIAL_SERIES">Official series guide</option>
+              <option value="REFERENCE">Labelled reference dataset</option>
+              <option value="FALLBACK_OTHER_SERIES">Fallback from another series</option>
+            </select>
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1 block text-slate-600">Source label</span>
+            <input
+              value={sourceLabel}
+              onChange={(e) => setSourceLabel(e.target.value)}
+              placeholder="Guide to Making Entries"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1 block text-slate-600">Source version</span>
+            <input
+              value={sourceVersion}
+              onChange={(e) => setSourceVersion(e.target.value)}
+              placeholder="May 2027"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+          </label>
+        </div>
+        <textarea
+          value={importText}
+          onChange={(e) => setImportText(e.target.value)}
+          rows={8}
+          placeholder='{"syllabuses":[...]} or CSV with syllabusCode,optionCode,componentCode,title,duration,weighting'
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-xs"
+        />
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white"
+            onClick={() => {
+              void (async () => {
+                if (!examSeriesId || !importText.trim()) return;
+                setMessage(null);
+                setError(null);
+                try {
+                  const trimmed = importText.trim();
+                  const body =
+                    trimmed.startsWith("{") || trimmed.startsWith("[")
+                      ? {
+                          action: "import-official",
+                          examBoardId,
+                          examSeriesId,
+                          catalogue: JSON.parse(trimmed),
+                          sourceKind,
+                          sourceLabel: sourceLabel || null,
+                          sourceVersion: sourceVersion || null,
+                        }
+                      : {
+                          action: "import-official",
+                          examBoardId,
+                          examSeriesId,
+                          csv: trimmed,
+                          sourceKind,
+                          sourceLabel: sourceLabel || null,
+                          sourceVersion: sourceVersion || null,
+                        };
+                  const res = await fetch("/api/cie/options", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(body),
+                  });
+                  const data = (await res.json()) as {
+                    error?: string;
+                    optionsUpserted?: number;
+                    componentsUpserted?: number;
+                  };
+                  if (!res.ok) throw new Error(data.error ?? "Import failed");
+                  setMessage(
+                    `Imported ${data.optionsUpserted ?? 0} option(s) and ${data.componentsUpserted ?? 0} component(s).`,
+                  );
+                  await loadOptions();
+                } catch (err) {
+                  setError(err instanceof Error ? err.message : "Import failed");
+                }
+              })();
+            }}
+          >
+            Import and classify
+          </button>
+          <button
+            type="button"
+            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700"
+            onClick={() => {
+              void (async () => {
+                if (!examSeriesId) return;
+                setMessage(null);
+                setError(null);
+                try {
+                  const res = await fetch("/api/cie/options", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ action: "reclassify", examBoardId, examSeriesId }),
+                  });
+                  const data = (await res.json()) as { error?: string; updated?: number };
+                  if (!res.ok) throw new Error(data.error ?? "Reclassify failed");
+                  setMessage(`Reclassified ${data.updated ?? 0} option(s).`);
+                  await loadOptions();
+                } catch (err) {
+                  setError(err instanceof Error ? err.message : "Reclassify failed");
+                }
+              })();
+            }}
+          >
+            Reclassify from stored titles
+          </button>
+        </div>
+      </Card>
+
       <Card className="overflow-x-auto">
         <h2 className="mb-3 text-base font-semibold text-slate-900">
           Options in series {loading ? "(loading…)" : `(${options.length})`}
@@ -327,10 +468,13 @@ export function CieOptionsManager() {
               <th className="px-2 py-2 font-medium">Syllabus</th>
               <th className="px-2 py-2 font-medium">Option</th>
               <th className="px-2 py-2 font-medium">Components</th>
+              <th className="px-2 py-2 font-medium">Route</th>
+              <th className="px-2 py-2 font-medium">Review</th>
               <th className="px-2 py-2 font-medium">Carry forward</th>
               <th className="px-2 py-2 font-medium">Other</th>
               <th className="px-2 py-2 font-medium">Disallowed</th>
               <th className="px-2 py-2 font-medium">Active</th>
+              <th className="px-2 py-2 font-medium">Confirm</th>
             </tr>
           </thead>
           <tbody>
@@ -341,11 +485,72 @@ export function CieOptionsManager() {
                   {row.syllabusTitle ? ` — ${row.syllabusTitle}` : ""}
                 </td>
                 <td className="px-2 py-2">{row.optionCode}</td>
-                <td className="px-2 py-2">{row.componentCodes.join(", ")}</td>
+                <td className="px-2 py-2">
+                  {row.componentCodes.join(", ")}
+                  {row.components?.some((component) => component.title) ? (
+                    <span className="mt-1 block text-xs text-slate-500">
+                      {row.components
+                        .map((component) =>
+                          component.title
+                            ? `${component.code} ${component.title}`
+                            : component.code,
+                        )
+                        .join("; ")}
+                    </span>
+                  ) : null}
+                </td>
+                <td className="px-2 py-2">{row.derivedRoute ?? "UNKNOWN"}</td>
+                <td className="px-2 py-2">
+                  {row.reviewStatus ?? "NEEDS_REVIEW"}
+                  {row.reviewReasons?.length ? (
+                    <span className="mt-1 block text-xs text-amber-800">
+                      {row.reviewReasons.join(" ")}
+                    </span>
+                  ) : null}
+                  {row.classificationSource ? (
+                    <span className="mt-1 block text-xs text-slate-500">
+                      {row.classificationSource}
+                      {row.classificationSourceVersion
+                        ? ` · ${row.classificationSourceVersion}`
+                        : ""}
+                    </span>
+                  ) : null}
+                </td>
                 <td className="px-2 py-2">{row.carryForwardComponentCodes?.join(", ") || "—"}</td>
                 <td className="px-2 py-2">{row.otherComponentCodes?.join(", ") || "—"}</td>
                 <td className="px-2 py-2">{row.disallowedSyllabusCodes.join(", ") || "—"}</td>
                 <td className="px-2 py-2">{row.active ? "Yes" : "No"}</td>
+                <td className="px-2 py-2">
+                  {row.reviewStatus === "NEEDS_REVIEW" ? (
+                    <button
+                      type="button"
+                      className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+                      onClick={() => {
+                        void (async () => {
+                          setMessage(null);
+                          setError(null);
+                          try {
+                            const res = await fetch("/api/cie/options", {
+                              method: "POST",
+                              headers: { "Content-Type": "application/json" },
+                              body: JSON.stringify({ action: "confirm", optionId: row.id }),
+                            });
+                            const data = (await res.json()) as { error?: string };
+                            if (!res.ok) throw new Error(data.error ?? "Confirm failed");
+                            setMessage(`Confirmed ${row.syllabusCode}/${row.optionCode}.`);
+                            await loadOptions();
+                          } catch (err) {
+                            setError(err instanceof Error ? err.message : "Confirm failed");
+                          }
+                        })();
+                      }}
+                    >
+                      Confirm
+                    </button>
+                  ) : (
+                    "—"
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>

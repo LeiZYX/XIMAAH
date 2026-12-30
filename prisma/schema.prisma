@@ -186,6 +186,28 @@ enum CieCarryForwardVerificationStatus {
   NOT_APPLICABLE
 }
 
+enum CieEntryRoute {
+  AS_ONLY
+  LINEAR
+  STAGED
+  BEST_OF_BOTH
+  OTHER
+  UNKNOWN
+}
+
+enum CieOptionReviewStatus {
+  AUTO
+  NEEDS_REVIEW
+  EO_CONFIRMED
+}
+
+enum CieOfficialDataSourceKind {
+  OFFICIAL_SERIES
+  REFERENCE
+  FALLBACK_OTHER_SERIES
+  SCHOOL_CUSTOM
+}
+
 enum RegistrationChangeRequestType {
   ADD_EXAM
   REMOVE_EXAM
@@ -618,6 +640,7 @@ model User {
   studentCieEntryAssignments         CieEntryAssignment[] @relation("StudentCieEntryAssignments")
   cieEntryAssignmentsConfirmed       CieEntryAssignment[] @relation("CieEntryAssignmentConfirmer")
   cieCarryForwardRecordsVerified     CieStudentCarryForwardRecord[] @relation("CieCarryForwardVerifier")
+  cieOptionsConfirmed                CieSyllabusOption[]            @relation("CieOptionEoConfirmer")
   studentNotificationLogs            StudentNotificationLog[]
   studentAdjustmentRequests          StudentAdjustmentRequest[] @relation("StudentAdjustmentRequestStudent")
   teacherReviewedStudentAdjustments  StudentAdjustmentRequest[] @relation("StudentAdjustmentTeacherReviewer")
@@ -1087,6 +1110,22 @@ model CieSyllabusOption {
   subject                 Subject?   @relation(fields: [subjectId], references: [id], onDelete: SetNull)
   notes                   String?    @db.Text
   active                  Boolean    @default(true)
+  /// Official AS Level only flag when imported from a Making Entries guide.
+  asLevelOnly             Boolean    @default(false)
+  /// Derived entry route from official titles and the option combination.
+  derivedRoute            CieEntryRoute @default(UNKNOWN)
+  reviewStatus            CieOptionReviewStatus @default(NEEDS_REVIEW)
+  classificationRuleVersion String?
+  classificationSource    String?
+  classificationSourceVersion String?
+  classificationSourceKind CieOfficialDataSourceKind?
+  /// Official component snapshot used at classification time.
+  officialComponentSnapshot Json?
+  allowedPreviousSeries   Json?
+  reviewReasons           Json?
+  eoConfirmedAt           DateTime?
+  eoConfirmedByUserId     String?
+  eoConfirmedBy           User?      @relation("CieOptionEoConfirmer", fields: [eoConfirmedByUserId], references: [id], onDelete: SetNull)
   createdAt               DateTime   @default(now())
   updatedAt               DateTime   @updatedAt
 
@@ -1098,6 +1137,37 @@ model CieSyllabusOption {
   @@index([syllabusCode])
   @@index([subjectId])
   @@index([active])
+  @@index([reviewStatus])
+  @@index([eoConfirmedByUserId])
+}
+
+/// Official CIE component catalogue for a series: raw titles plus derived kind.
+model CieSyllabusComponent {
+  id                      String     @id @default(cuid())
+  examBoardId             String
+  examBoard               ExamBoard  @relation(fields: [examBoardId], references: [id], onDelete: Cascade)
+  examSeriesId            String
+  examSeries              ExamSeries @relation(fields: [examSeriesId], references: [id], onDelete: Cascade)
+  syllabusCode            String
+  syllabusTitle           String?
+  componentCode           String
+  officialTitle           String?
+  officialDuration        String?
+  officialWeighting       String?
+  derivedKind             String?
+  allowedPreviousSeries   Json?
+  sourceKind              CieOfficialDataSourceKind @default(OFFICIAL_SERIES)
+  sourceLabel             String?
+  sourceVersion           String?
+  ruleVersion             String?
+  needsReview             Boolean    @default(false)
+  createdAt               DateTime   @default(now())
+  updatedAt               DateTime   @updatedAt
+
+  @@unique([examSeriesId, syllabusCode, componentCode], map: "cie_component_series_syllabus_code_uq")
+  @@index([examBoardId])
+  @@index([examSeriesId])
+  @@index([syllabusCode])
 }
 
 /// Confirmed CIE Direct syllabus+option assignment for a candidate in a registration window.
@@ -1582,6 +1652,7 @@ model ExamBoard {
   postResultsAuditLogs      PostResultsAuditLog[]
   withdrawalPolicy          ExamBoardWithdrawalPolicy?
   cieSyllabusOptions        CieSyllabusOption[]
+  cieSyllabusComponents     CieSyllabusComponent[]
 
   @@index([country])
 }
@@ -1753,6 +1824,7 @@ model ExamSeries {
   postResultsAuditLogs     PostResultsAuditLog[]
   feeSchedules             FeeSchedule[]
   cieSyllabusOptions       CieSyllabusOption[]
+  cieSyllabusComponents    CieSyllabusComponent[]
 
   @@index([examBoardId])
   @@index([year])

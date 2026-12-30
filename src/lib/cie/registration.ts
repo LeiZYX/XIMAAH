@@ -14,6 +14,7 @@ import {
   parseJsonStringArray,
 } from "@/lib/cie/option-match";
 import { optionRequiresCarryForward, sittingComponentCodes } from "@/lib/cie/component-kind";
+import { optionVisibleToStudents } from "@/lib/cie/entry-classification";
 import {
   assertStudentCanEditCarryForward,
   resolveCarryForwardRecordsForSave,
@@ -286,6 +287,12 @@ export async function registerCieOptionForStudent(params: {
   if (!option) {
     throw new RegistrationError(
       `Option ${params.optionCode} is not available for syllabus ${syllabusCode}`,
+      400,
+    );
+  }
+  if (!params.asStaff && !optionVisibleToStudents(option)) {
+    throw new RegistrationError(
+      "The Exams Office must confirm this option before students can register it.",
       400,
     );
   }
@@ -763,9 +770,15 @@ export async function withdrawCieSyllabusForStudent(params: {
   });
 }
 
-export async function listCieOptionsForWindow(registrationWindowId: string) {
+export async function listCieOptionsForWindow(
+  registrationWindowId: string,
+  forStudents = false,
+) {
   const window = await assertCieWindow(registrationWindowId);
-  return listCieOptionsForSeries(window.examSeriesId, true);
+  const options = await listCieOptionsForSeries(window.examSeriesId, true);
+  if (!forStudents) return options;
+  const { filterCieOptionsForStudents } = await import("@/lib/cie/catalog");
+  return filterCieOptionsForStudents(options);
 }
 
 export async function cancelPendingCieOnStudentLock(windowId: string) {

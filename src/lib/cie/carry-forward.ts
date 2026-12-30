@@ -9,6 +9,7 @@ import {
   optionRequiresCarryForward,
   parseComponentCodeList,
 } from "@/lib/cie/component-kind";
+import { isCieExamBoard } from "@/lib/exam-boards/branch";
 import { prisma } from "@/lib/prisma";
 import { createRegistrationAuditLog } from "@/lib/registrations/audit";
 import { RegistrationError } from "@/lib/registrations/errors";
@@ -24,32 +25,72 @@ function normalizeId(value: string | null | undefined): string {
   return (value ?? "").trim();
 }
 
+export function schoolCarryForwardMissingMessage(params: {
+  centreNumber: string;
+  candidateNumber: string;
+}): string | null {
+  const missingCentre = !params.centreNumber;
+  const missingCandidate = !params.candidateNumber;
+  if (!missingCentre && !missingCandidate) return null;
+  if (missingCentre && missingCandidate) {
+    return "This school carry forward needs the Cambridge centre number and this student's CIE candidate number. The Exams Office must fill in the CIE board centre number and the student's CIE candidate number. Students do not enter these for This school.";
+  }
+  if (missingCentre) {
+    return "This school carry forward needs the Cambridge centre number. The Exams Office must fill in the CIE board centre number. Students do not enter this for This school.";
+  }
+  return "This school carry forward needs this student's CIE candidate number. The Exams Office must fill in the student's CIE candidate number. Students do not enter this for This school.";
+}
+
 export async function resolveSchoolCarryForwardIdentity(params: {
   candidateId: string;
   examBoardId: string;
 }): Promise<{ centreNumber: string; candidateNumber: string }> {
-  const [board, identity] = await Promise.all([
+  const [board, identity, cieIdentities] = await Promise.all([
     prisma.examBoard.findUnique({
       where: { id: params.examBoardId },
       select: { centreNumber: true },
     }),
-    prisma.candidateExamIdentity.findFirst({
+    prisma.candidateExamIdentity.findUnique({
+      where: {
+        candidateId_examBoardId: {
+          candidateId: params.candidateId,
+          examBoardId: params.examBoardId,
+        },
+      },
+      select: { centreNumber: true, candidateNumber: true, status: true },
+    }),
+    prisma.candidateExamIdentity.findMany({
       where: {
         candidateId: params.candidateId,
-        examBoardId: params.examBoardId,
         status: { not: "ARCHIVED" },
       },
-      select: { centreNumber: true, candidateNumber: true },
+      select: {
+        centreNumber: true,
+        candidateNumber: true,
+        examBoard: { select: { code: true, name: true, centreNumber: true } },
+      },
     }),
   ]);
 
-  const centreNumber = normalizeId(identity?.centreNumber) || normalizeId(board?.centreNumber);
-  const candidateNumber = normalizeId(identity?.candidateNumber);
-  if (!centreNumber || !candidateNumber) {
-    throw new RegistrationError(
-      "This school centre number and CIE candidate number are required before carry-forward registration.",
-      400,
-    );
+  const usableIdentity = identity && identity.status !== "ARCHIVED" ? identity : null;
+  const cieRows = cieIdentities.filter((row) =>
+    isCieExamBoard(row.examBoard.code, row.examBoard.name),
+  );
+
+  const centreNumber =
+    normalizeId(usableIdentity?.centreNumber) ||
+    normalizeId(board?.centreNumber) ||
+    cieRows.map((row) => normalizeId(row.centreNumber)).find(Boolean) ||
+    cieRows.map((row) => normalizeId(row.examBoard.centreNumber)).find(Boolean) ||
+    "";
+  const candidateNumber =
+    normalizeId(usableIdentity?.candidateNumber) ||
+    cieRows.map((row) => normalizeId(row.candidateNumber)).find(Boolean) ||
+    "";
+
+  const missingMessage = schoolCarryForwardMissingMessage({ centreNumber, candidateNumber });
+  if (missingMessage) {
+    throw new RegistrationError(missingMessage, 400);
   }
   return { centreNumber, candidateNumber };
 }
@@ -81,7 +122,7 @@ export async function resolveCarryForwardRecordsForSave(params: {
   const input = params.records ?? [];
   if (input.length < limits.min) {
     throw new RegistrationError(
-      `This option requires at least ${limits.min} carry-forward record(s).`,
+      "This option needs previous results. If you do not have previous results, choose an option that does not carry forward.",
       400,
     );
   }

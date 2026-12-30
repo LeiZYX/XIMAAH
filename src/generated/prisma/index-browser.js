@@ -411,6 +411,39 @@ exports.Prisma.CieSyllabusOptionScalarFieldEnum = {
   subjectId: 'subjectId',
   notes: 'notes',
   active: 'active',
+  asLevelOnly: 'asLevelOnly',
+  derivedRoute: 'derivedRoute',
+  reviewStatus: 'reviewStatus',
+  classificationRuleVersion: 'classificationRuleVersion',
+  classificationSource: 'classificationSource',
+  classificationSourceVersion: 'classificationSourceVersion',
+  classificationSourceKind: 'classificationSourceKind',
+  officialComponentSnapshot: 'officialComponentSnapshot',
+  allowedPreviousSeries: 'allowedPreviousSeries',
+  reviewReasons: 'reviewReasons',
+  eoConfirmedAt: 'eoConfirmedAt',
+  eoConfirmedByUserId: 'eoConfirmedByUserId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CieSyllabusComponentScalarFieldEnum = {
+  id: 'id',
+  examBoardId: 'examBoardId',
+  examSeriesId: 'examSeriesId',
+  syllabusCode: 'syllabusCode',
+  syllabusTitle: 'syllabusTitle',
+  componentCode: 'componentCode',
+  officialTitle: 'officialTitle',
+  officialDuration: 'officialDuration',
+  officialWeighting: 'officialWeighting',
+  derivedKind: 'derivedKind',
+  allowedPreviousSeries: 'allowedPreviousSeries',
+  sourceKind: 'sourceKind',
+  sourceLabel: 'sourceLabel',
+  sourceVersion: 'sourceVersion',
+  ruleVersion: 'ruleVersion',
+  needsReview: 'needsReview',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -1418,7 +1451,27 @@ exports.Prisma.CieSyllabusOptionOrderByRelevanceFieldEnum = {
   optionCode: 'optionCode',
   officialDescription: 'officialDescription',
   subjectId: 'subjectId',
-  notes: 'notes'
+  notes: 'notes',
+  classificationRuleVersion: 'classificationRuleVersion',
+  classificationSource: 'classificationSource',
+  classificationSourceVersion: 'classificationSourceVersion',
+  eoConfirmedByUserId: 'eoConfirmedByUserId'
+};
+
+exports.Prisma.CieSyllabusComponentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  examBoardId: 'examBoardId',
+  examSeriesId: 'examSeriesId',
+  syllabusCode: 'syllabusCode',
+  syllabusTitle: 'syllabusTitle',
+  componentCode: 'componentCode',
+  officialTitle: 'officialTitle',
+  officialDuration: 'officialDuration',
+  officialWeighting: 'officialWeighting',
+  derivedKind: 'derivedKind',
+  sourceLabel: 'sourceLabel',
+  sourceVersion: 'sourceVersion',
+  ruleVersion: 'ruleVersion'
 };
 
 exports.Prisma.CieEntryAssignmentOrderByRelevanceFieldEnum = {
@@ -2098,6 +2151,28 @@ exports.BoardSubmissionKind = exports.$Enums.BoardSubmissionKind = {
   CIE_ENTRIES: 'CIE_ENTRIES'
 };
 
+exports.CieEntryRoute = exports.$Enums.CieEntryRoute = {
+  AS_ONLY: 'AS_ONLY',
+  LINEAR: 'LINEAR',
+  STAGED: 'STAGED',
+  BEST_OF_BOTH: 'BEST_OF_BOTH',
+  OTHER: 'OTHER',
+  UNKNOWN: 'UNKNOWN'
+};
+
+exports.CieOptionReviewStatus = exports.$Enums.CieOptionReviewStatus = {
+  AUTO: 'AUTO',
+  NEEDS_REVIEW: 'NEEDS_REVIEW',
+  EO_CONFIRMED: 'EO_CONFIRMED'
+};
+
+exports.CieOfficialDataSourceKind = exports.$Enums.CieOfficialDataSourceKind = {
+  OFFICIAL_SERIES: 'OFFICIAL_SERIES',
+  REFERENCE: 'REFERENCE',
+  FALLBACK_OTHER_SERIES: 'FALLBACK_OTHER_SERIES',
+  SCHOOL_CUSTOM: 'SCHOOL_CUSTOM'
+};
+
 exports.FeeEntryType = exports.$Enums.FeeEntryType = {
   NORMAL: 'NORMAL',
   LATE: 'LATE',
@@ -2519,6 +2594,7 @@ exports.Prisma.ModelName = {
   BoardSubmissionBaseline: 'BoardSubmissionBaseline',
   CieBoardSubmissionBaseline: 'CieBoardSubmissionBaseline',
   CieSyllabusOption: 'CieSyllabusOption',
+  CieSyllabusComponent: 'CieSyllabusComponent',
   CieEntryAssignment: 'CieEntryAssignment',
   CieStudentCarryForwardRecord: 'CieStudentCarryForwardRecord',
   RegistrationWindowIncludedSeries: 'RegistrationWindowIncludedSeries',

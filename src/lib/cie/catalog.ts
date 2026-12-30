@@ -1,9 +1,12 @@
 import { prisma } from "@/lib/prisma";
 import {
   carryForwardRecordLimits,
+  classifyOptionComponent,
   parseComponentCodeList,
   sittingComponentCodes,
 } from "@/lib/cie/component-kind";
+import { optionVisibleToStudents } from "@/lib/cie/entry-classification";
+import { buildCieOptionGuide } from "@/lib/cie/option-guide";
 import {
   normalizeComponentCode,
   parseJsonStringArray,
@@ -11,6 +14,14 @@ import {
 } from "@/lib/cie/option-match";
 import { isCieExamBoard } from "@/lib/exam-boards/branch";
 import { RegistrationError } from "@/lib/registrations/errors";
+
+export type CieOptionComponentMeta = {
+  code: string;
+  title: string | null;
+  duration: string | null;
+  weighting: string | null;
+  kind: "EXAMINATION" | "CARRY_FORWARD" | "OTHER" | "UNKNOWN";
+};
 
 export type CieSyllabusOptionRecord = {
   id: string;
@@ -29,33 +40,96 @@ export type CieSyllabusOptionRecord = {
   subjectId: string | null;
   notes: string | null;
   active: boolean;
+  asLevelOnly: boolean;
+  derivedRoute: string;
+  reviewStatus: string;
+  classificationRuleVersion: string | null;
+  classificationSource: string | null;
+  classificationSourceVersion: string | null;
+  classificationSourceKind: string | null;
+  officialComponentSnapshot: unknown;
+  allowedPreviousSeries: string[];
+  reviewReasons: string[];
+  components: CieOptionComponentMeta[];
+  guide: ReturnType<typeof buildCieOptionGuide>;
 };
 
-function mapOption(row: {
-  id: string;
-  examBoardId: string;
-  examSeriesId: string;
-  syllabusCode: string;
-  syllabusTitle: string | null;
-  optionCode: string;
-  componentCodes: unknown;
-  carryForwardComponentCodes?: unknown;
-  otherComponentCodes?: unknown;
-  officialDescription?: string | null;
-  carryForwardMinRecords?: number | null;
-  carryForwardMaxRecords?: number | null;
-  disallowedSyllabusCodes: unknown;
-  subjectId: string | null;
-  notes: string | null;
-  active: boolean;
-}): CieSyllabusOptionRecord {
+type ComponentLookup = Map<
+  string,
+  { title: string | null; duration: string | null; weighting: string | null }
+>;
+
+function snapshotLookup(snapshot: unknown): ComponentLookup {
+  const map: ComponentLookup = new Map();
+  if (!snapshot || typeof snapshot !== "object") return map;
+  for (const [code, value] of Object.entries(snapshot as Record<string, unknown>)) {
+    if (!value || typeof value !== "object") continue;
+    const row = value as { title?: string | null; duration?: string | null; weighting?: string | null };
+    map.set(normalizeComponentCode(code), {
+      title: row.title ?? null,
+      duration: row.duration ?? null,
+      weighting: row.weighting ?? null,
+    });
+  }
+  return map;
+}
+
+function mapOption(
+  row: {
+    id: string;
+    examBoardId: string;
+    examSeriesId: string;
+    syllabusCode: string;
+    syllabusTitle: string | null;
+    optionCode: string;
+    componentCodes: unknown;
+    carryForwardComponentCodes?: unknown;
+    otherComponentCodes?: unknown;
+    officialDescription?: string | null;
+    carryForwardMinRecords?: number | null;
+    carryForwardMaxRecords?: number | null;
+    disallowedSyllabusCodes: unknown;
+    subjectId: string | null;
+    notes: string | null;
+    active: boolean;
+    asLevelOnly?: boolean | null;
+    derivedRoute?: string | null;
+    reviewStatus?: string | null;
+    classificationRuleVersion?: string | null;
+    classificationSource?: string | null;
+    classificationSourceVersion?: string | null;
+    classificationSourceKind?: string | null;
+    officialComponentSnapshot?: unknown;
+    allowedPreviousSeries?: unknown;
+    reviewReasons?: unknown;
+  },
+  syllabusComponents?: ComponentLookup,
+): CieSyllabusOptionRecord {
   const componentCodes = parseJsonStringArray(row.componentCodes).map(normalizeComponentCode);
   const carryForwardComponentCodes = parseComponentCodeList(row.carryForwardComponentCodes);
+  const otherComponentCodes = parseComponentCodeList(row.otherComponentCodes);
   const limits = carryForwardRecordLimits({
     carryForwardComponentCodes,
     carryForwardMinRecords: row.carryForwardMinRecords,
     carryForwardMaxRecords: row.carryForwardMaxRecords,
   });
+  const snapshot = snapshotLookup(row.officialComponentSnapshot);
+  const components: CieOptionComponentMeta[] = componentCodes.map((code) => {
+    const official = snapshot.get(code) ?? syllabusComponents?.get(code);
+    const kind = classifyOptionComponent(code, {
+      carryForwardComponentCodes,
+      otherComponentCodes,
+    });
+    return {
+      code,
+      title: official?.title ?? null,
+      duration: official?.duration ?? null,
+      weighting: official?.weighting ?? null,
+      kind,
+    };
+  });
+  const allowedPreviousSeries = parseJsonStringArray(row.allowedPreviousSeries);
+  const derivedRoute = row.derivedRoute ?? "UNKNOWN";
   return {
     id: row.id,
     examBoardId: row.examBoardId,
@@ -65,7 +139,7 @@ function mapOption(row: {
     optionCode: row.optionCode.trim().toUpperCase(),
     componentCodes,
     carryForwardComponentCodes,
-    otherComponentCodes: parseComponentCodeList(row.otherComponentCodes),
+    otherComponentCodes,
     officialDescription: row.officialDescription ?? null,
     carryForwardMinRecords: limits.min,
     carryForwardMaxRecords: limits.max,
@@ -75,18 +149,66 @@ function mapOption(row: {
     subjectId: row.subjectId,
     notes: row.notes,
     active: row.active,
+    asLevelOnly: Boolean(row.asLevelOnly),
+    derivedRoute,
+    reviewStatus: row.reviewStatus ?? "NEEDS_REVIEW",
+    classificationRuleVersion: row.classificationRuleVersion ?? null,
+    classificationSource: row.classificationSource ?? null,
+    classificationSourceVersion: row.classificationSourceVersion ?? null,
+    classificationSourceKind: row.classificationSourceKind ?? null,
+    officialComponentSnapshot: row.officialComponentSnapshot ?? null,
+    allowedPreviousSeries,
+    reviewReasons: parseJsonStringArray(row.reviewReasons),
+    components,
+    guide: buildCieOptionGuide({
+      route: derivedRoute,
+      allowedPreviousSeries,
+      components,
+    }),
   };
 }
 
-export async function listCieOptionsForSeries(examSeriesId: string, activeOnly = true) {
-  const rows = await prisma.cieSyllabusOption.findMany({
-    where: {
-      examSeriesId,
-      ...(activeOnly ? { active: true } : {}),
+async function componentLookupsForSeries(examSeriesId: string) {
+  const rows = await prisma.cieSyllabusComponent.findMany({
+    where: { examSeriesId },
+    select: {
+      syllabusCode: true,
+      componentCode: true,
+      officialTitle: true,
+      officialDuration: true,
+      officialWeighting: true,
     },
-    orderBy: [{ syllabusCode: "asc" }, { optionCode: "asc" }],
   });
-  return rows.map(mapOption);
+  const bySyllabus = new Map<string, ComponentLookup>();
+  for (const row of rows) {
+    const syllabus = row.syllabusCode.trim().toUpperCase();
+    const lookup = bySyllabus.get(syllabus) ?? new Map();
+    lookup.set(normalizeComponentCode(row.componentCode), {
+      title: row.officialTitle,
+      duration: row.officialDuration,
+      weighting: row.officialWeighting,
+    });
+    bySyllabus.set(syllabus, lookup);
+  }
+  return bySyllabus;
+}
+
+export async function listCieOptionsForSeries(examSeriesId: string, activeOnly = true) {
+  const [rows, lookups] = await Promise.all([
+    prisma.cieSyllabusOption.findMany({
+      where: {
+        examSeriesId,
+        ...(activeOnly ? { active: true } : {}),
+      },
+      orderBy: [{ syllabusCode: "asc" }, { optionCode: "asc" }],
+    }),
+    componentLookupsForSeries(examSeriesId),
+  ]);
+  return rows.map((row) => mapOption(row, lookups.get(row.syllabusCode.trim().toUpperCase())));
+}
+
+export function filterCieOptionsForStudents(rows: CieSyllabusOptionRecord[]) {
+  return rows.filter((row) => optionVisibleToStudents(row));
 }
 
 export async function listCieOptionsForSyllabus(params: {
@@ -94,15 +216,19 @@ export async function listCieOptionsForSyllabus(params: {
   syllabusCode: string;
   activeOnly?: boolean;
 }) {
-  const rows = await prisma.cieSyllabusOption.findMany({
-    where: {
-      examSeriesId: params.examSeriesId,
-      syllabusCode: params.syllabusCode.trim().toUpperCase(),
-      ...(params.activeOnly === false ? {} : { active: true }),
-    },
-    orderBy: { optionCode: "asc" },
-  });
-  return rows.map(mapOption);
+  const syllabusCode = params.syllabusCode.trim().toUpperCase();
+  const [rows, lookups] = await Promise.all([
+    prisma.cieSyllabusOption.findMany({
+      where: {
+        examSeriesId: params.examSeriesId,
+        syllabusCode,
+        ...(params.activeOnly === false ? {} : { active: true }),
+      },
+      orderBy: { optionCode: "asc" },
+    }),
+    componentLookupsForSeries(params.examSeriesId),
+  ]);
+  return rows.map((row) => mapOption(row, lookups.get(syllabusCode)));
 }
 
 export function toOptionDefs(rows: CieSyllabusOptionRecord[]): CieOptionDef[] {
@@ -153,6 +279,7 @@ export type CieOptionImportRow = {
   subjectId?: string | null;
   notes?: string | null;
   active?: boolean;
+  asLevelOnly?: boolean;
 };
 
 function normalizeOptionCodes(codes: string[] | undefined) {
@@ -228,6 +355,7 @@ export async function upsertCieOptionsForSeries(params: {
         subjectId: row.subjectId ?? null,
         notes: row.notes ?? null,
         active: row.active ?? true,
+        asLevelOnly: Boolean(row.asLevelOnly),
       },
       update: {
         syllabusTitle: row.syllabusTitle?.trim() || null,
@@ -243,10 +371,14 @@ export async function upsertCieOptionsForSeries(params: {
         subjectId: row.subjectId ?? null,
         notes: row.notes ?? null,
         active: row.active ?? true,
+        asLevelOnly: row.asLevelOnly ?? undefined,
       },
     });
     upserted += 1;
   }
+
+  const { reclassifyCieOptionsForSeries } = await import("@/lib/cie/official-catalogue");
+  await reclassifyCieOptionsForSeries({ examSeriesId: params.examSeriesId });
 
   return { upserted };
 }

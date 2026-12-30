@@ -4,6 +4,13 @@ import { requireAuth } from "@/lib/auth/require-auth";
 import { canManageRegistrationWindows } from "@/lib/auth/permissions";
 import { upsertCieOptionsForSeries, type CieOptionImportRow } from "@/lib/cie/catalog";
 import { assertCieWindow, listCieOptionsForSeries } from "@/lib/cie/catalog";
+import {
+  confirmCieOptionClassification,
+  importOfficialCieCatalogue,
+  parseOfficialCatalogueCsv,
+  parseOfficialCatalogueJson,
+  reclassifyCieOptionsForSeries,
+} from "@/lib/cie/official-catalogue";
 import { RegistrationError } from "@/lib/registrations/errors";
 import { prisma } from "@/lib/prisma";
 
@@ -43,16 +50,34 @@ export async function POST(request: NextRequest) {
 
   const body = await request.json();
   const data = parseJsonBody<{
+    action?: "save" | "import-official" | "confirm" | "reclassify";
     examBoardId?: string;
-    examSeriesId: string;
-    rows: CieOptionImportRow[];
-  }>(body, ["examSeriesId"]);
+    examSeriesId?: string;
+    optionId?: string;
+    rows?: CieOptionImportRow[];
+    catalogue?: unknown;
+    csv?: string;
+    sourceKind?: string;
+    sourceLabel?: string;
+    sourceVersion?: string;
+  }>(body, []);
 
-  if (!data || !Array.isArray(data.rows)) {
-    return jsonError("examSeriesId and rows[] are required");
-  }
+  if (!data) return jsonError("Invalid body");
 
   try {
+    const action = data.action ?? "save";
+
+    if (action === "confirm") {
+      if (!data.optionId) return jsonError("optionId is required");
+      const option = await confirmCieOptionClassification({
+        optionId: data.optionId,
+        actorUserId: auth.user.id,
+      });
+      return NextResponse.json({ option });
+    }
+
+    if (!data.examSeriesId) return jsonError("examSeriesId is required");
+
     let examBoardId = data.examBoardId;
     if (!examBoardId) {
       const series = await prisma.examSeries.findUnique({
@@ -61,6 +86,30 @@ export async function POST(request: NextRequest) {
       });
       if (!series) return jsonError("Exam series not found", 404);
       examBoardId = series.examBoardId;
+    }
+
+    if (action === "reclassify") {
+      const result = await reclassifyCieOptionsForSeries({ examSeriesId: data.examSeriesId });
+      return NextResponse.json(result);
+    }
+
+    if (action === "import-official") {
+      const payload = data.csv
+        ? parseOfficialCatalogueCsv(data.csv)
+        : parseOfficialCatalogueJson(data.catalogue);
+      const result = await importOfficialCieCatalogue({
+        examBoardId,
+        examSeriesId: data.examSeriesId,
+        payload,
+        sourceKind: data.sourceKind ?? payload.sourceKind,
+        sourceLabel: data.sourceLabel ?? payload.sourceLabel,
+        sourceVersion: data.sourceVersion ?? payload.sourceVersion,
+      });
+      return NextResponse.json(result, { status: 201 });
+    }
+
+    if (!Array.isArray(data.rows)) {
+      return jsonError("examSeriesId and rows[] are required");
     }
 
     const result = await upsertCieOptionsForSeries({
