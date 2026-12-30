@@ -443,6 +443,96 @@ describe("CIE registration guide", () => {
     ).toBe("IC");
   });
 
+  it("still asks 9618 wizard questions when official titles and stored routes are missing", () => {
+    const untitled = [
+      option({
+        syllabusCode: "9618",
+        optionCode: "AZ",
+        qualificationLevel: null,
+        derivedRoute: "UNKNOWN",
+        componentCodes: ["13", "23", "33", "43"],
+        components: [
+          { code: "13", title: null, kind: "EXAMINATION" },
+          { code: "23", title: null, kind: "EXAMINATION" },
+          { code: "33", title: null, kind: "EXAMINATION" },
+          { code: "43", title: null, kind: "EXAMINATION" },
+        ],
+      }),
+      option({
+        syllabusCode: "9618",
+        optionCode: "BZ",
+        qualificationLevel: null,
+        derivedRoute: "UNKNOWN",
+        componentCodes: ["33", "43", "89"],
+        carryForwardComponentCodes: ["89"],
+        components: [
+          { code: "33", title: null, kind: "EXAMINATION" },
+          { code: "43", title: null, kind: "EXAMINATION" },
+          { code: "89", title: null, kind: "CARRY_FORWARD" },
+        ],
+      }),
+      option({
+        syllabusCode: "9618",
+        optionCode: "CU",
+        qualificationLevel: null,
+        derivedRoute: "UNKNOWN",
+        componentCodes: ["33", "43", "98"],
+        carryForwardComponentCodes: ["98"],
+        components: [
+          { code: "33", title: null, kind: "EXAMINATION" },
+          { code: "43", title: null, kind: "EXAMINATION" },
+          { code: "98", title: null, kind: "CARRY_FORWARD" },
+        ],
+      }),
+      option({
+        syllabusCode: "9618",
+        optionCode: "FU",
+        qualificationLevel: null,
+        derivedRoute: "UNKNOWN",
+        componentCodes: ["13", "23", "33", "43", "89", "98"],
+        carryForwardComponentCodes: ["89", "98"],
+        components: [
+          { code: "13", title: null, kind: "EXAMINATION" },
+          { code: "23", title: null, kind: "EXAMINATION" },
+          { code: "33", title: null, kind: "EXAMINATION" },
+          { code: "43", title: null, kind: "EXAMINATION" },
+          { code: "89", title: null, kind: "CARRY_FORWARD" },
+          { code: "98", title: null, kind: "CARRY_FORWARD" },
+        ],
+      }),
+      option({
+        syllabusCode: "9618",
+        optionCode: "SZ",
+        qualificationLevel: null,
+        derivedRoute: "UNKNOWN",
+        componentCodes: ["13", "23"],
+        components: [
+          { code: "13", title: null, kind: "EXAMINATION" },
+          { code: "23", title: null, kind: "EXAMINATION" },
+        ],
+      }),
+    ];
+
+    expect(nextCieGuideQuestion(untitled, {})?.prompt).toBe("What are you taking this series?");
+    expect(
+      nextCieGuideQuestion(untitled, { qualificationGoal: "A_LEVEL" })?.prompt,
+    ).toBe("Do you have AS results from the last 13 months to use?");
+    expect(resolveCieGuideOption(untitled, { qualificationGoal: "AS" })?.optionCode).toBe("SZ");
+    expect(
+      resolveCieGuideOption(untitled, {
+        qualificationGoal: "A_LEVEL",
+        previousAsUse: "NONE",
+      })?.optionCode,
+    ).toBe("AZ");
+    expect(
+      nextCieGuideQuestion(untitled, {
+        qualificationGoal: "A_LEVEL",
+        previousAsUse: "A2_ONLY",
+      })?.id,
+    ).toBe("previousSeries");
+    expect(cieGuideNeedsFallbackChoice(untitled, {})).toBe(false);
+  });
+
   it("uses a fallback choice when remaining options cannot be split by student questions", () => {
     const unclear = [
       option({ optionCode: "AY", componentCodes: ["12"], components: [component("12", "Paper 12")] }),

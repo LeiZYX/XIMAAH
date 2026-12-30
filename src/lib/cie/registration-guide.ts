@@ -1,3 +1,4 @@
+import { parseAllowedPreviousSeries } from "@/lib/cie/entry-classification";
 import { isCieALevelEntryPath } from "@/lib/cie/student-display";
 
 export type CieGuideComponent = {
@@ -83,39 +84,142 @@ function routeOf(option: CieGuideOption): string {
   return (option.derivedRoute ?? "UNKNOWN").trim().toUpperCase();
 }
 
+function knownRoute(route: string): boolean {
+  return route === "AS_ONLY" || route === "LINEAR" || route === "STAGED" || route === "BEST_OF_BOTH";
+}
+
+function sittingKey(option: CieGuideOption): string {
+  return [...sittingCodes(option)].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).join(",");
+}
+
+function isProperSubset(inner: string[], outer: string[]): boolean {
+  if (inner.length === 0 || inner.length >= outer.length) return false;
+  const outerSet = new Set(outer);
+  return inner.every((code) => outerSet.has(code));
+}
+
+function carryForwardSeries(option: CieGuideOption): string[] {
+  const fromField = (option.allowedPreviousSeries ?? []).map((series) => series.trim()).filter(Boolean);
+  if (fromField.length > 0) return fromField;
+  const found = new Set<string>();
+  for (const component of option.components ?? []) {
+    if (component.kind !== "CARRY_FORWARD" && !(option.carryForwardComponentCodes ?? []).includes(component.code)) {
+      continue;
+    }
+    for (const series of parseAllowedPreviousSeries(component.title)) found.add(series);
+  }
+  return SERIES_ORDER.filter((series) => found.has(series));
+}
+
+function carryForwardLabel(option: CieGuideOption): string {
+  const titles = (option.components ?? [])
+    .filter(
+      (component) =>
+        component.kind === "CARRY_FORWARD" ||
+        (option.carryForwardComponentCodes ?? []).includes(component.code),
+    )
+    .map((component) => component.title?.trim() || component.code)
+    .filter(Boolean);
+  return titles.join("; ");
+}
+
+/** Fill missing AS-only / route / previous-series data from option structure and titles. */
+export function enrichCieGuideOptions(options: CieGuideOption[]): CieGuideOption[] {
+  const noCarry = options.filter((option) => !hasCarryForward(option));
+  const linearLike = noCarry.filter((option) => {
+    const sitting = sittingCodes(option);
+    return !noCarry.some(
+      (other) => other !== option && isProperSubset(sitting, sittingCodes(other)),
+    );
+  });
+  const asOnlyLike = noCarry.filter((option) => {
+    if (option.asLevelOnly || routeOf(option) === "AS_ONLY") return true;
+    const sitting = sittingCodes(option);
+    return linearLike.some((linear) => isProperSubset(sitting, sittingCodes(linear)));
+  });
+
+  return options.map((option) => {
+    const storedRoute = routeOf(option);
+    const series = carryForwardSeries(option);
+    let derivedRoute = storedRoute;
+    let asLevelOnly = Boolean(option.asLevelOnly) || storedRoute === "AS_ONLY";
+
+    if (!knownRoute(storedRoute)) {
+      if (asOnlyLike.includes(option) && !hasCarryForward(option)) {
+        derivedRoute = "AS_ONLY";
+        asLevelOnly = true;
+      } else if (!hasCarryForward(option)) {
+        derivedRoute = "LINEAR";
+      } else if (series.length >= 2) {
+        derivedRoute = "BEST_OF_BOTH";
+      } else if (
+        linearLike.some((linear) => sittingKey(option) === sittingKey(linear)) ||
+        asOnlyLike.some((asOption) =>
+          sittingCodes(asOption).every((code) => sittingCodes(option).includes(code)),
+        )
+      ) {
+        derivedRoute = "BEST_OF_BOTH";
+      } else {
+        derivedRoute = "STAGED";
+      }
+    } else if (storedRoute === "AS_ONLY") {
+      asLevelOnly = true;
+    }
+
+    return {
+      ...option,
+      asLevelOnly,
+      derivedRoute,
+      allowedPreviousSeries: series.length > 0 ? series : option.allowedPreviousSeries,
+    };
+  });
+}
+
 function titlesHave(option: CieGuideOption, pattern: RegExp): boolean {
   return sittingTitles(option).some((title) => pattern.test(title));
 }
 
 function syllabusIsALevel(options: CieGuideOption[]): boolean {
-  return options.some(
-    (option) =>
+  return options.some((option) => {
+    if (
       isCieALevelEntryPath({
         qualificationLevel: option.qualificationLevel,
         asLevelOnly: option.asLevelOnly,
       }) ||
       isAsOnly(option) ||
-      (option.components ?? []).some((component) => /\bAS Mark\b/i.test(component.title ?? "")),
-  );
+      (option.components ?? []).some((component) => /\bAS Mark\b/i.test(component.title ?? ""))
+    ) {
+      return true;
+    }
+    const name = `${option.qualificationLevel ?? ""} ${option.qualificationName ?? ""}`;
+    if (/\bA[\s-]?Level\b|\bAS Level\b/i.test(name)) return true;
+    const route = routeOf(option);
+    return route === "AS_ONLY" || route === "STAGED" || route === "BEST_OF_BOTH";
+  });
 }
 
 function uniqueValues(values: string[]): string[] {
   return [...new Set(values.filter(Boolean))];
 }
 
-function previousSeriesChoices(options: CieGuideOption[]): string[] {
+function previousSeriesChoices(options: CieGuideOption[]): Array<{ value: string; label: string }> {
   const found = new Set<string>();
   for (const option of options) {
-    for (const series of option.allowedPreviousSeries ?? []) {
-      const normalized = series.trim();
-      if (normalized) found.add(normalized);
+    for (const series of carryForwardSeries(option)) found.add(series);
+  }
+  if (found.size >= 2) {
+    const ordered: string[] = SERIES_ORDER.filter((series) => found.has(series));
+    for (const series of found) {
+      if (!ordered.includes(series)) ordered.push(series);
     }
+    return ordered.map((value) => ({ value, label: value }));
   }
-  const ordered: string[] = SERIES_ORDER.filter((series) => found.has(series));
-  for (const series of found) {
-    if (!ordered.includes(series)) ordered.push(series);
+
+  const labels = uniqueValues(options.map(carryForwardLabel));
+  if (labels.length >= 2) {
+    return labels.map((value) => ({ value, label: value }));
   }
-  return ordered;
+  return [];
 }
 
 function practicalVariantChoices(options: CieGuideOption[]): Array<{ value: string; label: string }> {
@@ -150,7 +254,7 @@ export function filterCieGuideOptions(
   options: CieGuideOption[],
   answers: CieGuideAnswers,
 ): CieGuideOption[] {
-  return options.filter((option) => {
+  return enrichCieGuideOptions(options).filter((option) => {
     if (answers.fallbackOptionCode && option.optionCode !== answers.fallbackOptionCode) {
       return false;
     }
@@ -165,8 +269,12 @@ export function filterCieGuideOptions(
     if (answers.previousAsUse === "A2_ONLY" && routeOf(option) !== "STAGED") return false;
     if (answers.previousAsUse === "RESIT_BEST" && routeOf(option) !== "BEST_OF_BOTH") return false;
     if (answers.previousSeries && routeOf(option) === "STAGED") {
-      const allowed = option.allowedPreviousSeries ?? [];
+      const allowed = carryForwardSeries(option);
       if (allowed.length > 0 && !allowed.includes(answers.previousSeries)) return false;
+      if (allowed.length === 0) {
+        const label = carryForwardLabel(option);
+        if (label && label !== answers.previousSeries) return false;
+      }
     }
     if (answers.tier === "CORE" && !titlesHave(option, /\bCore\b/i)) return false;
     if (answers.tier === "EXTENDED" && !titlesHave(option, /\bExtended\b/i)) return false;
@@ -193,10 +301,11 @@ export function nextCieGuideQuestion(
   options: CieGuideOption[],
   answers: CieGuideAnswers,
 ): CieGuideQuestion | null {
-  const remaining = filterCieGuideOptions(options, answers);
+  const prepared = enrichCieGuideOptions(options);
+  const remaining = filterCieGuideOptions(prepared, answers);
   if (remaining.length <= 1) return null;
 
-  if (syllabusIsALevel(options) && !answers.qualificationGoal) {
+  if (syllabusIsALevel(prepared) && !answers.qualificationGoal) {
     const hasAs = remaining.some(isAsOnly);
     const hasALevel = remaining.some((option) => !isAsOnly(option));
     if (hasAs && hasALevel) {
@@ -211,7 +320,7 @@ export function nextCieGuideQuestion(
     }
   }
 
-  if (syllabusIsALevel(options) && answers.qualificationGoal !== "AS" && !answers.previousAsUse) {
+  if (syllabusIsALevel(prepared) && answers.qualificationGoal !== "AS" && !answers.previousAsUse) {
     const routes = new Set(remaining.map(routeOf));
     const choices: Array<{ value: string; label: string }> = [];
     if (routes.has("LINEAR") || remaining.some((option) => !hasCarryForward(option) && !isAsOnly(option))) {
@@ -241,7 +350,7 @@ export function nextCieGuideQuestion(
       return {
         id: "previousSeries",
         prompt: "Which series are those AS results from?",
-        choices: series.map((value) => ({ value, label: value })),
+        choices: series,
       };
     }
   }
@@ -324,6 +433,22 @@ export function cieGuideNeedsFallbackChoice(
 ): boolean {
   const remaining = filterCieGuideOptions(options, answers);
   return remaining.length > 1 && nextCieGuideQuestion(options, answers) === null;
+}
+
+export function cieGuideQuestionNumber(
+  options: CieGuideOption[],
+  answers: CieGuideAnswers,
+): number {
+  const asked = [
+    answers.qualificationGoal,
+    answers.previousAsUse,
+    answers.previousSeries,
+    answers.tier,
+    answers.practical,
+    answers.practicalVariant,
+    answers.coursework,
+  ].filter(Boolean).length;
+  return nextCieGuideQuestion(options, answers) ? asked + 1 : asked;
 }
 
 export function cieGuidePathLabel(option: CieGuideOption, answers: CieGuideAnswers): string {

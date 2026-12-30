@@ -6,6 +6,7 @@ import type { CieOptionRow } from "@/components/registrations/CieOptionRegistrat
 import {
   cieGuideNeedsFallbackChoice,
   cieGuidePathLabel,
+  cieGuideQuestionNumber,
   filterCieGuideOptions,
   nextCieGuideQuestion,
   resolveCieGuideOption,
@@ -29,6 +30,11 @@ type SyllabusSession = {
   startTime?: string | null;
 };
 
+type SyllabusPaper = {
+  paperCode: string;
+  paperTitle: string;
+};
+
 function matchesSyllabusQuery(label: string, query: string): boolean {
   const haystack = label.toLowerCase();
   const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -36,7 +42,26 @@ function matchesSyllabusQuery(label: string, query: string): boolean {
   return tokens.every((token) => haystack.includes(token));
 }
 
-function toGuideOption(row: CieOptionRow): CieGuideOption {
+function toGuideOption(
+  row: CieOptionRow,
+  titles: Map<string, string>,
+): CieGuideOption {
+  const components = (row.components ?? row.componentCodes.map((code) => ({
+    code,
+    title: null,
+    kind: (row.carryForwardComponentCodes ?? []).includes(code)
+      ? ("CARRY_FORWARD" as const)
+      : (row.otherComponentCodes ?? []).includes(code)
+        ? ("OTHER" as const)
+        : ("EXAMINATION" as const),
+  }))).map((component) => {
+    const code = normalizeComponentCode(component.code) || component.code;
+    return {
+      ...component,
+      code,
+      title: component.title?.trim() || titles.get(code) || null,
+    };
+  });
   return {
     optionCode: row.optionCode,
     syllabusCode: row.syllabusCode,
@@ -49,7 +74,7 @@ function toGuideOption(row: CieOptionRow): CieGuideOption {
     allowedPreviousSeries: row.allowedPreviousSeries,
     qualificationLevel: row.qualificationLevel,
     qualificationName: row.qualificationName,
-    components: row.components,
+    components,
   };
 }
 
@@ -71,7 +96,9 @@ export function CieRegistrationGuideModal({
   const [syllabusOpen, setSyllabusOpen] = useState(false);
   const [answers, setAnswers] = useState<CieGuideAnswers>({});
   const [answerOrder, setAnswerOrder] = useState<CieGuideQuestionId[]>([]);
+  const [answerLabels, setAnswerLabels] = useState<Partial<Record<CieGuideQuestionId, string>>>({});
   const [sessions, setSessions] = useState<SyllabusSession[]>([]);
+  const [papers, setPapers] = useState<SyllabusPaper[]>([]);
   const [hasPreviousResults, setHasPreviousResults] = useState<"yes" | "no" | "">("");
   const [carrySource, setCarrySource] = useState<"INTERNAL" | "EXTERNAL">("INTERNAL");
   const [externalCentre, setExternalCentre] = useState("");
@@ -152,9 +179,25 @@ export function CieRegistrationGuideModal({
     matchesSyllabusQuery(row.label, syllabusOpen ? syllabusQuery : ""),
   );
 
+  const titleLookup = useMemo(() => {
+    const titles = new Map<string, string>();
+    for (const paper of papers) {
+      const code = normalizeComponentCode(paper.paperCode) || paper.paperCode;
+      if (code && paper.paperTitle && !titles.has(code)) titles.set(code, paper.paperTitle);
+    }
+    for (const session of sessions) {
+      const code = normalizeComponentCode(session.paperCode) || session.paperCode;
+      if (code && session.paperTitle && !titles.has(code)) titles.set(code, session.paperTitle);
+    }
+    return titles;
+  }, [papers, sessions]);
+
   const optionsForSyllabus = useMemo(
-    () => options.filter((row) => row.syllabusCode === syllabusCode).map(toGuideOption),
-    [options, syllabusCode],
+    () =>
+      options
+        .filter((row) => row.syllabusCode === syllabusCode)
+        .map((row) => toGuideOption(row, titleLookup)),
+    [options, syllabusCode, titleLookup],
   );
 
   const remaining = filterCieGuideOptions(optionsForSyllabus, answers);
@@ -175,12 +218,22 @@ export function CieRegistrationGuideModal({
     if (subjectId) params.set("subjectId", subjectId);
     fetch(`/api/cie/sessions?${params.toString()}`)
       .then(async (res) => {
-        const data = (await res.json()) as { sessions?: SyllabusSession[]; error?: string };
+        const data = (await res.json()) as {
+          sessions?: SyllabusSession[];
+          papers?: SyllabusPaper[];
+          error?: string;
+        };
         if (!res.ok) throw new Error(data.error ?? "Failed to load sessions");
-        if (!cancelled) setSessions(data.sessions ?? []);
+        if (!cancelled) {
+          setSessions(data.sessions ?? []);
+          setPapers(data.papers ?? []);
+        }
       })
       .catch(() => {
-        if (!cancelled) setSessions([]);
+        if (!cancelled) {
+          setSessions([]);
+          setPapers([]);
+        }
       });
     return () => {
       cancelled = true;
@@ -214,7 +267,9 @@ export function CieRegistrationGuideModal({
     setSyllabusCode(nextCode);
     setAnswers({});
     setAnswerOrder([]);
+    setAnswerLabels({});
     setSessions([]);
+    setPapers([]);
     setHasPreviousResults("");
     setCarrySource("INTERNAL");
     setExternalCentre("");
@@ -222,9 +277,10 @@ export function CieRegistrationGuideModal({
     setError(null);
   }
 
-  function answerQuestion(id: CieGuideQuestionId, value: string) {
+  function answerQuestion(id: CieGuideQuestionId, value: string, label: string) {
     setAnswers((current) => ({ ...current, [id]: value, fallbackOptionCode: undefined }));
     setAnswerOrder((current) => [...current.filter((item) => item !== id), id]);
+    setAnswerLabels((current) => ({ ...current, [id]: label }));
     setHasPreviousResults("");
     setError(null);
   }
@@ -245,6 +301,11 @@ export function CieRegistrationGuideModal({
       const next = { ...current };
       delete next[last];
       next.fallbackOptionCode = undefined;
+      return next;
+    });
+    setAnswerLabels((current) => {
+      const next = { ...current };
+      delete next[last];
       return next;
     });
     setHasPreviousResults("");
@@ -414,16 +475,32 @@ export function CieRegistrationGuideModal({
 
           {loading ? <p className="text-sm text-slate-600">Loading CIE options…</p> : null}
 
+          {syllabusCode && answerOrder.length > 0 ? (
+            <ol className="space-y-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+              {answerOrder.map((id, index) => {
+                const label = answerLabels[id];
+                if (!label) return null;
+                return (
+                  <li key={id}>
+                    Question {index + 1}: {label}
+                  </li>
+                );
+              })}
+            </ol>
+          ) : null}
+
           {syllabusCode && question ? (
             <fieldset className="space-y-2">
-              <legend className="text-sm font-medium text-slate-800">{question.prompt}</legend>
+              <legend className="text-sm font-medium text-slate-800">
+                Question {cieGuideQuestionNumber(optionsForSyllabus, answers)}: {question.prompt}
+              </legend>
               {question.choices.map((choice) => (
                 <label key={choice.value} className="flex items-center gap-2 text-sm">
                   <input
                     type="radio"
                     name={`cie-guide-${question.id}`}
                     checked={answers[question.id] === choice.value}
-                    onChange={() => answerQuestion(question.id, choice.value)}
+                    onChange={() => answerQuestion(question.id, choice.value, choice.label)}
                   />
                   {choice.label}
                 </label>

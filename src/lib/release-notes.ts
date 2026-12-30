@@ -9,9 +9,22 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.3";
+export const CURRENT_VERSION = "1.8.4";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.4",
+    releaseDate: "2026-12-30",
+    summary:
+      "Cambridge Registration Guide now asks step-by-step questions such as AS Level or A Level, and whether previous AS results will be used.",
+    changes: [
+      "After a syllabus is chosen, Registration Guide asks Question 1, Question 2, and later questions in order, instead of listing option combinations first",
+      "The guide can still choose the matching option when official component titles or stored entry routes are missing",
+    ],
+    bugFixes: [
+      "Registration Guide no longer skips the AS / A Level and previous-result questions for syllabi such as 9618",
+    ],
+  },
   {
     version: "1.8.3",
     releaseDate: "2026-12-30",

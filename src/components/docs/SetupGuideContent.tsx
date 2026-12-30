@@ -153,8 +153,8 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
             <span className="font-medium">CIE:</span> Quick register lets students search a{" "}
             <span className="font-medium">syllabus</span>, choose an Entry Option, then Register.
             Registration Guide on the right of Cambridge Quick register opens a centre dialog that
-            asks what the student is taking, selects the matching option, and adds it to the open
-            list after Register. The student page shows that option’s components, with Examination
+            asks what the student is taking, one question at a time, selects the matching option,
+            and adds it to the open list after Register. The student page shows that option’s components, with Examination
             and Carry forward listed separately. Carry-forward options collect this school or
             another centre’s centre number and candidate number. The Exams Office reviews those
             records before lock and billing. Sitting papers still expand to sessions for fees and
