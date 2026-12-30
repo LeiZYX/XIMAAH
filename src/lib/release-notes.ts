@@ -9,9 +9,21 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.0";
+export const CURRENT_VERSION = "1.8.1";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.1",
+    releaseDate: "2026-12-30",
+    summary:
+      "My Exam Registrations adds Quick Register and My Registration shortcuts on each exam board tab, and Cambridge uses the same Quick register layout.",
+    changes: [
+      "Each exam board tab on My Exam Registrations has Quick Register and My Registration shortcuts that jump to the quick register form or the latest registration list",
+      "Quick register lists only currently open registration windows; search results appear under the form, and Register opens that board's open registration list",
+      "Switching exam board tabs clears the current search and results",
+      "Cambridge student registration uses the Quick register heading and the same layout as Edexcel and AQA; registration cards no longer show Edit Registration",
+    ],
+  },
   {
     version: "1.8.0",
     releaseDate: "2026-12-30",

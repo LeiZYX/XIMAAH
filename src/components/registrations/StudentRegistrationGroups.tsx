@@ -42,7 +42,8 @@ interface StudentRegistrationGroupsProps {
   onRefresh?: () => void;
   examBoardId?: string;
   examBoardCode?: string;
-  hideEditRegistration?: boolean;
+  sectionId?: string;
+  latestCardId?: string;
 }
 
 function LateEntryWindowCard({
@@ -127,13 +128,11 @@ function WindowCard({
   actionId,
   onRemove,
   onRefresh,
-  hideEditRegistration = false,
 }: {
   group: ReturnType<typeof groupRegistrationsByWindow>[number];
   actionId: string | null;
   onRemove: (id: string) => void;
   onRefresh?: () => void;
-  hideEditRegistration?: boolean;
 }) {
   const [expanded, setExpanded] = useState(group.cardStatus === "Open");
   const [printOpen, setPrintOpen] = useState(false);
@@ -141,7 +140,6 @@ function WindowCard({
     () => groupExamsByBoardAndSubject(group.registrations),
     [group.registrations],
   );
-  const isOpen = group.cardStatus === "Open";
   const isLocked = group.cardStatus === "Locked";
 
   return (
@@ -253,22 +251,13 @@ function WindowCard({
         </dl>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {isOpen && !hideEditRegistration ? (
-            <Link
-              href="/calendar"
-              className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
-            >
-              Edit Registration
-            </Link>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setExpanded((value) => !value)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-            >
-              {expanded ? "Hide Details" : "View Details"}
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => setExpanded((value) => !value)}
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            {expanded ? "Hide Details" : "View Details"}
+          </button>
           <Link
             href="/calendar?view=my"
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
@@ -441,7 +430,8 @@ export function StudentRegistrationGroups({
   onRefresh,
   examBoardId,
   examBoardCode,
-  hideEditRegistration = false,
+  sectionId,
+  latestCardId,
 }: StudentRegistrationGroupsProps) {
   const boardRegistrations = useMemo(() => {
     if (!examBoardId && !examBoardCode) return registrations;
@@ -489,29 +479,39 @@ export function StudentRegistrationGroups({
     return false;
   });
 
+  const latestGroup =
+    groups.find((group) => group.cardStatus === "Open") ?? groups[0] ?? null;
+
   if (groups.length === 0 && !lateEntryLoading && boardLateEntryWindows.length === 0) {
     return (
-      <Card>
-        <p className="text-sm text-slate-600">
-          {examBoardId || examBoardCode
-            ? "No registrations for this exam board yet."
-            : "You have not selected any exams yet. Browse the calendar to add exams during an open registration window."}
-        </p>
-      </Card>
+      <div id={sectionId} tabIndex={-1} className="scroll-mt-24">
+        <Card>
+          <p className="text-sm text-slate-600">
+            {examBoardId || examBoardCode
+              ? "No registrations for this exam board yet."
+              : "You have not selected any exams yet. Browse the calendar to add exams during an open registration window."}
+          </p>
+        </Card>
+      </div>
     );
   }
 
   return (
-    <div className="space-y-5">
+    <div id={sectionId} tabIndex={-1} className="scroll-mt-24 space-y-5">
       {groups.map((group) => (
-        <WindowCard
+        <div
           key={group.windowId}
-          group={group}
-          actionId={actionId}
-          onRemove={onRemove}
-          onRefresh={handleRefresh}
-          hideEditRegistration={hideEditRegistration}
-        />
+          id={latestGroup?.windowId === group.windowId ? latestCardId : undefined}
+          tabIndex={latestGroup?.windowId === group.windowId && latestCardId ? -1 : undefined}
+          className="scroll-mt-24"
+        >
+          <WindowCard
+            group={group}
+            actionId={actionId}
+            onRemove={onRemove}
+            onRefresh={handleRefresh}
+          />
+        </div>
       ))}
       {boardLateEntryWindows.map((window) => (
         <LateEntryWindowCard key={window.id} window={window} onRefresh={handleRefresh} />

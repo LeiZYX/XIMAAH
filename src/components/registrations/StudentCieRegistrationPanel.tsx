@@ -4,20 +4,28 @@ import { useCallback, useEffect, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { CieOptionRegistrationForm } from "@/components/registrations/CieOptionRegistrationForm";
 import { isCieExamBoard } from "@/lib/exam-boards/branch";
+import { isStudentQuickRegisterWindowOpen } from "@/lib/registrations/student-groups";
 
 type OpenWindow = {
   id: string;
   title: string;
+  status?: string;
+  studentState?: string;
+  studentSelfRegistrationEnabled?: boolean;
+  studentRegistrationOpenAt?: string;
+  studentRegistrationCloseAt?: string;
   examBoard: { code: string; name: string };
 };
 
 interface StudentCieRegistrationPanelProps {
   onChanged?: () => void;
+  onRegistered?: () => void;
   active?: boolean;
 }
 
 export function StudentCieRegistrationPanel({
   onChanged,
+  onRegistered,
   active = true,
 }: StudentCieRegistrationPanelProps) {
   const [windows, setWindows] = useState<OpenWindow[]>([]);
@@ -33,7 +41,11 @@ export function StudentCieRegistrationPanel({
     }
     const data = (await res.json()) as OpenWindow[];
     const list = Array.isArray(data) ? data : [];
-    const cie = list.filter((w) => isCieExamBoard(w.examBoard?.code ?? "", w.examBoard?.name));
+    const cie = list.filter(
+      (w) =>
+        isCieExamBoard(w.examBoard?.code ?? "", w.examBoard?.name) &&
+        isStudentQuickRegisterWindowOpen(w),
+    );
     setWindows(cie);
     setWindowId((current) =>
       cie.some((window) => window.id === current) ? current : (cie[0]?.id ?? ""),
@@ -68,10 +80,10 @@ export function StudentCieRegistrationPanel({
   return (
     <Card className="space-y-4">
       <div>
-        <h2 className="text-base font-semibold text-slate-900">Cambridge (CIE) registration</h2>
+        <h2 className="text-base font-semibold text-slate-900">Quick register</h2>
         <p className="text-sm text-slate-600">
-          Search a syllabus, choose an entry option, then Register. Carry-forward options ask
-          whether you have previous results.
+          Choose a registration window, search a syllabus, choose an entry option, then Register.
+          Carry-forward options ask whether you have previous results.
         </p>
       </div>
 
@@ -94,7 +106,10 @@ export function StudentCieRegistrationPanel({
         <CieOptionRegistrationForm
           registrationWindowId={windowId}
           variant="student"
-          onSuccess={() => onChanged?.()}
+          onSuccess={() => {
+            onChanged?.();
+            onRegistered?.();
+          }}
         />
       ) : null}
     </Card>

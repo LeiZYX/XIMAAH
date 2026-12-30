@@ -9,6 +9,37 @@ import { StudentSessionQuickRegister } from "@/components/registrations/StudentS
 import { resolveExamBoardBranch } from "@/lib/exam-boards/branch";
 import type { StudentRegistrationRow } from "@/lib/registrations/student-groups";
 
+function quickRegisterSectionId(slug: string) {
+  return `quick-register-${slug}`;
+}
+
+function myRegistrationSectionId(slug: string) {
+  return `my-registration-${slug}`;
+}
+
+function myRegistrationLatestId(slug: string) {
+  return `my-registration-latest-${slug}`;
+}
+
+function scrollToSection(id: string) {
+  const node = document.getElementById(id);
+  if (!node) return;
+  node.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (node instanceof HTMLElement) {
+    node.focus({ preventScroll: true });
+  }
+}
+
+function scrollToMyRegistration(slug: string) {
+  const latest = document.getElementById(myRegistrationLatestId(slug));
+  if (latest) {
+    latest.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (latest instanceof HTMLElement) latest.focus({ preventScroll: true });
+    return;
+  }
+  scrollToSection(myRegistrationSectionId(slug));
+}
+
 export function StudentRegistrationsClient() {
   const { tabs, selected, loading: boardsLoading, selectBoard, reloadBoards } =
     useStudentBoardTab();
@@ -16,6 +47,8 @@ export function StudentRegistrationsClient() {
   const [loading, setLoading] = useState(true);
   const [actionId, setActionId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [searchResetKey, setSearchResetKey] = useState(0);
+  const [pendingRegistrationScroll, setPendingRegistrationScroll] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -37,6 +70,16 @@ export function StudentRegistrationsClient() {
     void load();
   }, [load]);
 
+  useEffect(() => {
+    if (!pendingRegistrationScroll || loading) return;
+    const slug = pendingRegistrationScroll;
+    const frame = window.requestAnimationFrame(() => {
+      scrollToMyRegistration(slug);
+      setPendingRegistrationScroll(null);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [loading, pendingRegistrationScroll, registrations]);
+
   async function handleRemove(id: string) {
     setActionId(id);
     setError(null);
@@ -55,9 +98,17 @@ export function StudentRegistrationsClient() {
   }
 
   function handleBoardChange(slug: string) {
+    if (selected?.slug && selected.slug !== slug) {
+      setSearchResetKey((value) => value + 1);
+    }
     selectBoard(slug);
     void reloadBoards();
     void load();
+  }
+
+  async function handleRegistered(slug: string) {
+    setPendingRegistrationScroll(slug);
+    await load();
   }
 
   return (
@@ -82,7 +133,6 @@ export function StudentRegistrationsClient() {
       {tabs.map((tab) => {
         const active = selected?.slug === tab.slug;
         const branch = resolveExamBoardBranch(tab.code, tab.name);
-        const hideEditRegistration = branch !== "CIE";
         return (
           <div
             key={tab.slug}
@@ -90,29 +140,67 @@ export function StudentRegistrationsClient() {
             hidden={!active}
             className={active ? "space-y-6" : "hidden"}
           >
-            {branch === "CIE" ? (
-              <StudentCieRegistrationPanel active={active} onChanged={() => void load()} />
-            ) : (
-              <StudentSessionQuickRegister
-                examBoardId={tab.id}
-                active={active}
-                onChanged={() => void load()}
-              />
-            )}
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
+              <nav
+                aria-label={`${tab.displayName} registration shortcuts`}
+                className="flex gap-2 lg:sticky lg:top-6 lg:w-40 lg:shrink-0 lg:flex-col"
+              >
+                <button
+                  type="button"
+                  onClick={() => scrollToSection(quickRegisterSectionId(tab.slug))}
+                  className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-800 lg:flex-none"
+                >
+                  Quick Register
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToMyRegistration(tab.slug)}
+                  className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-medium text-slate-800 hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-800 lg:flex-none"
+                >
+                  My Registration
+                </button>
+              </nav>
 
-            {loading ? (
-              <p className="text-sm text-slate-600">Loading...</p>
-            ) : (
-              <StudentRegistrationGroups
-                registrations={registrations}
-                actionId={actionId}
-                onRemove={handleRemove}
-                onRefresh={load}
-                examBoardId={tab.id}
-                examBoardCode={tab.code}
-                hideEditRegistration={hideEditRegistration}
-              />
-            )}
+              <div className="min-w-0 flex-1 space-y-6">
+                <div
+                  id={quickRegisterSectionId(tab.slug)}
+                  tabIndex={-1}
+                  className="scroll-mt-24"
+                >
+                  {branch === "CIE" ? (
+                    <StudentCieRegistrationPanel
+                      key={`cie-${tab.slug}-${searchResetKey}`}
+                      active={active}
+                      onChanged={() => void load()}
+                      onRegistered={() => void handleRegistered(tab.slug)}
+                    />
+                  ) : (
+                    <StudentSessionQuickRegister
+                      key={`session-${tab.slug}-${searchResetKey}`}
+                      examBoardId={tab.id}
+                      active={active}
+                      onChanged={() => void load()}
+                      onRegistered={() => void handleRegistered(tab.slug)}
+                    />
+                  )}
+                </div>
+
+                {loading ? (
+                  <p className="text-sm text-slate-600">Loading...</p>
+                ) : (
+                  <StudentRegistrationGroups
+                    registrations={registrations}
+                    actionId={actionId}
+                    onRemove={handleRemove}
+                    onRefresh={load}
+                    examBoardId={tab.id}
+                    examBoardCode={tab.code}
+                    sectionId={myRegistrationSectionId(tab.slug)}
+                    latestCardId={myRegistrationLatestId(tab.slug)}
+                  />
+                )}
+              </div>
+            </div>
           </div>
         );
       })}

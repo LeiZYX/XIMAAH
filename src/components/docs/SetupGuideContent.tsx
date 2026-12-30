@@ -138,16 +138,18 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
           </li>
           <li>
             Students use <span className="font-medium">My Exam Registrations</span> with one tab per
-            configured exam board. A board with no open window still shows its tab.
+            configured exam board. A board with no open window still shows its tab. Each tab has
+            Quick Register and My Registration shortcuts.
           </li>
           <li>
             <span className="font-medium">Edexcel / AQA:</span> students register for{" "}
             <span className="font-medium">Sessions</span> (papers) inside a Registration Window.
-            On My Exam Registrations they can search by window, series, and subject, then Register
-            one session at a time. Calendar Add to list remains available.
+            On My Exam Registrations they can search by an open window, series, and subject, then
+            Register one session at a time. Search results appear under Quick register, and Register
+            opens that board&apos;s registration list. Calendar Add to list remains available.
           </li>
           <li>
-            <span className="font-medium">CIE:</span> students search a{" "}
+            <span className="font-medium">CIE:</span> Quick register lets students search a{" "}
             <span className="font-medium">syllabus</span>, choose an Entry Option, then Register.
             The student page shows that option’s components, with Examination and Carry forward
             listed separately. Carry-forward options collect this school or another centre’s centre

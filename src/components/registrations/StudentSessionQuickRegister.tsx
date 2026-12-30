@@ -2,11 +2,17 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
+import { isStudentQuickRegisterWindowOpen } from "@/lib/registrations/student-groups";
 import type { CalendarEvent } from "@/lib/types";
 
 type OpenWindow = {
   id: string;
   title: string;
+  status?: string;
+  studentState?: string;
+  studentSelfRegistrationEnabled?: boolean;
+  studentRegistrationOpenAt?: string;
+  studentRegistrationCloseAt?: string;
   examBoard: { id: string; code: string; name: string };
   examSeries: { id?: string; name: string; year: number };
   includedExamSessions?: Array<{ examSeriesId?: string; name?: string; year?: number }>;
@@ -163,10 +169,12 @@ export function StudentSessionQuickRegister({
   examBoardId,
   active,
   onChanged,
+  onRegistered,
 }: {
   examBoardId: string;
   active: boolean;
   onChanged?: () => void;
+  onRegistered?: () => void;
 }) {
   const [windows, setWindows] = useState<OpenWindow[]>([]);
   const [sessions, setSessions] = useState<SessionRow[]>([]);
@@ -192,11 +200,16 @@ export function StudentSessionQuickRegister({
       const windowsJson = windowsRes.ok ? await windowsRes.json() : [];
       const calendarJson = calendarRes.ok ? await calendarRes.json() : [];
       const nextWindows = (Array.isArray(windowsJson) ? windowsJson : []).filter(
-        (window: OpenWindow) => window.examBoard?.id === examBoardId,
+        (window: OpenWindow) =>
+          window.examBoard?.id === examBoardId && isStudentQuickRegisterWindowOpen(window),
       ) as OpenWindow[];
+      const openWindowIds = new Set(nextWindows.map((window) => window.id));
       const nextSessions = (Array.isArray(calendarJson) ? calendarJson : [])
         .map((event: CalendarEvent) => sessionFromEvent(event))
-        .filter((row: SessionRow | null): row is SessionRow => Boolean(row));
+        .filter(
+          (row: SessionRow | null): row is SessionRow =>
+            Boolean(row) && openWindowIds.has(row!.windowId),
+        );
       setWindows(nextWindows);
       setSessions(nextSessions);
       setWindowId((current) =>
@@ -276,6 +289,7 @@ export function StudentSessionQuickRegister({
       setMessage("Exam added to your registration list.");
       await load();
       onChanged?.();
+      onRegistered?.();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not register this exam");
     } finally {

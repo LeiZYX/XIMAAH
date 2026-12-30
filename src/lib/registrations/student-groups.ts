@@ -94,6 +94,30 @@ export function isRegistrationWindowOpen(
   );
 }
 
+export function isStudentQuickRegisterWindowOpen(
+  window: {
+    studentState?: string | null;
+    status?: string | null;
+    studentSelfRegistrationEnabled?: boolean | null;
+    studentRegistrationOpenAt?: string | Date | null;
+    studentRegistrationCloseAt?: string | Date | null;
+  },
+  now = Date.now(),
+): boolean {
+  if (window.studentState) return window.studentState === "OPEN";
+  if (window.status && window.status !== "OPEN") return false;
+  if (window.studentSelfRegistrationEnabled === false) return false;
+  if (window.studentRegistrationOpenAt) {
+    const openAt = new Date(window.studentRegistrationOpenAt).getTime();
+    if (!Number.isNaN(openAt) && now < openAt) return false;
+  }
+  if (window.studentRegistrationCloseAt) {
+    const closeAt = new Date(window.studentRegistrationCloseAt).getTime();
+    if (!Number.isNaN(closeAt) && now > closeAt) return false;
+  }
+  return true;
+}
+
 export function registrationStatusLabel(status: string): string {
   switch (status) {
     case "ACTIVE":

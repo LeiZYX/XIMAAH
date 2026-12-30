@@ -87,8 +87,10 @@ Ensure `.env` has `DATA_PROCESSOR_URL=http://localhost:8001` (see `.env.example`
 ### Student registrations and fee statements
 
 - **My Exam Registrations** (`/student/registrations`) uses one tab per configured exam board
+- Each board tab has Quick Register and My Registration shortcuts on the left (or above the form on a small screen)
+- Quick register lists only currently open registration windows. Search results appear under the form; Register opens that board's registration list
 - Pearson Edexcel and Oxford AQA: search by registration window, series, and subject, then register one exam session at a time
-- Cambridge (CIE): search a syllabus, choose an Entry Option, then Register
+- Cambridge (CIE): Quick register — search a syllabus, choose an Entry Option, then Register
 - **My fee statements** (`/student/fee-statements`) uses the same exam board tabs above Filter (All / Unpaid / Paid)
 
 ## Data Model

@@ -61,8 +61,10 @@ export const helpSections: HelpSection[] = [
     paragraphs: [
       "Exam Registrations is where students and authorised staff create and manage entries for exam sessions.",
       "Students open My Exam Registrations and choose an exam board tab. Tabs follow the exam boards configured for the school, such as Pearson Edexcel, Cambridge (CIE), and Oxford AQA.",
+      "Each board tab has Quick Register and My Registration shortcuts. Quick Register jumps to the quick register form. My Registration jumps to the latest registration list for that board.",
+      "Quick register lists only currently open registration windows. Search results appear under the form. After Register, the page opens that board's registration list. Switching tabs clears the current search and results.",
       "On Pearson Edexcel and Oxford AQA, students can search by registration window, series, and subject, then register one exam session at a time. The calendar Add to list action remains available.",
-      "On Cambridge (CIE), students search a syllabus, choose an Entry Option, and register that option. Components for the chosen option are listed for checking; students do not tick papers themselves.",
+      "On Cambridge (CIE), Quick register lets students search a syllabus, choose an Entry Option, and register that option. Components for the chosen option are listed for checking; students do not tick papers themselves.",
       "Each exam board and series uses a registration window with published open and close times. Who can act depends on those times—see Registration timeline below.",
       "After selecting a student and registration window, staff choose the exam sessions to enter and review the summary before saving.",
       "Open a registration record at any time to review entered sessions, print confirmation where available, or request changes according to school policy.",
