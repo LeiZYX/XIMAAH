@@ -52,6 +52,8 @@ export type CieSyllabusOptionRecord = {
   reviewReasons: string[];
   components: CieOptionComponentMeta[];
   guide: ReturnType<typeof buildCieOptionGuide>;
+  qualificationLevel?: string | null;
+  qualificationName?: string | null;
 };
 
 type ComponentLookup = Map<
@@ -407,4 +409,34 @@ export async function resolveSubjectForSyllabus(params: {
     include: { papers: { select: { id: true, code: true } } },
   });
   return subjects.find((s) => s.code.trim().toUpperCase() === code) ?? null;
+}
+
+export async function attachCieOptionQualifications(
+  examBoardId: string,
+  options: CieSyllabusOptionRecord[],
+): Promise<CieSyllabusOptionRecord[]> {
+  if (options.length === 0) return options;
+  const subjects = await prisma.subject.findMany({
+    where: { qualification: { examBoardId } },
+    select: {
+      id: true,
+      code: true,
+      qualification: { select: { level: true, name: true } },
+    },
+  });
+  const byId = new Map(subjects.map((subject) => [subject.id, subject]));
+  const byCode = new Map(
+    subjects.map((subject) => [subject.code.trim().toUpperCase(), subject]),
+  );
+
+  return options.map((option) => {
+    const subject =
+      (option.subjectId ? byId.get(option.subjectId) : undefined) ??
+      byCode.get(option.syllabusCode.trim().toUpperCase());
+    return {
+      ...option,
+      qualificationLevel: subject?.qualification.level ?? null,
+      qualificationName: subject?.qualification.name ?? null,
+    };
+  });
 }

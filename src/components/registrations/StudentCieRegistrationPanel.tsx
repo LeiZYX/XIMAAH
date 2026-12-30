@@ -13,36 +13,65 @@ type OpenWindow = {
 
 interface StudentCieRegistrationPanelProps {
   onChanged?: () => void;
+  active?: boolean;
 }
 
-export function StudentCieRegistrationPanel({ onChanged }: StudentCieRegistrationPanelProps) {
+export function StudentCieRegistrationPanel({
+  onChanged,
+  active = true,
+}: StudentCieRegistrationPanelProps) {
   const [windows, setWindows] = useState<OpenWindow[]>([]);
   const [windowId, setWindowId] = useState("");
+  const [loaded, setLoaded] = useState(false);
 
   const loadWindows = useCallback(async () => {
     const res = await fetch("/api/registration-windows?scope=student&allYears=true");
-    if (!res.ok) return;
+    if (!res.ok) {
+      setWindows([]);
+      setLoaded(true);
+      return;
+    }
     const data = (await res.json()) as OpenWindow[];
     const list = Array.isArray(data) ? data : [];
     const cie = list.filter((w) => isCieExamBoard(w.examBoard?.code ?? "", w.examBoard?.name));
     setWindows(cie);
-    if (cie[0] && !windowId) setWindowId(cie[0].id);
-  }, [windowId]);
+    setWindowId((current) =>
+      cie.some((window) => window.id === current) ? current : (cie[0]?.id ?? ""),
+    );
+    setLoaded(true);
+  }, []);
 
   useEffect(() => {
     void loadWindows();
   }, [loadWindows]);
 
-  if (windows.length === 0) return null;
+  useEffect(() => {
+    if (active) void loadWindows();
+  }, [active, loadWindows]);
+
+  if (!loaded) {
+    return (
+      <Card>
+        <p className="text-sm text-slate-600">Loading Cambridge registration...</p>
+      </Card>
+    );
+  }
+
+  if (windows.length === 0) {
+    return (
+      <Card>
+        <p className="text-sm text-slate-600">No registration window is currently available.</p>
+      </Card>
+    );
+  }
 
   return (
     <Card className="space-y-4">
       <div>
         <h2 className="text-base font-semibold text-slate-900">Cambridge (CIE) registration</h2>
         <p className="text-sm text-slate-600">
-          Search a syllabus, choose a combination, then Register. The option guide shows the route
-          and whether previous results are needed. Carry-forward options ask for this school or
-          another centre.
+          Search a syllabus, choose an entry option, then Register. Carry-forward options ask
+          whether you have previous results.
         </p>
       </div>
 
@@ -64,6 +93,7 @@ export function StudentCieRegistrationPanel({ onChanged }: StudentCieRegistratio
       {windowId ? (
         <CieOptionRegistrationForm
           registrationWindowId={windowId}
+          variant="student"
           onSuccess={() => onChanged?.()}
         />
       ) : null}

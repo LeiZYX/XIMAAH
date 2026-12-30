@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { StudentPortalIdentityBanner } from "@/components/student/StudentPortalIdentityBanner";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StudentFeeStatementsClient } from "./StudentFeeStatementsClient";
@@ -13,7 +14,9 @@ export default function StudentFeeStatementsPage() {
         description="View issued exam and cash-in fee statements and pay online in GBP via WeChat or Alipay."
       />
       <StudentPortalIdentityBanner />
-      <StudentFeeStatementsClient />
+      <Suspense fallback={<p className="text-sm text-slate-600">Loading...</p>}>
+        <StudentFeeStatementsClient />
+      </Suspense>
     </div>
   );
 }

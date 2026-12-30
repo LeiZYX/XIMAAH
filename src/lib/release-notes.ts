@@ -9,9 +9,24 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.7.0";
+export const CURRENT_VERSION = "1.8.0";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.0",
+    releaseDate: "2026-12-30",
+    summary:
+      "My Exam Registrations and My fee statements now use exam board tabs, with subject-search quick registration for Pearson Edexcel and Oxford AQA.",
+    changes: [
+      "My Exam Registrations keeps that title and shows a tab for each configured exam board, including Pearson Edexcel, Cambridge (CIE), and Oxford AQA",
+      "Each board tab lists that board's Open, Closed, and Locked registrations; a board with no open window still has a tab and an empty registration area",
+      "Pearson Edexcel and Oxford AQA students can search by registration window, series, and subject, then register one exam session at a time from My Exam Registrations",
+      "Edexcel and AQA registration cards keep View My Calendar, Remove, lock, print, and adjustment actions; Edit Registration is no longer shown on those cards",
+      "Cambridge registration on the student page uses Entry Option, shows only that option's components by default, and lists Examination and Carry forward separately",
+      "Cambridge student dates show the exam day and start time when known, and IGCSE options no longer show Unclassified or A Level routes",
+      "My fee statements keeps that title, adds the same exam board tabs above Filter, and still filters All, Unpaid, and Paid within the current board",
+    ],
+  },
   {
     version: "1.7.0",
     releaseDate: "2026-12-30",

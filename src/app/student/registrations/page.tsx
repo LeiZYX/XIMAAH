@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { StudentPortalIdentityBanner } from "@/components/student/StudentPortalIdentityBanner";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -19,7 +20,9 @@ export default function StudentRegistrationsPage() {
           Browse all exams on the calendar
         </Link>
       </p>
-      <StudentRegistrationsClient />
+      <Suspense fallback={<p className="text-sm text-slate-600">Loading...</p>}>
+        <StudentRegistrationsClient />
+      </Suspense>
     </div>
   );
 }

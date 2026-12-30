@@ -137,16 +137,27 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
             <span className="font-medium">Exam Session</span> is that paper on a Series date/time.
           </li>
           <li>
+            Students use <span className="font-medium">My Exam Registrations</span> with one tab per
+            configured exam board. A board with no open window still shows its tab.
+          </li>
+          <li>
             <span className="font-medium">Edexcel / AQA:</span> students register for{" "}
             <span className="font-medium">Sessions</span> (papers) inside a Registration Window.
+            On My Exam Registrations they can search by window, series, and subject, then Register
+            one session at a time. Calendar Add to list remains available.
           </li>
           <li>
             <span className="font-medium">CIE:</span> students search a{" "}
-            <span className="font-medium">syllabus</span>, choose an option combination, then Register.
-            Carry-forward options collect this school or another centre’s centre number and candidate
-            number. The Exams Office reviews those records before lock and billing. Sitting papers
-            still expand to sessions for fees and timetables; carry-forward components do not appear
-            on exam documents.
+            <span className="font-medium">syllabus</span>, choose an Entry Option, then Register.
+            The student page shows that option’s components, with Examination and Carry forward
+            listed separately. Carry-forward options collect this school or another centre’s centre
+            number and candidate number. The Exams Office reviews those records before lock and
+            billing. Sitting papers still expand to sessions for fees and timetables; carry-forward
+            components do not appear on exam documents.
+          </li>
+          <li>
+            Students open <span className="font-medium">My fee statements</span>, choose the same
+            exam board tabs, then use Filter for All, Unpaid, or Paid within that board.
           </li>
           <li>
             <span className="font-medium">Fee rules</span> follow subjects that have Sessions in the

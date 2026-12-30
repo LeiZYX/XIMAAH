@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ExamBoardTabs } from "@/components/student/ExamBoardTabs";
+import { useStudentBoardTab } from "@/components/student/useStudentBoardTab";
 import { Card } from "@/components/ui/Card";
+import { boardMatchesTab } from "@/lib/exam-boards/student-tabs";
 import {
   StudentFeePaymentPanel,
   type StudentPaymentOrder,
@@ -269,7 +272,16 @@ function FeeStatementCard({
   );
 }
 
+function statementBoard(statement: FeeStatementSummary) {
+  return statement.cashInRequests?.[0]?.examBoard ?? statement.registrationWindow?.examBoard ?? null;
+}
+
+function updatingBoard(entry: UpdatingEntry) {
+  return entry.registrationWindow.examBoard ?? null;
+}
+
 export function StudentFeeStatementsClient() {
+  const { tabs, selected, loading: boardsLoading, selectBoard } = useStudentBoardTab();
   const [statements, setStatements] = useState<FeeStatementSummary[]>([]);
   const [updating, setUpdating] = useState<UpdatingEntry[]>([]);
   const [loading, setLoading] = useState(true);
@@ -312,16 +324,35 @@ export function StudentFeeStatementsClient() {
     void load();
   }, [load]);
 
-  const filteredStatements = statements.filter((statement) => {
+  const boardStatements = statements.filter((statement) =>
+    selected ? boardMatchesTab(statementBoard(statement), selected) : true,
+  );
+  const boardUpdating = updating.filter((entry) =>
+    selected ? boardMatchesTab(updatingBoard(entry), selected) : true,
+  );
+
+  const filteredStatements = boardStatements.filter((statement) => {
     if (statusFilter === "PAID") return statement.status === "PAID";
     if (statusFilter === "UNPAID") return statement.status === "ISSUED";
     return true;
   });
 
-  const hasContent = filteredStatements.length > 0 || updating.length > 0 || statements.length > 0;
+  const hasContent =
+    filteredStatements.length > 0 || boardUpdating.length > 0 || boardStatements.length > 0;
 
   return (
-    <>
+    <div className="space-y-4">
+      {boardsLoading ? (
+        <p className="text-sm text-slate-600">Loading exam boards...</p>
+      ) : (
+        <ExamBoardTabs
+          tabs={tabs}
+          selectedSlug={selected?.slug ?? ""}
+          onSelect={selectBoard}
+          ariaLabel="Exam boards for fee statements"
+        />
+      )}
+
       <div className="flex flex-wrap items-center gap-2">
         <label className="text-sm text-slate-600" htmlFor="student-fee-status-filter">
           Filter
@@ -348,15 +379,19 @@ export function StudentFeeStatementsClient() {
         <p className="text-sm text-slate-600">Loading...</p>
       ) : !hasContent ? (
         <Card>
-          <p className="text-sm text-slate-600">No issued fee statements yet.</p>
+          <p className="text-sm text-slate-600">
+            {selected
+              ? `No issued fee statements yet for ${selected.displayName}.`
+              : "No issued fee statements yet."}
+          </p>
         </Card>
-      ) : filteredStatements.length === 0 && updating.length === 0 ? (
+      ) : filteredStatements.length === 0 && boardUpdating.length === 0 ? (
         <Card>
           <p className="text-sm text-slate-600">No statements match this filter.</p>
         </Card>
       ) : (
         <div className="space-y-4">
-          {updating.map((entry, index) => (
+          {boardUpdating.map((entry, index) => (
             <UpdatingCard key={`updating-${index}`} entry={entry} />
           ))}
           {filteredStatements.map((statement) => (
@@ -368,6 +403,6 @@ export function StudentFeeStatementsClient() {
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 }

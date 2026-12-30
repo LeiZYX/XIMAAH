@@ -82,6 +82,14 @@ Ensure `.env` has `DATA_PROCESSOR_URL=http://localhost:8001` (see `.env.example`
 - Filter by exam board, subject, and exam series
 - Toggle exam sessions and key dates
 - Click events for detail panel
+- Students can still use Add to list on an open exam session
+
+### Student registrations and fee statements
+
+- **My Exam Registrations** (`/student/registrations`) uses one tab per configured exam board
+- Pearson Edexcel and Oxford AQA: search by registration window, series, and subject, then register one exam session at a time
+- Cambridge (CIE): search a syllabus, choose an Entry Option, then Register
+- **My fee statements** (`/student/fee-statements`) uses the same exam board tabs above Filter (All / Unpaid / Paid)
 
 ## Data Model
 

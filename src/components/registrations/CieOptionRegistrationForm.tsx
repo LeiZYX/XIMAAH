@@ -7,6 +7,12 @@ import {
 } from "@/lib/cie/component-kind";
 import { optionVisibleToStudents } from "@/lib/cie/entry-classification";
 import { normalizeComponentCode } from "@/lib/cie/option-match";
+import {
+  formatCieStudentSessionWhen,
+  studentCieEntryRouteLabel,
+  studentCieGuideLines,
+  studentCieQualificationTypeLabel,
+} from "@/lib/cie/student-display";
 
 function matchesSyllabusQuery(label: string, query: string): boolean {
   const haystack = label.toLowerCase();
@@ -109,10 +115,13 @@ export type CieOptionRow = {
   carryForwardMinRecords?: number;
   carryForwardMaxRecords?: number;
   subjectId: string | null;
+  asLevelOnly?: boolean;
   derivedRoute?: string;
   reviewStatus?: string;
   officialComponentSnapshot?: unknown;
   allowedPreviousSeries?: string[];
+  qualificationLevel?: string | null;
+  qualificationName?: string | null;
   components?: Array<{
     code: string;
     title: string | null;
@@ -126,6 +135,7 @@ type SyllabusSession = {
   paperCode: string;
   paperTitle: string;
   date: string;
+  startTime?: string | null;
 };
 
 type SyllabusPaper = {
@@ -138,8 +148,10 @@ type ComponentDisplay = {
   code: string;
   title: string;
   date: string | null;
+  startTime: string | null;
   inCombination: boolean;
   kindLabel: string;
+  kind: "EXAMINATION" | "CARRY_FORWARD" | "OTHER" | "UNKNOWN";
 };
 
 export type CieOptionRegistrationFormProps = {
@@ -154,7 +166,130 @@ export type CieOptionRegistrationFormProps = {
   onSuccess?: (result: { pendingConfirmation?: boolean; syllabusCode: string; optionCode: string }) => void;
   onError?: (message: string) => void;
   compact?: boolean;
+  /** Student My Exam Registrations page only. Calendar and staff keep the default display. */
+  variant?: "default" | "student";
 };
+
+function StudentCieOptionGuide({ option }: { option: CieOptionRow }) {
+  const qualificationType = studentCieQualificationTypeLabel(
+    option.qualificationLevel,
+    option.qualificationName,
+  );
+  const entryRoute = studentCieEntryRouteLabel({
+    qualificationLevel: option.qualificationLevel,
+    asLevelOnly: option.asLevelOnly,
+    derivedRoute: option.derivedRoute,
+    reviewStatus: option.reviewStatus,
+  });
+  const lines = studentCieGuideLines({
+    qualificationLevel: option.qualificationLevel,
+    asLevelOnly: option.asLevelOnly,
+    derivedRoute: option.derivedRoute,
+    reviewStatus: option.reviewStatus,
+    carryForwardComponentCodes: option.carryForwardComponentCodes,
+    components: option.components,
+    allowedPreviousSeries: option.allowedPreviousSeries,
+  });
+
+  return (
+    <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
+      <p className="font-medium text-slate-800">Option guide</p>
+      <dl className="mt-2 grid gap-1 sm:grid-cols-2">
+        {qualificationType ? (
+          <div>
+            <dt className="text-slate-500">Qualification type</dt>
+            <dd className="font-medium text-slate-800">{qualificationType}</dd>
+          </div>
+        ) : null}
+        {entryRoute ? (
+          <div>
+            <dt className="text-slate-500">Entry route</dt>
+            <dd className="font-medium text-slate-800">{entryRoute}</dd>
+          </div>
+        ) : null}
+      </dl>
+      <ul className="mt-2 list-disc space-y-1 pl-5">
+        {lines.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function StudentCieComponentLists({
+  optionCode,
+  components,
+  showAll,
+  onToggleShowAll,
+}: {
+  optionCode: string;
+  components: ComponentDisplay[];
+  showAll: boolean;
+  onToggleShowAll: () => void;
+}) {
+  const current = components.filter((component) => component.inCombination);
+  const visible = showAll ? components : current;
+  const examination = visible.filter(
+    (component) => component.kind === "EXAMINATION" || component.kind === "UNKNOWN",
+  );
+  const carryForward = visible.filter((component) => component.kind === "CARRY_FORWARD");
+  const other = visible.filter((component) => component.kind === "OTHER");
+
+  function renderGroup(title: string, rows: ComponentDisplay[]) {
+    if (rows.length === 0) return null;
+    return (
+      <div>
+        <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">{title}</p>
+        <ul className="space-y-1 rounded-lg border border-slate-200 p-2">
+          {rows.map((component) => {
+            const when = formatCieStudentSessionWhen(component.date, component.startTime);
+            return (
+              <li
+                key={component.key}
+                className={`text-sm ${component.inCombination ? "text-slate-800" : "text-slate-400"}`}
+              >
+                {component.code}
+                {component.title ? ` — ${component.title}` : ""}
+                {when ? <span className="block text-xs text-slate-500">{when}</span> : null}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+  }
+
+  if (components.length === 0) {
+    return (
+      <p className="text-sm text-amber-800">No components for this syllabus in the window.</p>
+    );
+  }
+
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-slate-600">Components in entry option {optionCode}</p>
+      {current.length === 0 && !showAll ? (
+        <p className="text-sm text-amber-800">No components for this entry option.</p>
+      ) : (
+        <>
+          {renderGroup("Examination", examination)}
+          {renderGroup("Carry forward", carryForward)}
+          {renderGroup("Other assessment", other)}
+        </>
+      )}
+      {components.some((component) => !component.inCombination) ? (
+        <button
+          type="button"
+          onClick={onToggleShowAll}
+          className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+        >
+          {showAll ? "Show only this entry option" : "View all syllabus components"}
+        </button>
+      ) : null}
+    </div>
+  );
+}
 
 export function CieOptionRegistrationForm({
   registrationWindowId,
@@ -164,7 +299,10 @@ export function CieOptionRegistrationForm({
   onSuccess,
   onError,
   compact = false,
+  variant = "default",
 }: CieOptionRegistrationFormProps) {
+  const studentDisplay = variant === "student";
+  const [showAllSyllabusComponents, setShowAllSyllabusComponents] = useState(false);
   const [options, setOptions] = useState<CieOptionRow[]>([]);
   const [syllabusCodeState, setSyllabusCode] = useState(initialSyllabusCode ?? "");
   const [optionCodeState, setOptionCode] = useState("");
@@ -323,11 +461,16 @@ export function CieOptionRegistrationForm({
     const seen = new Set<string>();
     const rows: ComponentDisplay[] = [];
 
-    const pushRow = (row: Omit<ComponentDisplay, "kindLabel" | "inCombination">) => {
+    const pushRow = (row: Omit<ComponentDisplay, "kindLabel" | "inCombination" | "kind">) => {
+      const kind = classifySyllabusComponent(row.code, optionsForSyllabus);
+      const optionKind = selectedOption?.components?.find(
+        (component) => normalizeComponentCode(component.code) === row.code,
+      )?.kind;
       rows.push({
         ...row,
         inCombination: selected.has(row.code),
-        kindLabel: cieComponentKindLabel(classifySyllabusComponent(row.code, optionsForSyllabus)),
+        kind: optionKind ?? kind,
+        kindLabel: cieComponentKindLabel(kind),
       });
     };
 
@@ -340,6 +483,7 @@ export function CieOptionRegistrationForm({
         code,
         title: officialTitles.get(code) || session.paperTitle || titles.get(code) || "",
         date: session.date,
+        startTime: session.startTime ?? null,
       });
     }
 
@@ -359,11 +503,12 @@ export function CieOptionRegistrationForm({
         code,
         title: officialTitles.get(code) || titles.get(code) || "",
         date: null,
+        startTime: null,
       });
     }
 
     return rows.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
-  }, [officialTitles, optionsForSyllabus, papers, selectedOption?.componentCodes, sessions]);
+  }, [officialTitles, optionsForSyllabus, papers, selectedOption?.componentCodes, selectedOption?.components, sessions]);
 
   async function submit() {
     if (!registrationWindowId || !syllabusCode || !optionCode) return;
@@ -449,15 +594,16 @@ export function CieOptionRegistrationForm({
           setSyllabusCode(value);
           setOptionCode("");
           setHasPreviousResults("");
+          setShowAllSyllabusComponents(false);
         }}
       />
 
       {optionsForSyllabus.length > 0 ? (
         <div className="space-y-2">
-          <p className="text-sm text-slate-600">Combination</p>
+          <p className="text-sm text-slate-600">{studentDisplay ? "Entry Option" : "Combination"}</p>
           <div
             role="tablist"
-            aria-label="Combination"
+            aria-label={studentDisplay ? "Entry Option" : "Combination"}
             className="flex flex-wrap gap-1 rounded-lg border border-slate-200 p-1"
           >
             {optionsForSyllabus.map((option) => {
@@ -474,6 +620,7 @@ export function CieOptionRegistrationForm({
                   onClick={() => {
                     setOptionCode(option.optionCode);
                     setHasPreviousResults("");
+                    setShowAllSyllabusComponents(false);
                   }}
                   className={`rounded-md px-3 py-1.5 text-sm font-medium ${
                     selected
@@ -491,7 +638,9 @@ export function CieOptionRegistrationForm({
 
       {selectedOption ? (
         <div className="space-y-2">
-          {selectedOption.guide?.lines?.length ? (
+          {studentDisplay ? (
+            <StudentCieOptionGuide option={selectedOption} />
+          ) : selectedOption.guide?.lines?.length ? (
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
               <p className="font-medium text-slate-800">
                 {selectedOption.guide.routeLabel ?? "Option guide"}
@@ -517,42 +666,53 @@ export function CieOptionRegistrationForm({
               The Exams Office must confirm this option before students can register it.
             </p>
           ) : null}
-          <p className="text-sm text-slate-600">
-            Components in {selectedOption.optionCode} are ticked. Other syllabus components are shown
-            in grey.
-          </p>
-          {components.length === 0 ? (
-            <p className="text-sm text-amber-800">No components for this syllabus in the window.</p>
+          {studentDisplay ? (
+            <StudentCieComponentLists
+              optionCode={selectedOption.optionCode}
+              components={components}
+              showAll={showAllSyllabusComponents}
+              onToggleShowAll={() => setShowAllSyllabusComponents((value) => !value)}
+            />
           ) : (
-            <ul className="max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2">
-              {components.map((component) => (
-                <li key={component.key}>
-                  <label
-                    className={`flex items-start gap-2 text-sm ${
-                      component.inCombination ? "text-slate-800" : "text-slate-400"
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={component.inCombination}
-                      disabled
-                      readOnly
-                      className="mt-1"
-                    />
-                    <span>
-                      {component.code}
-                      {component.title ? ` — ${component.title}` : ""}
-                      {` · ${component.kindLabel}`}
-                      {component.date ? (
-                        <span className="block text-xs text-slate-500">
-                          {new Date(component.date).toLocaleString()}
+            <>
+              <p className="text-sm text-slate-600">
+                Components in {selectedOption.optionCode} are ticked. Other syllabus components are shown
+                in grey.
+              </p>
+              {components.length === 0 ? (
+                <p className="text-sm text-amber-800">No components for this syllabus in the window.</p>
+              ) : (
+                <ul className="max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-200 p-2">
+                  {components.map((component) => (
+                    <li key={component.key}>
+                      <label
+                        className={`flex items-start gap-2 text-sm ${
+                          component.inCombination ? "text-slate-800" : "text-slate-400"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={component.inCombination}
+                          disabled
+                          readOnly
+                          className="mt-1"
+                        />
+                        <span>
+                          {component.code}
+                          {component.title ? ` — ${component.title}` : ""}
+                          {` · ${component.kindLabel}`}
+                          {component.date ? (
+                            <span className="block text-xs text-slate-500">
+                              {new Date(component.date).toLocaleString()}
+                            </span>
+                          ) : null}
                         </span>
-                      ) : null}
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
+                      </label>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           )}
         </div>
       ) : null}

@@ -2,6 +2,8 @@ import { RegistrationAuditAction, RegistrationStatus } from "@/generated/prisma/
 import type { UserRole } from "@/generated/prisma/enums";
 import {
   assertCieWindow,
+  attachCieOptionQualifications,
+  filterCieOptionsForStudents,
   listCieOptionsForSeries,
   listCieOptionsForSyllabus,
   resolveSubjectForSyllabus,
@@ -776,9 +778,8 @@ export async function listCieOptionsForWindow(
 ) {
   const window = await assertCieWindow(registrationWindowId);
   const options = await listCieOptionsForSeries(window.examSeriesId, true);
-  if (!forStudents) return options;
-  const { filterCieOptionsForStudents } = await import("@/lib/cie/catalog");
-  return filterCieOptionsForStudents(options);
+  const visible = forStudents ? filterCieOptionsForStudents(options) : options;
+  return attachCieOptionQualifications(window.examBoardId, visible);
 }
 
 export async function cancelPendingCieOnStudentLock(windowId: string) {

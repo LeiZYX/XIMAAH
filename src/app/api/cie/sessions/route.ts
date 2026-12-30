@@ -92,6 +92,7 @@ export async function GET(request: NextRequest) {
         paperCode: normalizeComponentCode(session.paper.code) || session.paper.code,
         paperTitle: session.paper.title,
         date: session.date.toISOString(),
+        startTime: session.startTime,
       })),
     });
   } catch (error) {

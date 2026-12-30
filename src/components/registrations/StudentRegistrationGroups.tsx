@@ -40,6 +40,9 @@ interface StudentRegistrationGroupsProps {
   actionId: string | null;
   onRemove: (id: string) => void;
   onRefresh?: () => void;
+  examBoardId?: string;
+  examBoardCode?: string;
+  hideEditRegistration?: boolean;
 }
 
 function LateEntryWindowCard({
@@ -124,11 +127,13 @@ function WindowCard({
   actionId,
   onRemove,
   onRefresh,
+  hideEditRegistration = false,
 }: {
   group: ReturnType<typeof groupRegistrationsByWindow>[number];
   actionId: string | null;
   onRemove: (id: string) => void;
   onRefresh?: () => void;
+  hideEditRegistration?: boolean;
 }) {
   const [expanded, setExpanded] = useState(group.cardStatus === "Open");
   const [printOpen, setPrintOpen] = useState(false);
@@ -248,7 +253,7 @@ function WindowCard({
         </dl>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {isOpen ? (
+          {isOpen && !hideEditRegistration ? (
             <Link
               href="/calendar"
               className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-700"
@@ -434,8 +439,24 @@ export function StudentRegistrationGroups({
   actionId,
   onRemove,
   onRefresh,
+  examBoardId,
+  examBoardCode,
+  hideEditRegistration = false,
 }: StudentRegistrationGroupsProps) {
-  const groups = useMemo(() => groupRegistrationsByWindow(registrations), [registrations]);
+  const boardRegistrations = useMemo(() => {
+    if (!examBoardId && !examBoardCode) return registrations;
+    return registrations.filter((row) => {
+      if (examBoardId && (row.examBoard.id === examBoardId || row.examBoardId === examBoardId)) {
+        return true;
+      }
+      if (examBoardCode && row.examBoard.code === examBoardCode) return true;
+      return false;
+    });
+  }, [examBoardCode, examBoardId, registrations]);
+  const groups = useMemo(
+    () => groupRegistrationsByWindow(boardRegistrations),
+    [boardRegistrations],
+  );
   const [lateEntryWindows, setLateEntryWindows] = useState<LateEntryWindow[]>([]);
   const [lateEntryLoading, setLateEntryLoading] = useState(true);
 
@@ -454,22 +475,27 @@ export function StudentRegistrationGroups({
 
   useEffect(() => {
     void loadLateEntryWindows();
-  }, [loadLateEntryWindows, registrations]);
+  }, [loadLateEntryWindows, boardRegistrations]);
 
   function handleRefresh() {
     void loadLateEntryWindows();
     onRefresh?.();
   }
 
-  if (groups.length === 0 && !lateEntryLoading && lateEntryWindows.length === 0) {
+  const boardLateEntryWindows = lateEntryWindows.filter((window) => {
+    if (!examBoardId && !examBoardCode) return true;
+    if (examBoardId && window.examBoard.id === examBoardId) return true;
+    if (examBoardCode && window.examBoard.code === examBoardCode) return true;
+    return false;
+  });
+
+  if (groups.length === 0 && !lateEntryLoading && boardLateEntryWindows.length === 0) {
     return (
       <Card>
         <p className="text-sm text-slate-600">
-          You have not selected any exams yet. Browse the{" "}
-          <Link href="/calendar" className="text-indigo-600 hover:text-indigo-700">
-            calendar
-          </Link>{" "}
-          to add exams during an open registration window.
+          {examBoardId || examBoardCode
+            ? "No registrations for this exam board yet."
+            : "You have not selected any exams yet. Browse the calendar to add exams during an open registration window."}
         </p>
       </Card>
     );
@@ -484,9 +510,10 @@ export function StudentRegistrationGroups({
           actionId={actionId}
           onRemove={onRemove}
           onRefresh={handleRefresh}
+          hideEditRegistration={hideEditRegistration}
         />
       ))}
-      {lateEntryWindows.map((window) => (
+      {boardLateEntryWindows.map((window) => (
         <LateEntryWindowCard key={window.id} window={window} onRefresh={handleRefresh} />
       ))}
     </div>
