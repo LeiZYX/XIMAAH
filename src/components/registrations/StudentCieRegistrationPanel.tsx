@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { CieOptionRegistrationForm } from "@/components/registrations/CieOptionRegistrationForm";
+import { CieRegistrationGuideModal } from "@/components/registrations/CieRegistrationGuideModal";
 import { isCieExamBoard } from "@/lib/exam-boards/branch";
 import { isStudentQuickRegisterWindowOpen } from "@/lib/registrations/student-groups";
 
@@ -31,6 +32,7 @@ export function StudentCieRegistrationPanel({
   const [windows, setWindows] = useState<OpenWindow[]>([]);
   const [windowId, setWindowId] = useState("");
   const [loaded, setLoaded] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const loadWindows = useCallback(async () => {
     const res = await fetch("/api/registration-windows?scope=student&allYears=true");
@@ -79,12 +81,22 @@ export function StudentCieRegistrationPanel({
 
   return (
     <Card className="space-y-4">
-      <div>
-        <h2 className="text-base font-semibold text-slate-900">Quick register</h2>
-        <p className="text-sm text-slate-600">
-          Choose a registration window, search a syllabus, choose an entry option, then Register.
-          Carry-forward options ask whether you have previous results.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="text-base font-semibold text-slate-900">Quick register</h2>
+          <p className="text-sm text-slate-600">
+            Choose a registration window, search a syllabus, choose an entry option, then Register.
+            Carry-forward options ask whether you have previous results. Registration Guide asks
+            what you are taking and selects the matching option.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setGuideOpen(true)}
+          className="shrink-0 rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-800 hover:bg-indigo-100"
+        >
+          Registration Guide
+        </button>
       </div>
 
       <label className="block text-sm">
@@ -107,6 +119,19 @@ export function StudentCieRegistrationPanel({
           registrationWindowId={windowId}
           variant="student"
           onSuccess={() => {
+            onChanged?.();
+            onRegistered?.();
+          }}
+        />
+      ) : null}
+
+      {guideOpen ? (
+        <CieRegistrationGuideModal
+          windows={windows}
+          initialWindowId={windowId}
+          onClose={() => setGuideOpen(false)}
+          onRegistered={() => {
+            setGuideOpen(false);
             onChanged?.();
             onRegistered?.();
           }}

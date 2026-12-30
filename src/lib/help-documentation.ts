@@ -65,6 +65,7 @@ export const helpSections: HelpSection[] = [
       "Quick register lists only currently open registration windows. Search results appear under the form. After Register, the page opens that board's registration list. Switching tabs clears the current search and results.",
       "On Pearson Edexcel and Oxford AQA, students can search by registration window, series, and subject, then register one exam session at a time. The calendar Add to list action remains available.",
       "On Cambridge (CIE), Quick register lets students search a syllabus, choose an Entry Option, and register that option. Components for the chosen option are listed for checking; students do not tick papers themselves.",
+      "Cambridge Quick register also has Registration Guide on the right. It opens a dialog that asks what the student is taking, selects the matching entry option, and lists that option's components. After Register succeeds, the option is added to the open registration list and the dialog closes.",
       "Each exam board and series uses a registration window with published open and close times. Who can act depends on those times—see Registration timeline below.",
       "After selecting a student and registration window, staff choose the exam sessions to enter and review the summary before saving.",
       "Open a registration record at any time to review entered sessions, print confirmation where available, or request changes according to school policy.",

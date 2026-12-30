@@ -9,9 +9,20 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.2";
+export const CURRENT_VERSION = "1.8.3";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.3",
+    releaseDate: "2026-12-30",
+    summary:
+      "Cambridge Quick register adds Registration Guide, which asks what the student is taking and registers the matching entry option.",
+    changes: [
+      "On the Cambridge tab, Quick register has a Registration Guide button on the right; it opens a dialog in the centre of the screen",
+      "Registration Guide asks student questions such as AS or A Level, Core or Extended, and previous AS series, then shows the matching option's components for checking",
+      "After a successful Register, the option is added to the open Cambridge registration list and the dialog closes",
+    ],
+  },
   {
     version: "1.8.2",
     releaseDate: "2026-12-30",

@@ -1,0 +1,641 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import type { CieOptionRow } from "@/components/registrations/CieOptionRegistrationForm";
+import {
+  cieGuideNeedsFallbackChoice,
+  cieGuidePathLabel,
+  filterCieGuideOptions,
+  nextCieGuideQuestion,
+  resolveCieGuideOption,
+  type CieGuideAnswers,
+  type CieGuideOption,
+  type CieGuideQuestionId,
+} from "@/lib/cie/registration-guide";
+import { formatCieStudentSessionWhen } from "@/lib/cie/student-display";
+import { normalizeComponentCode } from "@/lib/cie/option-match";
+
+type OpenWindow = {
+  id: string;
+  title: string;
+};
+
+type SyllabusSession = {
+  id: string;
+  paperCode: string;
+  paperTitle: string;
+  date: string;
+  startTime?: string | null;
+};
+
+function matchesSyllabusQuery(label: string, query: string): boolean {
+  const haystack = label.toLowerCase();
+  const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (tokens.length === 0) return true;
+  return tokens.every((token) => haystack.includes(token));
+}
+
+function toGuideOption(row: CieOptionRow): CieGuideOption {
+  return {
+    optionCode: row.optionCode,
+    syllabusCode: row.syllabusCode,
+    syllabusTitle: row.syllabusTitle,
+    componentCodes: row.componentCodes,
+    carryForwardComponentCodes: row.carryForwardComponentCodes,
+    otherComponentCodes: row.otherComponentCodes,
+    asLevelOnly: row.asLevelOnly,
+    derivedRoute: row.derivedRoute,
+    allowedPreviousSeries: row.allowedPreviousSeries,
+    qualificationLevel: row.qualificationLevel,
+    qualificationName: row.qualificationName,
+    components: row.components,
+  };
+}
+
+export function CieRegistrationGuideModal({
+  windows,
+  initialWindowId,
+  onClose,
+  onRegistered,
+}: {
+  windows: OpenWindow[];
+  initialWindowId: string;
+  onClose: () => void;
+  onRegistered: () => void;
+}) {
+  const [windowId, setWindowId] = useState(initialWindowId);
+  const [options, setOptions] = useState<CieOptionRow[]>([]);
+  const [syllabusCode, setSyllabusCode] = useState("");
+  const [syllabusQuery, setSyllabusQuery] = useState("");
+  const [syllabusOpen, setSyllabusOpen] = useState(false);
+  const [answers, setAnswers] = useState<CieGuideAnswers>({});
+  const [answerOrder, setAnswerOrder] = useState<CieGuideQuestionId[]>([]);
+  const [sessions, setSessions] = useState<SyllabusSession[]>([]);
+  const [hasPreviousResults, setHasPreviousResults] = useState<"yes" | "no" | "">("");
+  const [carrySource, setCarrySource] = useState<"INTERNAL" | "EXTERNAL">("INTERNAL");
+  const [externalCentre, setExternalCentre] = useState("");
+  const [externalCandidate, setExternalCandidate] = useState("");
+  const [schoolReady, setSchoolReady] = useState(true);
+  const [schoolError, setSchoolError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const syllabusBoxRef = useRef<HTMLDivElement>(null);
+
+  const dirty =
+    Boolean(syllabusCode) ||
+    answerOrder.length > 0 ||
+    Boolean(answers.fallbackOptionCode) ||
+    hasPreviousResults !== "";
+
+  const requestClose = useCallback(() => {
+    if (dirty && !window.confirm("Close Registration Guide and discard these answers?")) return;
+    onClose();
+  }, [dirty, onClose]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") requestClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [requestClose]);
+
+  useEffect(() => {
+    function onPointerDown(event: MouseEvent) {
+      if (!syllabusBoxRef.current?.contains(event.target as Node)) setSyllabusOpen(false);
+    }
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, []);
+
+  useEffect(() => {
+    if (!windowId) return;
+    let cancelled = false;
+    fetch(`/api/cie/registrations?registrationWindowId=${encodeURIComponent(windowId)}`)
+      .then(async (res) => {
+        const data = (await res.json()) as { options?: CieOptionRow[]; error?: string };
+        if (!res.ok) throw new Error(data.error ?? "Failed to load CIE options");
+        if (!cancelled) {
+          setOptions(data.options ?? []);
+          setError(null);
+        }
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setOptions([]);
+          setError(err instanceof Error ? err.message : "Failed to load CIE options");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [windowId]);
+
+  const syllabuses = useMemo(() => {
+    const map = new Map<string, string | null>();
+    for (const row of options) {
+      if (!map.has(row.syllabusCode)) map.set(row.syllabusCode, row.syllabusTitle);
+    }
+    return [...map.entries()].map(([code, title]) => ({
+      value: code,
+      label: title ? `${code} — ${title}` : code,
+    }));
+  }, [options]);
+
+  const selectedSyllabus = syllabuses.find((row) => row.value === syllabusCode) ?? null;
+  const visibleSyllabuses = syllabuses.filter((row) =>
+    matchesSyllabusQuery(row.label, syllabusOpen ? syllabusQuery : ""),
+  );
+
+  const optionsForSyllabus = useMemo(
+    () => options.filter((row) => row.syllabusCode === syllabusCode).map(toGuideOption),
+    [options, syllabusCode],
+  );
+
+  const remaining = filterCieGuideOptions(optionsForSyllabus, answers);
+  const question = syllabusCode ? nextCieGuideQuestion(optionsForSyllabus, answers) : null;
+  const needsFallback = syllabusCode ? cieGuideNeedsFallbackChoice(optionsForSyllabus, answers) : false;
+  const selectedGuideOption = syllabusCode ? resolveCieGuideOption(optionsForSyllabus, answers) : null;
+  const selectedOption = options.find(
+    (row) =>
+      row.syllabusCode === syllabusCode && row.optionCode === selectedGuideOption?.optionCode,
+  );
+  const needsCarryForward = (selectedOption?.carryForwardComponentCodes ?? []).length > 0;
+
+  useEffect(() => {
+    if (!windowId || !syllabusCode) return;
+    let cancelled = false;
+    const subjectId = options.find((row) => row.syllabusCode === syllabusCode)?.subjectId;
+    const params = new URLSearchParams({ registrationWindowId: windowId, syllabusCode });
+    if (subjectId) params.set("subjectId", subjectId);
+    fetch(`/api/cie/sessions?${params.toString()}`)
+      .then(async (res) => {
+        const data = (await res.json()) as { sessions?: SyllabusSession[]; error?: string };
+        if (!res.ok) throw new Error(data.error ?? "Failed to load sessions");
+        if (!cancelled) setSessions(data.sessions ?? []);
+      })
+      .catch(() => {
+        if (!cancelled) setSessions([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [options, syllabusCode, windowId]);
+
+  useEffect(() => {
+    if (!needsCarryForward || !windowId) return;
+    fetch(`/api/cie/carry-forward?registrationWindowId=${encodeURIComponent(windowId)}`)
+      .then(async (res) => {
+        const data = (await res.json()) as {
+          schoolReady?: boolean;
+          schoolError?: string;
+          error?: string;
+        };
+        if (!res.ok) {
+          setSchoolReady(false);
+          setSchoolError(data.schoolError ?? data.error ?? "Could not load school centre and candidate number.");
+          return;
+        }
+        setSchoolReady(Boolean(data.schoolReady));
+        setSchoolError(data.schoolError ?? null);
+      })
+      .catch(() => {
+        setSchoolReady(false);
+        setSchoolError("Could not load school centre and candidate number.");
+      });
+  }, [needsCarryForward, windowId]);
+
+  function resetSyllabus(nextCode: string) {
+    setSyllabusCode(nextCode);
+    setAnswers({});
+    setAnswerOrder([]);
+    setSessions([]);
+    setHasPreviousResults("");
+    setCarrySource("INTERNAL");
+    setExternalCentre("");
+    setExternalCandidate("");
+    setError(null);
+  }
+
+  function answerQuestion(id: CieGuideQuestionId, value: string) {
+    setAnswers((current) => ({ ...current, [id]: value, fallbackOptionCode: undefined }));
+    setAnswerOrder((current) => [...current.filter((item) => item !== id), id]);
+    setHasPreviousResults("");
+    setError(null);
+  }
+
+  function goBack() {
+    if (answers.fallbackOptionCode) {
+      setAnswers((current) => ({ ...current, fallbackOptionCode: undefined }));
+      return;
+    }
+    const last = answerOrder[answerOrder.length - 1];
+    if (!last) {
+      resetSyllabus("");
+      setSyllabusQuery("");
+      return;
+    }
+    setAnswerOrder((current) => current.slice(0, -1));
+    setAnswers((current) => {
+      const next = { ...current };
+      delete next[last];
+      next.fallbackOptionCode = undefined;
+      return next;
+    });
+    setHasPreviousResults("");
+  }
+
+  async function submit() {
+    if (!windowId || !syllabusCode || !selectedOption) return;
+    if (needsCarryForward && hasPreviousResults !== "yes") {
+      setError(
+        hasPreviousResults === "no"
+          ? "This option needs previous results. Go back and choose a path that does not carry forward."
+          : "Say whether you have previous results before registering this option.",
+      );
+      return;
+    }
+    setSubmitting(true);
+    setError(null);
+    try {
+      const carryForwardRecords = needsCarryForward
+        ? [
+            carrySource === "INTERNAL"
+              ? { sourceType: "INTERNAL" as const }
+              : {
+                  sourceType: "EXTERNAL" as const,
+                  previousCentreNumber: externalCentre,
+                  previousCandidateNumber: externalCandidate,
+                },
+          ]
+        : [];
+      const res = await fetch("/api/cie/registrations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "register-option",
+          registrationWindowId: windowId,
+          syllabusCode,
+          optionCode: selectedOption.optionCode,
+          subjectId: selectedOption.subjectId ?? undefined,
+          carryForwardRecords,
+        }),
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) throw new Error(data.error ?? "Registration failed");
+      onRegistered();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Registration failed");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const sessionByCode = useMemo(() => {
+    const map = new Map<string, SyllabusSession>();
+    for (const session of sessions) {
+      const code = normalizeComponentCode(session.paperCode) || session.paperCode;
+      if (code && !map.has(code)) map.set(code, session);
+    }
+    return map;
+  }, [sessions]);
+
+  const sitting = (selectedOption?.components ?? []).filter(
+    (component) => component.kind === "EXAMINATION" || component.kind === "OTHER" || component.kind === "UNKNOWN",
+  );
+  const carry = (selectedOption?.components ?? []).filter(
+    (component) => component.kind === "CARRY_FORWARD",
+  );
+  const other = (selectedOption?.components ?? []).filter((component) => component.kind === "OTHER");
+  const examination = sitting.filter((component) => component.kind !== "OTHER");
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cie-registration-guide-title"
+    >
+      <button
+        type="button"
+        className="absolute inset-0 bg-slate-900/50"
+        aria-label="Close Registration Guide"
+        onClick={requestClose}
+      />
+      <div className="relative flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-slate-200 sm:max-h-[88vh]">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 sm:px-5">
+          <h2 id="cie-registration-guide-title" className="text-base font-semibold text-slate-900">
+            Registration Guide
+          </h2>
+          <button
+            type="button"
+            onClick={requestClose}
+            aria-label="Close"
+            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div className="space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
+          <label className="block text-sm">
+            <span className="mb-1 block text-slate-600">Registration window</span>
+            <select
+              value={windowId}
+              onChange={(event) => {
+                setWindowId(event.target.value);
+                setLoading(true);
+                setOptions([]);
+                resetSyllabus("");
+                setSyllabusQuery("");
+              }}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            >
+              {windows.map((window) => (
+                <option key={window.id} value={window.id}>
+                  {window.title}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div ref={syllabusBoxRef} className="block text-sm">
+            <span className="mb-1 block text-slate-600">Syllabus</span>
+            <input
+              type="text"
+              role="combobox"
+              aria-expanded={syllabusOpen}
+              aria-controls="cie-guide-syllabus-listbox"
+              placeholder="Search syllabus code or title"
+              value={syllabusOpen ? syllabusQuery : selectedSyllabus?.label ?? ""}
+              onFocus={() => {
+                setSyllabusOpen(true);
+                setSyllabusQuery("");
+              }}
+              onChange={(event) => {
+                setSyllabusQuery(event.target.value);
+                setSyllabusOpen(true);
+              }}
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            />
+            {syllabusOpen ? (
+              <ul
+                id="cie-guide-syllabus-listbox"
+                className="mt-1 max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg"
+              >
+                {visibleSyllabuses.length === 0 ? (
+                  <li className="px-3 py-2 text-sm text-slate-500">No matches</li>
+                ) : (
+                  visibleSyllabuses.map((row) => (
+                    <li key={row.value}>
+                      <button
+                        type="button"
+                        className="w-full px-3 py-2 text-left text-sm hover:bg-indigo-50"
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => {
+                          resetSyllabus(row.value);
+                          setSyllabusQuery(row.label);
+                          setSyllabusOpen(false);
+                        }}
+                      >
+                        {row.label}
+                      </button>
+                    </li>
+                  ))
+                )}
+              </ul>
+            ) : null}
+          </div>
+
+          {loading ? <p className="text-sm text-slate-600">Loading CIE options…</p> : null}
+
+          {syllabusCode && question ? (
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-medium text-slate-800">{question.prompt}</legend>
+              {question.choices.map((choice) => (
+                <label key={choice.value} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="radio"
+                    name={`cie-guide-${question.id}`}
+                    checked={answers[question.id] === choice.value}
+                    onChange={() => answerQuestion(question.id, choice.value)}
+                  />
+                  {choice.label}
+                </label>
+              ))}
+            </fieldset>
+          ) : null}
+
+          {needsFallback ? (
+            <div className="space-y-2">
+              <p className="text-sm font-medium text-slate-800">
+                Choose the combination that matches what you will take
+              </p>
+              {remaining.map((option) => (
+                <button
+                  key={option.optionCode}
+                  type="button"
+                  onClick={() =>
+                    setAnswers((current) => ({ ...current, fallbackOptionCode: option.optionCode }))
+                  }
+                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-left text-sm hover:border-indigo-300 hover:bg-indigo-50"
+                >
+                  <span className="block font-medium text-slate-800">
+                    {(option.components ?? [])
+                      .filter((component) => component.kind !== "CARRY_FORWARD")
+                      .map((component) =>
+                        component.title ? `${component.code} ${component.title}` : component.code,
+                      )
+                      .join("; ") || option.componentCodes.join(", ")}
+                  </span>
+                  <span className="mt-1 block text-xs text-slate-500">Option {option.optionCode}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          {selectedOption && selectedGuideOption ? (
+            <div className="space-y-3 rounded-lg border border-slate-200 p-3">
+              <div>
+                <p className="text-sm font-semibold text-slate-900">
+                  {selectedOption.syllabusCode}
+                  {selectedOption.syllabusTitle ? ` ${selectedOption.syllabusTitle}` : ""}
+                </p>
+                <p className="text-sm text-slate-600">
+                  {cieGuidePathLabel(selectedGuideOption, answers)}
+                </p>
+              </div>
+              {examination.length > 0 ? (
+                <div>
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
+                    Sit this series
+                  </p>
+                  <ul className="space-y-1 text-sm text-slate-800">
+                    {examination.map((component) => {
+                      const session = sessionByCode.get(normalizeComponentCode(component.code));
+                      const when = formatCieStudentSessionWhen(session?.date, session?.startTime);
+                      return (
+                        <li key={component.code}>
+                          {component.code}
+                          {component.title ? `  ${component.title}` : ""}
+                          {when ? <span className="block text-xs text-slate-500">{when}</span> : null}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ) : null}
+              {carry.length > 0 ? (
+                <div>
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
+                    Carry forward previous results
+                  </p>
+                  <ul className="space-y-1 text-sm text-slate-800">
+                    {carry.map((component) => (
+                      <li key={component.code}>
+                        {component.code}
+                        {component.title ? `  ${component.title}` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              {other.length > 0 ? (
+                <div>
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
+                    Other assessment
+                  </p>
+                  <ul className="space-y-1 text-sm text-slate-800">
+                    {other.map((component) => (
+                      <li key={component.code}>
+                        {component.code}
+                        {component.title ? `  ${component.title}` : ""}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              <p className="text-xs text-slate-500">Option {selectedOption.optionCode}</p>
+            </div>
+          ) : null}
+
+          {selectedOption && needsCarryForward ? (
+            <div className="space-y-2 rounded-lg border border-slate-200 p-3">
+              <p className="text-sm font-medium text-slate-800">Previous results</p>
+              <p className="text-xs text-slate-600">Do you have previous results?</p>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="radio"
+                  name="cie-guide-previous-results"
+                  checked={hasPreviousResults === "yes"}
+                  onChange={() => setHasPreviousResults("yes")}
+                />
+                Yes
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="radio"
+                  name="cie-guide-previous-results"
+                  checked={hasPreviousResults === "no"}
+                  onChange={() => setHasPreviousResults("no")}
+                />
+                No
+              </label>
+              {hasPreviousResults === "no" ? (
+                <p className="text-sm text-amber-800">
+                  This option needs previous results. Go back and choose a path that does not carry
+                  forward.
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
+          {selectedOption && needsCarryForward && hasPreviousResults === "yes" ? (
+            <div className="space-y-2 rounded-lg border border-slate-200 p-3">
+              <p className="text-sm font-medium text-slate-800">Carry forward</p>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="radio"
+                  name="cie-guide-cf-source"
+                  checked={carrySource === "INTERNAL"}
+                  onChange={() => setCarrySource("INTERNAL")}
+                />
+                This school
+              </label>
+              {carrySource === "INTERNAL" && !schoolReady ? (
+                <p className="text-sm text-amber-800">
+                  {schoolError ??
+                    "This school carry forward needs the Cambridge centre number and this student's CIE candidate number. The Exams Office must fill those in. Students do not enter them for This school."}
+                </p>
+              ) : null}
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="radio"
+                  name="cie-guide-cf-source"
+                  checked={carrySource === "EXTERNAL"}
+                  onChange={() => setCarrySource("EXTERNAL")}
+                />
+                Another centre
+              </label>
+              {carrySource === "EXTERNAL" ? (
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <label className="block text-sm">
+                    <span className="mb-1 block text-slate-600">Centre number</span>
+                    <input
+                      value={externalCentre}
+                      onChange={(event) => setExternalCentre(event.target.value)}
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    />
+                  </label>
+                  <label className="block text-sm">
+                    <span className="mb-1 block text-slate-600">Candidate number</span>
+                    <input
+                      value={externalCandidate}
+                      onChange={(event) => setExternalCandidate(event.target.value)}
+                      className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                    />
+                  </label>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+
+          {error ? <p className="text-sm text-rose-700">{error}</p> : null}
+        </div>
+
+        <div className="flex flex-wrap justify-between gap-2 border-t border-slate-200 px-4 py-3 sm:px-5">
+          <button
+            type="button"
+            onClick={goBack}
+            disabled={!syllabusCode && answerOrder.length === 0}
+            className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+          >
+            Back
+          </button>
+          <button
+            type="button"
+            disabled={
+              submitting ||
+              !selectedOption ||
+              (needsCarryForward && hasPreviousResults !== "yes") ||
+              (needsCarryForward && carrySource === "INTERNAL" && !schoolReady) ||
+              (needsCarryForward &&
+                carrySource === "EXTERNAL" &&
+                (!externalCentre.trim() || !externalCandidate.trim()))
+            }
+            onClick={() => void submit()}
+            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          >
+            {submitting ? "Saving…" : "Register"}
+          </button>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
