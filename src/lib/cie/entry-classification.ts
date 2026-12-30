@@ -260,7 +260,7 @@ export function optionHasOfficialTitles(option: {
   );
 }
 
-/** Hide from students only after official titles exist and EO has not confirmed a review option. */
+/** Hide incomplete or unconfirmed options from students. EO_CONFIRMED remains visible. */
 export function optionVisibleToStudents(option: {
   active?: boolean;
   reviewStatus?: string | null;
@@ -268,7 +268,9 @@ export function optionVisibleToStudents(option: {
   components?: Array<{ title?: string | null }>;
 }): boolean {
   if (option.active === false) return false;
-  if (option.reviewStatus === "EO_CONFIRMED" || option.reviewStatus === "AUTO") return true;
-  if (option.reviewStatus === "NEEDS_REVIEW" && optionHasOfficialTitles(option)) return false;
+  if (option.reviewStatus === "EO_CONFIRMED") return true;
+  if (!optionHasOfficialTitles(option)) return false;
+  if (option.reviewStatus === "AUTO") return true;
+  if (option.reviewStatus === "NEEDS_REVIEW") return false;
   return true;
 }

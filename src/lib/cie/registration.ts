@@ -298,6 +298,21 @@ export async function registerCieOptionForStudent(params: {
       400,
     );
   }
+  if (option.examSeriesId !== window.examSeriesId) {
+    throw new RegistrationError("This option is not part of the current exam series.", 400);
+  }
+  if (!option.active) {
+    throw new RegistrationError("This option is not open in the current registration window.", 400);
+  }
+  if (
+    !params.asStaff &&
+    (option.components ?? []).some((component) => !component.title?.trim() || component.kind === "UNKNOWN")
+  ) {
+    throw new RegistrationError(
+      "This option needs Exams Office confirmation before it can be registered.",
+      400,
+    );
+  }
   if (!params.asStaff && optionRequiresCarryForward(option)) {
     await assertStudentCanEditCarryForward(window.id);
   }

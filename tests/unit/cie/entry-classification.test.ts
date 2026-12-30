@@ -110,13 +110,19 @@ describe("CIE entry classification from official titles", () => {
     expect(coursework.carryForwardComponentCodes).toEqual(["81"]);
   });
 
-  it("hides reviewed options from students only after official titles exist", () => {
+  it("hides incomplete or unconfirmed options from students", () => {
     expect(
       optionVisibleToStudents({
         reviewStatus: "NEEDS_REVIEW",
         officialComponentSnapshot: { X1: { title: null } },
       }),
-    ).toBe(true);
+    ).toBe(false);
+    expect(
+      optionVisibleToStudents({
+        reviewStatus: "AUTO",
+        officialComponentSnapshot: { X1: { title: null } },
+      }),
+    ).toBe(false);
     expect(
       optionVisibleToStudents({
         reviewStatus: "NEEDS_REVIEW",

@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  cieGuideBestOfBothSelectionValid,
+  cieGuideHasNoMatch,
+  cieGuideNeedsEoConfirmation,
   cieGuideNeedsFallbackChoice,
   filterCieGuideOptions,
   nextCieGuideQuestion,
+  pruneCieGuideAnswers,
   resolveCieGuideOption,
   type CieGuideOption,
 } from "@/lib/cie/registration-guide";
+import { formatCiePreviousSeriesLabel } from "@/lib/cie/previous-series-label";
 
 function component(
   code: string,
@@ -341,6 +346,9 @@ const june9700: CieGuideOption[] = [
 describe("CIE registration guide", () => {
   it("maps 9618 student answers to the official option without using option codes as questions", () => {
     expect(nextCieGuideQuestion(june9618, {})?.id).toBe("qualificationGoal");
+    expect(nextCieGuideQuestion(june9618, { qualificationGoal: "A_LEVEL" })?.prompt).toBe(
+      "How would you like to complete your A Level?",
+    );
     expect(resolveCieGuideOption(june9618, { qualificationGoal: "AS" })?.optionCode).toBe("SZ");
     expect(
       resolveCieGuideOption(june9618, {
@@ -354,6 +362,13 @@ describe("CIE registration guide", () => {
         previousAsUse: "A2_ONLY",
       })?.id,
     ).toBe("previousSeries");
+    expect(
+      nextCieGuideQuestion(
+        june9618,
+        { qualificationGoal: "A_LEVEL", previousAsUse: "A2_ONLY" },
+        { name: "June 2027", year: 2027 },
+      )?.choices.map((choice) => choice.label),
+    ).toEqual(["June 2026", "November 2026"]);
     expect(
       resolveCieGuideOption(june9618, {
         qualificationGoal: "A_LEVEL",
@@ -402,24 +417,10 @@ describe("CIE registration guide", () => {
     expect(resolveCieGuideOption(june0580, { tier: "EXTENDED" })?.optionCode).toBe("BZ");
   });
 
-  it("asks 9700 practical variants only when this series still sits a practical", () => {
+  it("does not ask students to choose a practical paper variant", () => {
     expect(resolveCieGuideOption(june9700, { qualificationGoal: "AS" })).toBeNull();
-    expect(
-      nextCieGuideQuestion(june9700, { qualificationGoal: "AS" })?.choices.map((choice) => choice.label),
-    ).toEqual(["Advanced Practical Skills 37", "Advanced Practical Skills 38"]);
-    expect(
-      resolveCieGuideOption(june9700, {
-        qualificationGoal: "AS",
-        practicalVariant: "38",
-      })?.optionCode,
-    ).toBe("S8");
-    expect(
-      resolveCieGuideOption(june9700, {
-        qualificationGoal: "A_LEVEL",
-        previousAsUse: "NONE",
-        practicalVariant: "37",
-      })?.optionCode,
-    ).toBe("AC");
+    expect(nextCieGuideQuestion(june9700, { qualificationGoal: "AS" })).toBeNull();
+    expect(cieGuideNeedsEoConfirmation(june9700, { qualificationGoal: "AS" })).toBe(true);
     expect(
       nextCieGuideQuestion(june9700, {
         qualificationGoal: "A_LEVEL",
@@ -435,15 +436,36 @@ describe("CIE registration guide", () => {
       })?.optionCode,
     ).toBe("BC");
     expect(
-      resolveCieGuideOption(june9700, {
+      cieGuideNeedsEoConfirmation(june9700, {
         qualificationGoal: "A_LEVEL",
-        previousAsUse: "RESIT_BEST",
-        practicalVariant: "38",
-      })?.optionCode,
-    ).toBe("IC");
+        previousAsUse: "NONE",
+      }),
+    ).toBe(true);
   });
 
-  it("still asks 9618 wizard questions when official titles and stored routes are missing", () => {
+  it("asks Best of Both students which eligible previous series they have", () => {
+    expect(
+      nextCieGuideQuestion(
+        june9618,
+        { qualificationGoal: "A_LEVEL", previousAsUse: "RESIT_BEST" },
+        { name: "June 2027", year: 2027 },
+      ),
+    ).toMatchObject({
+      id: "previousSeriesList",
+      multiple: true,
+      prompt: "Which eligible previous AS results do you have?",
+    });
+    const fu = resolveCieGuideOption(june9618, {
+      qualificationGoal: "A_LEVEL",
+      previousAsUse: "RESIT_BEST",
+    });
+    expect(fu?.optionCode).toBe("FU");
+    expect(cieGuideBestOfBothSelectionValid(fu!, ["June"])).toBe(true);
+    expect(cieGuideBestOfBothSelectionValid(fu!, ["June", "November"])).toBe(true);
+    expect(cieGuideBestOfBothSelectionValid(fu!, [])).toBe(false);
+  });
+
+  it("does not ask 9618 wizard questions when official titles and stored routes are missing", () => {
     const untitled = [
       option({
         syllabusCode: "9618",
@@ -513,32 +535,55 @@ describe("CIE registration guide", () => {
       }),
     ];
 
-    expect(nextCieGuideQuestion(untitled, {})?.prompt).toBe("What are you taking this series?");
-    expect(
-      nextCieGuideQuestion(untitled, { qualificationGoal: "A_LEVEL" })?.prompt,
-    ).toBe("Do you have AS results from the last 13 months to use?");
-    expect(resolveCieGuideOption(untitled, { qualificationGoal: "AS" })?.optionCode).toBe("SZ");
-    expect(
-      resolveCieGuideOption(untitled, {
-        qualificationGoal: "A_LEVEL",
-        previousAsUse: "NONE",
-      })?.optionCode,
-    ).toBe("AZ");
-    expect(
-      nextCieGuideQuestion(untitled, {
-        qualificationGoal: "A_LEVEL",
-        previousAsUse: "A2_ONLY",
-      })?.id,
-    ).toBe("previousSeries");
-    expect(cieGuideNeedsFallbackChoice(untitled, {})).toBe(false);
+    expect(nextCieGuideQuestion(untitled, {})).toBeNull();
+    expect(resolveCieGuideOption(untitled, { qualificationGoal: "AS" })).toBeNull();
+    expect(cieGuideHasNoMatch(untitled, {})).toBe(true);
   });
 
-  it("uses a fallback choice when remaining options cannot be split by student questions", () => {
+  it("sends remaining indistinguishable options to EO instead of a student fallback", () => {
     const unclear = [
       option({ optionCode: "AY", componentCodes: ["12"], components: [component("12", "Paper 12")] }),
       option({ optionCode: "BY", componentCodes: ["22"], components: [component("22", "Paper 22")] }),
     ];
     expect(cieGuideNeedsFallbackChoice(unclear, {})).toBe(true);
-    expect(filterCieGuideOptions(unclear, { fallbackOptionCode: "BY" })).toHaveLength(1);
+    expect(cieGuideNeedsEoConfirmation(unclear, {})).toBe(true);
+    expect(filterCieGuideOptions(unclear, {})).toHaveLength(2);
+  });
+
+  it("auto-selects the only remaining staged previous series", () => {
+    const juneOnly = june9618.filter((row) => row.optionCode !== "CU");
+    expect(
+      resolveCieGuideOption(juneOnly, {
+        qualificationGoal: "A_LEVEL",
+        previousAsUse: "A2_ONLY",
+      })?.optionCode,
+    ).toBe("BZ");
+    expect(
+      nextCieGuideQuestion(juneOnly, {
+        qualificationGoal: "A_LEVEL",
+        previousAsUse: "A2_ONLY",
+      }),
+    ).toBeNull();
+  });
+
+  it("formats previous series with year and month from the current series", () => {
+    expect(formatCiePreviousSeriesLabel("June", { name: "June 2027", year: 2027 })).toBe("June 2026");
+    expect(formatCiePreviousSeriesLabel("November", { name: "June 2027", year: 2027 })).toBe(
+      "November 2026",
+    );
+    expect(formatCiePreviousSeriesLabel("June", { name: "November 2026", year: 2026 })).toBe(
+      "June 2026",
+    );
+  });
+
+  it("clears later answers that no longer apply after an earlier answer changes", () => {
+    const pruned = pruneCieGuideAnswers(june9618, {
+      qualificationGoal: "AS",
+      previousAsUse: "A2_ONLY",
+      previousSeries: "June",
+    });
+    expect(pruned.qualificationGoal).toBe("AS");
+    expect(pruned.previousAsUse).toBeUndefined();
+    expect(pruned.previousSeries).toBeUndefined();
   });
 });

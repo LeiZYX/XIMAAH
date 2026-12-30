@@ -10,6 +10,8 @@ import {
   withdrawCieSyllabusForCandidate,
   withdrawCieSyllabusForStudent,
 } from "@/lib/cie/registration";
+import { assertCieWindow } from "@/lib/cie/catalog";
+import { prisma } from "@/lib/prisma";
 import { RegistrationError } from "@/lib/registrations/errors";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +31,12 @@ export async function GET(request: NextRequest) {
       registrationWindowId,
       auth.user.role === "STUDENT",
     );
-    return NextResponse.json({ options });
+    const window = await assertCieWindow(registrationWindowId);
+    const series = await prisma.examSeries.findUnique({
+      where: { id: window.examSeriesId },
+      select: { name: true, year: true },
+    });
+    return NextResponse.json({ options, series });
   } catch (error) {
     if (error instanceof RegistrationError) {
       return jsonError(error.message, error.status);

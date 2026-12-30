@@ -4,16 +4,24 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { CieOptionRow } from "@/components/registrations/CieOptionRegistrationForm";
 import {
-  cieGuideNeedsFallbackChoice,
+  cieGuideBestOfBothSelectionValid,
+  cieGuideHasNoMatch,
+  cieGuideNeedsEoConfirmation,
   cieGuidePathLabel,
   cieGuideQuestionNumber,
-  filterCieGuideOptions,
   nextCieGuideQuestion,
+  applyCieGuideDerivedAnswers,
+  pruneCieGuideAnswers,
   resolveCieGuideOption,
   type CieGuideAnswers,
   type CieGuideOption,
   type CieGuideQuestionId,
+  type CieGuideSeriesContext,
 } from "@/lib/cie/registration-guide";
+import {
+  studentCieEntryRouteLabel,
+  studentCieQualificationTypeLabel,
+} from "@/lib/cie/student-display";
 import { formatCieStudentSessionWhen } from "@/lib/cie/student-display";
 import { normalizeComponentCode } from "@/lib/cie/option-match";
 
@@ -74,6 +82,8 @@ function toGuideOption(
     allowedPreviousSeries: row.allowedPreviousSeries,
     qualificationLevel: row.qualificationLevel,
     qualificationName: row.qualificationName,
+    carryForwardMinRecords: row.carryForwardMinRecords,
+    reviewStatus: row.reviewStatus,
     components,
   };
 }
@@ -91,6 +101,8 @@ export function CieRegistrationGuideModal({
 }) {
   const [windowId, setWindowId] = useState(initialWindowId);
   const [options, setOptions] = useState<CieOptionRow[]>([]);
+  const [seriesContext, setSeriesContext] = useState<CieGuideSeriesContext>({});
+  const [pendingSeries, setPendingSeries] = useState<string[]>([]);
   const [syllabusCode, setSyllabusCode] = useState("");
   const [syllabusQuery, setSyllabusQuery] = useState("");
   const [syllabusOpen, setSyllabusOpen] = useState(false);
@@ -142,10 +154,15 @@ export function CieRegistrationGuideModal({
     let cancelled = false;
     fetch(`/api/cie/registrations?registrationWindowId=${encodeURIComponent(windowId)}`)
       .then(async (res) => {
-        const data = (await res.json()) as { options?: CieOptionRow[]; error?: string };
+        const data = (await res.json()) as {
+          options?: CieOptionRow[];
+          series?: CieGuideSeriesContext;
+          error?: string;
+        };
         if (!res.ok) throw new Error(data.error ?? "Failed to load CIE options");
         if (!cancelled) {
           setOptions(data.options ?? []);
+          setSeriesContext(data.series ?? {});
           setError(null);
         }
       })
@@ -200,10 +217,21 @@ export function CieRegistrationGuideModal({
     [options, syllabusCode, titleLookup],
   );
 
-  const remaining = filterCieGuideOptions(optionsForSyllabus, answers);
-  const question = syllabusCode ? nextCieGuideQuestion(optionsForSyllabus, answers) : null;
-  const needsFallback = syllabusCode ? cieGuideNeedsFallbackChoice(optionsForSyllabus, answers) : false;
+  const resolvedAnswers = applyCieGuideDerivedAnswers(optionsForSyllabus, answers);
+  const question = syllabusCode ? nextCieGuideQuestion(optionsForSyllabus, answers, seriesContext) : null;
+  const needsEoConfirmation = syllabusCode
+    ? cieGuideNeedsEoConfirmation(optionsForSyllabus, answers, seriesContext)
+    : false;
+  const noMatch =
+    Boolean(syllabusCode) && !loading && cieGuideHasNoMatch(optionsForSyllabus, answers);
   const selectedGuideOption = syllabusCode ? resolveCieGuideOption(optionsForSyllabus, answers) : null;
+  const bestOfBothReady =
+    !selectedGuideOption ||
+    selectedGuideOption.derivedRoute !== "BEST_OF_BOTH" ||
+    cieGuideBestOfBothSelectionValid(
+      selectedGuideOption,
+      resolvedAnswers.previousSeriesList ?? answers.previousSeriesList,
+    );
   const selectedOption = options.find(
     (row) =>
       row.syllabusCode === syllabusCode && row.optionCode === selectedGuideOption?.optionCode,
@@ -274,13 +302,53 @@ export function CieRegistrationGuideModal({
     setCarrySource("INTERNAL");
     setExternalCentre("");
     setExternalCandidate("");
+    setPendingSeries([]);
+    setError(null);
+  }
+
+  function commitAnswers(nextAnswers: CieGuideAnswers, id: CieGuideQuestionId, label: string) {
+    const pruned = pruneCieGuideAnswers(optionsForSyllabus, nextAnswers, seriesContext);
+    setAnswers(pruned);
+    setAnswerOrder((current) => {
+      const kept = current.filter((item) => pruned[item] != null && item !== id);
+      return [...kept, id];
+    });
+    setAnswerLabels((current) => ({ ...current, [id]: label }));
+    setPendingSeries([]);
     setError(null);
   }
 
   function answerQuestion(id: CieGuideQuestionId, value: string, label: string) {
-    setAnswers((current) => ({ ...current, [id]: value, fallbackOptionCode: undefined }));
-    setAnswerOrder((current) => [...current.filter((item) => item !== id), id]);
-    setAnswerLabels((current) => ({ ...current, [id]: label }));
+    commitAnswers({ ...answers, [id]: value, fallbackOptionCode: undefined }, id, label);
+  }
+
+  function confirmMultiAnswer(id: CieGuideQuestionId) {
+    if (id !== "previousSeriesList" || pendingSeries.length === 0) return;
+    const labels = pendingSeries
+      .map((value) => question?.choices.find((choice) => choice.value === value)?.label ?? value)
+      .join(", ");
+    commitAnswers({ ...answers, previousSeriesList: pendingSeries }, id, labels);
+  }
+
+  function editAnswer(id: CieGuideQuestionId) {
+    const index = answerOrder.indexOf(id);
+    if (index < 0) return;
+    const kept = answerOrder.slice(0, index);
+    const next: CieGuideAnswers = {};
+    for (const key of kept) {
+      (next as Record<string, unknown>)[key] = answers[key];
+    }
+    setAnswers(pruneCieGuideAnswers(optionsForSyllabus, next, seriesContext));
+    setAnswerOrder(kept);
+    setPendingSeries([]);
+    setError(null);
+  }
+
+  function reviewAnswers() {
+    setAnswers({});
+    setAnswerOrder([]);
+    setAnswerLabels({});
+    setPendingSeries([]);
     setHasPreviousResults("");
     setError(null);
   }
@@ -312,7 +380,9 @@ export function CieRegistrationGuideModal({
   }
 
   async function submit() {
-    if (!windowId || !syllabusCode || !selectedOption) return;
+    if (!windowId || !syllabusCode || !selectedOption || question || needsEoConfirmation || noMatch) {
+      return;
+    }
     if (needsCarryForward && hasPreviousResults !== "yes") {
       setError(
         hasPreviousResults === "no"
@@ -482,7 +552,13 @@ export function CieRegistrationGuideModal({
                 if (!label) return null;
                 return (
                   <li key={id}>
-                    Question {index + 1}: {label}
+                    <button
+                      type="button"
+                      onClick={() => editAnswer(id)}
+                      className="text-left text-indigo-800 hover:underline"
+                    >
+                      Question {index + 1}: {label}
+                    </button>
                   </li>
                 );
               })}
@@ -492,60 +568,137 @@ export function CieRegistrationGuideModal({
           {syllabusCode && question ? (
             <fieldset className="space-y-2">
               <legend className="text-sm font-medium text-slate-800">
-                Question {cieGuideQuestionNumber(optionsForSyllabus, answers)}: {question.prompt}
+                Question {cieGuideQuestionNumber(optionsForSyllabus, answers, seriesContext)}: {question.prompt}
               </legend>
               {question.choices.map((choice) => (
                 <label key={choice.value} className="flex items-center gap-2 text-sm">
                   <input
-                    type="radio"
+                    type={question.multiple ? "checkbox" : "radio"}
                     name={`cie-guide-${question.id}`}
-                    checked={answers[question.id] === choice.value}
-                    onChange={() => answerQuestion(question.id, choice.value, choice.label)}
+                    checked={
+                      question.multiple
+                        ? pendingSeries.includes(choice.value)
+                        : answers[question.id] === choice.value
+                    }
+                    onChange={() => {
+                      if (question.multiple) {
+                        setPendingSeries((current) =>
+                          current.includes(choice.value)
+                            ? current.filter((value) => value !== choice.value)
+                            : [...current, choice.value],
+                        );
+                        return;
+                      }
+                      answerQuestion(question.id, choice.value, choice.label);
+                    }}
                   />
                   {choice.label}
                 </label>
               ))}
+              {question.multiple ? (
+                <button
+                  type="button"
+                  disabled={pendingSeries.length === 0}
+                  onClick={() => confirmMultiAnswer(question.id)}
+                  className="rounded-lg border border-indigo-300 bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-800 disabled:opacity-50"
+                >
+                  Continue
+                </button>
+              ) : null}
             </fieldset>
           ) : null}
 
-          {needsFallback ? (
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-slate-800">
-                Choose the combination that matches what you will take
+          {noMatch ? (
+            <div className="space-y-3 rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <p className="text-sm text-amber-950">
+                No available entry option matches your selections. Please review your answers or
+                contact the Exams Officer.
               </p>
-              {remaining.map((option) => (
+              <div className="flex flex-wrap gap-2">
                 <button
-                  key={option.optionCode}
                   type="button"
-                  onClick={() =>
-                    setAnswers((current) => ({ ...current, fallbackOptionCode: option.optionCode }))
-                  }
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-left text-sm hover:border-indigo-300 hover:bg-indigo-50"
+                  onClick={reviewAnswers}
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700"
                 >
-                  <span className="block font-medium text-slate-800">
-                    {(option.components ?? [])
-                      .filter((component) => component.kind !== "CARRY_FORWARD")
-                      .map((component) =>
-                        component.title ? `${component.code} ${component.title}` : component.code,
-                      )
-                      .join("; ") || option.componentCodes.join(", ")}
-                  </span>
-                  <span className="mt-1 block text-xs text-slate-500">Option {option.optionCode}</span>
+                  Review Answers
                 </button>
-              ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetSyllabus("");
+                    setSyllabusQuery("");
+                  }}
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700"
+                >
+                  Start Again
+                </button>
+              </div>
             </div>
           ) : null}
 
-          {selectedOption && selectedGuideOption ? (
+          {needsEoConfirmation ? (
+            <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <p className="text-sm font-medium text-amber-950">Pending EO Confirmation</p>
+              <p className="text-sm text-amber-950">
+                More than one entry option still matches your answers. The Exams Office must confirm
+                the final Entry Option. This is not a confirmed examination entry yet.
+              </p>
+            </div>
+          ) : null}
+
+          {selectedOption && selectedGuideOption && !question && bestOfBothReady ? (
             <div className="space-y-3 rounded-lg border border-slate-200 p-3">
               <div>
+                <p className="text-sm font-semibold text-slate-900">Cambridge (CIE)</p>
+                {seriesContext.name ? (
+                  <p className="text-sm text-slate-600">
+                    {seriesContext.name}
+                    {seriesContext.year ? ` (${seriesContext.year})` : ""}
+                  </p>
+                ) : null}
                 <p className="text-sm font-semibold text-slate-900">
                   {selectedOption.syllabusCode}
                   {selectedOption.syllabusTitle ? ` ${selectedOption.syllabusTitle}` : ""}
                 </p>
-                <p className="text-sm text-slate-600">
-                  {cieGuidePathLabel(selectedGuideOption, answers)}
-                </p>
+                {studentCieQualificationTypeLabel(
+                  selectedOption.qualificationLevel,
+                  selectedOption.qualificationName,
+                ) ? (
+                  <p className="text-sm text-slate-600">
+                    {studentCieQualificationTypeLabel(
+                      selectedOption.qualificationLevel,
+                      selectedOption.qualificationName,
+                    )}
+                  </p>
+                ) : null}
+                {studentCieEntryRouteLabel({
+                  qualificationLevel: selectedOption.qualificationLevel,
+                  asLevelOnly: selectedOption.asLevelOnly,
+                  derivedRoute: selectedGuideOption.derivedRoute,
+                  reviewStatus: selectedOption.reviewStatus,
+                }) ? (
+                  <p className="text-sm text-slate-600">
+                    {studentCieEntryRouteLabel({
+                      qualificationLevel: selectedOption.qualificationLevel,
+                      asLevelOnly: selectedOption.asLevelOnly,
+                      derivedRoute: selectedGuideOption.derivedRoute,
+                      reviewStatus: selectedOption.reviewStatus,
+                    })}
+                  </p>
+                ) : null}
+                <p className="text-sm text-slate-600">{cieGuidePathLabel(selectedGuideOption, answers)}</p>
+                {answers.tier ? (
+                  <p className="text-sm text-slate-600">
+                    {answers.tier === "CORE" ? "Core" : "Extended"}
+                  </p>
+                ) : null}
+                {answers.practical ? (
+                  <p className="text-sm text-slate-600">
+                    {answers.practical === "PRACTICAL_TEST"
+                      ? "Practical Test"
+                      : "Alternative to Practical"}
+                  </p>
+                ) : null}
               </div>
               {examination.length > 0 ? (
                 <div>
@@ -597,11 +750,24 @@ export function CieRegistrationGuideModal({
                   </ul>
                 </div>
               ) : null}
+              {carry.length > 0 && (answers.previousSeries || answers.previousSeriesList?.length) ? (
+                <div>
+                  <p className="mb-1 text-xs font-medium uppercase tracking-wide text-slate-500">
+                    Historical examination records
+                  </p>
+                  <p className="text-sm text-slate-800">
+                    {(resolvedAnswers.previousSeriesList ?? [resolvedAnswers.previousSeries])
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
+                </div>
+              ) : null}
+              <p className="text-sm text-slate-800">Fee to be confirmed.</p>
               <p className="text-xs text-slate-500">Option {selectedOption.optionCode}</p>
             </div>
           ) : null}
 
-          {selectedOption && needsCarryForward ? (
+          {selectedOption && selectedGuideOption && !question && bestOfBothReady && needsCarryForward ? (
             <div className="space-y-2 rounded-lg border border-slate-200 p-3">
               <p className="text-sm font-medium text-slate-800">Previous results</p>
               <p className="text-xs text-slate-600">Do you have previous results?</p>
@@ -632,7 +798,7 @@ export function CieRegistrationGuideModal({
             </div>
           ) : null}
 
-          {selectedOption && needsCarryForward && hasPreviousResults === "yes" ? (
+          {selectedOption && selectedGuideOption && !question && bestOfBothReady && needsCarryForward && hasPreviousResults === "yes" ? (
             <div className="space-y-2 rounded-lg border border-slate-200 p-3">
               <p className="text-sm font-medium text-slate-800">Carry forward</p>
               <label className="flex items-center gap-2 text-sm">
@@ -699,6 +865,10 @@ export function CieRegistrationGuideModal({
             disabled={
               submitting ||
               !selectedOption ||
+              Boolean(question) ||
+              needsEoConfirmation ||
+              noMatch ||
+              !bestOfBothReady ||
               (needsCarryForward && hasPreviousResults !== "yes") ||
               (needsCarryForward && carrySource === "INTERNAL" && !schoolReady) ||
               (needsCarryForward &&

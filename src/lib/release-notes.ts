@@ -9,9 +9,21 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.7";
+export const CURRENT_VERSION = "1.8.8";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.8",
+    releaseDate: "2026-12-30",
+    summary:
+      "Cambridge Registration Guide now asks how the student will complete A Level, then confirms previous-result eligibility separately.",
+    changes: [
+      "Registration Guide asks how the student would like to complete A Level, and only shows entry routes that remaining options actually support",
+      "Best of Both asks which eligible previous AS series the student has, using the full year and month, and Staged shows the same dated series labels",
+      "Students are no longer asked to choose a practical paper variant; if more than one option still matches, the guide shows Pending EO Confirmation and does not submit a registration",
+      "If no option matches, the guide asks the student to review answers or start again. The confirmation page shows qualification, route, components, dates, carry-forward details, and Fee to be confirmed when CIE fees are not configured",
+    ],
+  },
   {
     version: "1.8.7",
     releaseDate: "2026-12-30",

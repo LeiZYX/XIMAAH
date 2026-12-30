@@ -157,7 +157,10 @@ export function SetupGuideContent({ basePath = "/admin" }: { basePath?: GuideBas
             <span className="font-medium">syllabus</span>, choose an Entry Option, then Register.
             Registration Guide on the right of Cambridge Quick register opens a centre dialog that
             asks what the student is taking, one question at a time, selects the matching option,
-            and adds it to the open list after Register. The student page shows that option’s components, with Examination
+            and adds it to the open list after Register. A Level students choose how they will
+            complete the qualification; previous AS series are shown with year and month.
+            Practical paper variants are not chosen by the student. If more than one option still
+            matches, the guide shows Pending EO Confirmation. The student page shows that option’s components, with Examination
             and Carry forward listed separately. My Registration lists each syllabus separately, so
             two syllabi with the same subject name, such as 0478 and 9618 Computer Science, stay as
             separate entries. Carry-forward options collect this school or

@@ -1,5 +1,11 @@
 import { parseAllowedPreviousSeries } from "@/lib/cie/entry-classification";
+import {
+  formatCiePreviousSeriesLabel,
+  type CieGuideSeriesContext,
+} from "@/lib/cie/previous-series-label";
 import { isCieALevelEntryPath } from "@/lib/cie/student-display";
+
+export type { CieGuideSeriesContext };
 
 export type CieGuideComponent = {
   code: string;
@@ -19,6 +25,8 @@ export type CieGuideOption = {
   allowedPreviousSeries?: string[] | null;
   qualificationLevel?: string | null;
   qualificationName?: string | null;
+  carryForwardMinRecords?: number | null;
+  reviewStatus?: string | null;
   components?: CieGuideComponent[];
 };
 
@@ -26,6 +34,7 @@ export type CieGuideAnswers = {
   qualificationGoal?: "AS" | "A_LEVEL";
   previousAsUse?: "NONE" | "A2_ONLY" | "RESIT_BEST";
   previousSeries?: string;
+  previousSeriesList?: string[];
   tier?: "CORE" | "EXTENDED";
   practical?: "PRACTICAL_TEST" | "ALTERNATIVE";
   practicalVariant?: string;
@@ -33,11 +42,15 @@ export type CieGuideAnswers = {
   fallbackOptionCode?: string;
 };
 
-export type CieGuideQuestionId = Exclude<keyof CieGuideAnswers, "fallbackOptionCode">;
+export type CieGuideQuestionId = Exclude<
+  keyof CieGuideAnswers,
+  "fallbackOptionCode" | "practicalVariant"
+>;
 
 export type CieGuideQuestion = {
   id: CieGuideQuestionId;
   prompt: string;
+  multiple?: boolean;
   choices: Array<{ value: string; label: string }>;
 };
 
@@ -143,6 +156,16 @@ export function enrichCieGuideOptions(options: CieGuideOption[]): CieGuideOption
     const series = carryForwardSeries(option);
     let derivedRoute = storedRoute;
     let asLevelOnly = Boolean(option.asLevelOnly) || storedRoute === "AS_ONLY";
+    const titled = sittingTitles(option).length > 0 || (option.components ?? []).some((row) => row.title?.trim());
+
+    if (!titled) {
+      return {
+        ...option,
+        asLevelOnly,
+        derivedRoute: knownRoute(storedRoute) ? storedRoute : "UNKNOWN",
+        allowedPreviousSeries: series.length > 0 ? series : option.allowedPreviousSeries,
+      };
+    }
 
     if (!knownRoute(storedRoute)) {
       if (asOnlyLike.includes(option) && !hasCarryForward(option)) {
@@ -202,107 +225,168 @@ function uniqueValues(values: string[]): string[] {
   return [...new Set(values.filter(Boolean))];
 }
 
-function previousSeriesChoices(options: CieGuideOption[]): Array<{ value: string; label: string }> {
+function previousSeriesChoices(
+  options: CieGuideOption[],
+  context?: CieGuideSeriesContext | null,
+): Array<{ value: string; label: string }> {
   const found = new Set<string>();
   for (const option of options) {
     for (const series of carryForwardSeries(option)) found.add(series);
   }
-  if (found.size >= 2) {
+  if (found.size >= 1) {
     const ordered: string[] = SERIES_ORDER.filter((series) => found.has(series));
     for (const series of found) {
       if (!ordered.includes(series)) ordered.push(series);
     }
-    return ordered.map((value) => ({ value, label: value }));
+    return ordered.map((value) => ({
+      value,
+      label: formatCiePreviousSeriesLabel(value, context),
+    }));
   }
 
   const labels = uniqueValues(options.map(carryForwardLabel));
-  if (labels.length >= 2) {
+  if (labels.length >= 1) {
     return labels.map((value) => ({ value, label: value }));
   }
   return [];
 }
 
-function practicalVariantChoices(options: CieGuideOption[]): Array<{ value: string; label: string }> {
-  const byCode = new Map<string, string>();
-  for (const option of options) {
-    for (const component of sittingComponents(option)) {
-      const title = component.title?.trim() ?? "";
-      if (!title) continue;
-      if (!/practical/i.test(title)) continue;
-      if (/alternative to practical/i.test(title)) continue;
-      if (/practical test/i.test(title)) continue;
-      byCode.set(component.code, title);
+export function cieGuideOptionNeedsReview(option: CieGuideOption): boolean {
+  const components = option.components ?? [];
+  if (components.length === 0) return true;
+  if (components.some((component) => !component.title?.trim() || component.kind === "UNKNOWN")) {
+    return true;
+  }
+  if ((option.reviewStatus ?? "").toUpperCase() === "NEEDS_REVIEW") return true;
+  if (syllabusIsALevel([option]) && !isAsOnly(option) && !knownRoute(routeOf(option))) {
+    return true;
+  }
+  return false;
+}
+
+export function cieGuideStudentOptions(options: CieGuideOption[]): CieGuideOption[] {
+  return enrichCieGuideOptions(options).filter((option) => !cieGuideOptionNeedsReview(option));
+}
+
+function remainingALevelRoutes(options: CieGuideOption[]): Set<string> {
+  return new Set(
+    options.filter((option) => !isAsOnly(option)).map(routeOf).filter((route) => knownRoute(route)),
+  );
+}
+
+export function applyCieGuideDerivedAnswers(
+  options: CieGuideOption[],
+  answers: CieGuideAnswers,
+): CieGuideAnswers {
+  const next = { ...answers };
+  const prepared = cieGuideStudentOptions(options);
+  let remaining = filterPreparedCieGuideOptions(prepared, next);
+
+  if (syllabusIsALevel(prepared) && next.qualificationGoal !== "AS" && !next.previousAsUse) {
+    const routes = remainingALevelRoutes(remaining);
+    if (routes.size === 1) {
+      if (routes.has("LINEAR")) next.previousAsUse = "NONE";
+      if (routes.has("STAGED")) next.previousAsUse = "A2_ONLY";
+      if (routes.has("BEST_OF_BOTH")) next.previousAsUse = "RESIT_BEST";
+      remaining = filterPreparedCieGuideOptions(prepared, next);
     }
   }
-  const codesInSome = [...byCode.keys()].filter((code) =>
-    options.some((option) => sittingCodes(option).includes(code)),
-  );
-  const distinguishing = codesInSome.filter((code) => {
-    const withCode = options.filter((option) => sittingCodes(option).includes(code)).length;
-    return withCode > 0 && withCode < options.length;
+
+  if (next.previousAsUse === "A2_ONLY" && !next.previousSeries) {
+    const series = previousSeriesChoices(remaining.filter((option) => routeOf(option) === "STAGED"));
+    if (series.length === 1) next.previousSeries = series[0]?.value;
+  }
+
+  return next;
+}
+
+export function pruneCieGuideAnswers(
+  options: CieGuideOption[],
+  answers: CieGuideAnswers,
+  context?: CieGuideSeriesContext | null,
+): CieGuideAnswers {
+  const next: CieGuideAnswers = { ...answers, fallbackOptionCode: undefined };
+  const asked = new Set<CieGuideQuestionId>();
+  const walk: CieGuideAnswers = {};
+  for (let step = 0; step < 12; step += 1) {
+    const derived = applyCieGuideDerivedAnswers(options, walk);
+    const question = nextCieGuideQuestion(options, derived, context);
+    if (!question) break;
+    asked.add(question.id);
+    const value = next[question.id];
+    if (value == null || (Array.isArray(value) && value.length === 0)) break;
+    (walk as Record<string, unknown>)[question.id] = value;
+  }
+  (Object.keys(next) as Array<keyof CieGuideAnswers>).forEach((key) => {
+    if (key === "fallbackOptionCode" || key === "practicalVariant") {
+      delete next[key];
+      return;
+    }
+    if (!asked.has(key) && next[key] != null) {
+      const derived = applyCieGuideDerivedAnswers(options, walk);
+      if (key === "previousSeries" && derived.previousSeries && !answers.previousSeries) return;
+      if (!asked.has(key)) delete next[key];
+    }
   });
-  if (distinguishing.length < 2) return [];
-  return distinguishing
-    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((code) => ({
-      value: code,
-      label: byCode.get(code) ?? code,
-    }));
+  return applyCieGuideDerivedAnswers(options, next);
+}
+
+function filterPreparedCieGuideOptions(
+  prepared: CieGuideOption[],
+  answers: CieGuideAnswers,
+): CieGuideOption[] {
+  const resolved = answers;
+  return prepared.filter((option) => {
+    if (resolved.qualificationGoal === "AS" && !isAsOnly(option)) return false;
+    if (resolved.qualificationGoal === "A_LEVEL" && isAsOnly(option)) return false;
+    if (resolved.previousAsUse === "NONE") {
+      if (isAsOnly(option) || hasCarryForward(option) || routeOf(option) === "BEST_OF_BOTH") {
+        return false;
+      }
+      if (routeOf(option) === "STAGED") return false;
+    }
+    if (resolved.previousAsUse === "A2_ONLY" && routeOf(option) !== "STAGED") return false;
+    if (resolved.previousAsUse === "RESIT_BEST" && routeOf(option) !== "BEST_OF_BOTH") return false;
+    if (resolved.previousSeries && routeOf(option) === "STAGED") {
+      const allowed = carryForwardSeries(option);
+      if (allowed.length > 0 && !allowed.includes(resolved.previousSeries)) return false;
+      if (allowed.length === 0) {
+        const label = carryForwardLabel(option);
+        if (label && label !== resolved.previousSeries) return false;
+      }
+    }
+    if (resolved.tier === "CORE" && !titlesHave(option, /\bCore\b/i)) return false;
+    if (resolved.tier === "EXTENDED" && !titlesHave(option, /\bExtended\b/i)) return false;
+    if (resolved.practical === "PRACTICAL_TEST" && !titlesHave(option, /Practical Test/i)) {
+      return false;
+    }
+    if (resolved.practical === "ALTERNATIVE" && !titlesHave(option, /Alternative to Practical/i)) {
+      return false;
+    }
+    if (resolved.coursework === "THIS_SERIES") {
+      const hasOther = (option.otherComponentCodes ?? []).length > 0
+        || (option.components ?? []).some((component) => component.kind === "OTHER");
+      if (!hasOther || hasCarryForward(option)) return false;
+    }
+    if (resolved.coursework === "CARRY_FORWARD" && !hasCarryForward(option)) return false;
+    return true;
+  });
 }
 
 export function filterCieGuideOptions(
   options: CieGuideOption[],
   answers: CieGuideAnswers,
 ): CieGuideOption[] {
-  return enrichCieGuideOptions(options).filter((option) => {
-    if (answers.fallbackOptionCode && option.optionCode !== answers.fallbackOptionCode) {
-      return false;
-    }
-    if (answers.qualificationGoal === "AS" && !isAsOnly(option)) return false;
-    if (answers.qualificationGoal === "A_LEVEL" && isAsOnly(option)) return false;
-    if (answers.previousAsUse === "NONE") {
-      if (isAsOnly(option) || hasCarryForward(option) || routeOf(option) === "BEST_OF_BOTH") {
-        return false;
-      }
-      if (routeOf(option) === "STAGED") return false;
-    }
-    if (answers.previousAsUse === "A2_ONLY" && routeOf(option) !== "STAGED") return false;
-    if (answers.previousAsUse === "RESIT_BEST" && routeOf(option) !== "BEST_OF_BOTH") return false;
-    if (answers.previousSeries && routeOf(option) === "STAGED") {
-      const allowed = carryForwardSeries(option);
-      if (allowed.length > 0 && !allowed.includes(answers.previousSeries)) return false;
-      if (allowed.length === 0) {
-        const label = carryForwardLabel(option);
-        if (label && label !== answers.previousSeries) return false;
-      }
-    }
-    if (answers.tier === "CORE" && !titlesHave(option, /\bCore\b/i)) return false;
-    if (answers.tier === "EXTENDED" && !titlesHave(option, /\bExtended\b/i)) return false;
-    if (answers.practical === "PRACTICAL_TEST" && !titlesHave(option, /Practical Test/i)) {
-      return false;
-    }
-    if (answers.practical === "ALTERNATIVE" && !titlesHave(option, /Alternative to Practical/i)) {
-      return false;
-    }
-    if (answers.practicalVariant && !sittingCodes(option).includes(answers.practicalVariant)) {
-      return false;
-    }
-    if (answers.coursework === "THIS_SERIES") {
-      const hasOther = (option.otherComponentCodes ?? []).length > 0
-        || (option.components ?? []).some((component) => component.kind === "OTHER");
-      if (!hasOther || hasCarryForward(option)) return false;
-    }
-    if (answers.coursework === "CARRY_FORWARD" && !hasCarryForward(option)) return false;
-    return true;
-  });
+  const resolved = applyCieGuideDerivedAnswers(options, answers);
+  return filterPreparedCieGuideOptions(cieGuideStudentOptions(options), resolved);
 }
 
-export function nextCieGuideQuestion(
-  options: CieGuideOption[],
+function nextResolutionQuestion(
+  prepared: CieGuideOption[],
+  remaining: CieGuideOption[],
   answers: CieGuideAnswers,
+  context?: CieGuideSeriesContext | null,
 ): CieGuideQuestion | null {
-  const prepared = enrichCieGuideOptions(options);
-  const remaining = filterCieGuideOptions(prepared, answers);
   if (remaining.length <= 1) return null;
 
   if (syllabusIsALevel(prepared) && !answers.qualificationGoal) {
@@ -311,45 +395,51 @@ export function nextCieGuideQuestion(
     if (hasAs && hasALevel) {
       return {
         id: "qualificationGoal",
-        prompt: "What are you taking this series?",
+        prompt: "Which qualification are you entering for?",
         choices: [
           { value: "AS", label: "AS Level only" },
-          { value: "A_LEVEL", label: "Full A Level" },
+          { value: "A_LEVEL", label: "Full A Level qualification" },
         ],
       };
     }
   }
 
   if (syllabusIsALevel(prepared) && answers.qualificationGoal !== "AS" && !answers.previousAsUse) {
-    const routes = new Set(remaining.map(routeOf));
+    const routes = remainingALevelRoutes(remaining);
     const choices: Array<{ value: string; label: string }> = [];
     if (routes.has("LINEAR") || remaining.some((option) => !hasCarryForward(option) && !isAsOnly(option))) {
-      choices.push({ value: "NONE", label: "No — sit every paper this series" });
+      choices.push({ value: "NONE", label: "Take all AS and A2 papers this series." });
     }
     if (routes.has("STAGED")) {
-      choices.push({ value: "A2_ONLY", label: "Yes — sit A2 only this series" });
+      choices.push({
+        value: "A2_ONLY",
+        label: "Take A2 papers only and carry forward my previous AS results.",
+      });
     }
     if (routes.has("BEST_OF_BOTH")) {
       choices.push({
         value: "RESIT_BEST",
-        label: "Yes — resit AS this series and use the better AS result",
+        label: "Retake AS papers alongside A2 and use the best eligible AS results.",
       });
     }
     if (choices.length >= 2) {
       return {
         id: "previousAsUse",
-        prompt: "Do you have AS results from the last 13 months to use?",
+        prompt: "How would you like to complete your A Level?",
         choices,
       };
     }
   }
 
   if (answers.previousAsUse === "A2_ONLY" && !answers.previousSeries) {
-    const series = previousSeriesChoices(remaining.filter((option) => routeOf(option) === "STAGED"));
+    const series = previousSeriesChoices(
+      remaining.filter((option) => routeOf(option) === "STAGED"),
+      context,
+    );
     if (series.length >= 2) {
       return {
         id: "previousSeries",
-        prompt: "Which series are those AS results from?",
+        prompt: "Which series are your previous AS results from?",
         choices: series,
       };
     }
@@ -361,7 +451,7 @@ export function nextCieGuideQuestion(
     if (hasCore && hasExtended) {
       return {
         id: "tier",
-        prompt: "Are you taking Core or Extended?",
+        prompt: "Which assessment tier are you taking?",
         choices: [
           { value: "CORE", label: "Core" },
           { value: "EXTENDED", label: "Extended" },
@@ -376,22 +466,11 @@ export function nextCieGuideQuestion(
     if (hasPractical && hasAlternative) {
       return {
         id: "practical",
-        prompt: "How will you take the practical?",
+        prompt: "How will you take the practical assessment?",
         choices: [
           { value: "PRACTICAL_TEST", label: "Practical Test" },
           { value: "ALTERNATIVE", label: "Alternative to Practical" },
         ],
-      };
-    }
-  }
-
-  if (!answers.practicalVariant) {
-    const variants = practicalVariantChoices(remaining);
-    if (variants.length >= 2) {
-      return {
-        id: "practicalVariant",
-        prompt: "Which practical paper are you taking?",
-        choices: variants,
       };
     }
   }
@@ -403,20 +482,76 @@ export function nextCieGuideQuestion(
         (option.components ?? []).some((component) => component.kind === "OTHER");
       return hasOther && !hasCarryForward(option);
     });
-    const carry = remaining.some(hasCarryForward);
+    const carry = remaining.some(
+      (option) =>
+        hasCarryForward(option) &&
+        ((option.otherComponentCodes ?? []).length > 0 ||
+          (option.components ?? []).some((component) => component.kind === "OTHER") ||
+          (option.components ?? []).some((component) =>
+            /coursework/i.test(component.title ?? ""),
+          )),
+    );
     if (thisSeries && carry) {
       return {
         id: "coursework",
-        prompt: "Are you submitting coursework this series, or carrying forward a previous mark?",
+        prompt: "Are you submitting new coursework or carrying forward a previous coursework mark?",
         choices: [
-          { value: "THIS_SERIES", label: "Submit coursework this series" },
-          { value: "CARRY_FORWARD", label: "Carry forward a previous mark" },
+          { value: "THIS_SERIES", label: "Submit new coursework" },
+          { value: "CARRY_FORWARD", label: "Carry forward previous coursework marks" },
         ],
       };
     }
   }
 
   return null;
+}
+
+function nextEligibilityQuestion(
+  remaining: CieGuideOption[],
+  answers: CieGuideAnswers,
+  context?: CieGuideSeriesContext | null,
+): CieGuideQuestion | null {
+  if (remaining.length !== 1) return null;
+  const option = remaining[0];
+  if (!option) return null;
+  if (routeOf(option) === "BEST_OF_BOTH" && !(answers.previousSeriesList ?? []).length) {
+    const series = previousSeriesChoices([option], context);
+    if (series.length > 0) {
+      return {
+        id: "previousSeriesList",
+        prompt: "Which eligible previous AS results do you have?",
+        multiple: true,
+        choices: series,
+      };
+    }
+  }
+  return null;
+}
+
+export function nextCieGuideQuestion(
+  options: CieGuideOption[],
+  answers: CieGuideAnswers,
+  context?: CieGuideSeriesContext | null,
+): CieGuideQuestion | null {
+  const prepared = cieGuideStudentOptions(options);
+  const resolved = applyCieGuideDerivedAnswers(options, answers);
+  const remaining = filterPreparedCieGuideOptions(prepared, resolved);
+  return (
+    nextResolutionQuestion(prepared, remaining, resolved, context) ??
+    nextEligibilityQuestion(remaining, resolved, context)
+  );
+}
+
+export function cieGuideBestOfBothSelectionValid(
+  option: CieGuideOption,
+  selectedSeries: string[] | undefined,
+): boolean {
+  const allowed = new Set(carryForwardSeries(option));
+  const selected = [...new Set((selectedSeries ?? []).map((value) => value.trim()).filter(Boolean))];
+  if (selected.length === 0) return false;
+  if (selected.some((value) => allowed.size > 0 && !allowed.has(value))) return false;
+  const minimum = Math.max(1, option.carryForwardMinRecords ?? 1);
+  return selected.length >= Math.min(minimum, Math.max(allowed.size, 1));
 }
 
 export function resolveCieGuideOption(
@@ -427,28 +562,41 @@ export function resolveCieGuideOption(
   return remaining.length === 1 ? remaining[0] ?? null : null;
 }
 
+export function cieGuideNeedsEoConfirmation(
+  options: CieGuideOption[],
+  answers: CieGuideAnswers,
+  context?: CieGuideSeriesContext | null,
+): boolean {
+  const remaining = filterCieGuideOptions(options, answers);
+  return remaining.length > 1 && nextCieGuideQuestion(options, answers, context) === null;
+}
+
 export function cieGuideNeedsFallbackChoice(
   options: CieGuideOption[],
   answers: CieGuideAnswers,
 ): boolean {
-  const remaining = filterCieGuideOptions(options, answers);
-  return remaining.length > 1 && nextCieGuideQuestion(options, answers) === null;
+  return cieGuideNeedsEoConfirmation(options, answers);
+}
+
+export function cieGuideHasNoMatch(options: CieGuideOption[], answers: CieGuideAnswers): boolean {
+  return filterCieGuideOptions(options, answers).length === 0;
 }
 
 export function cieGuideQuestionNumber(
   options: CieGuideOption[],
   answers: CieGuideAnswers,
+  context?: CieGuideSeriesContext | null,
 ): number {
   const asked = [
     answers.qualificationGoal,
     answers.previousAsUse,
     answers.previousSeries,
+    answers.previousSeriesList?.length ? "yes" : "",
     answers.tier,
     answers.practical,
-    answers.practicalVariant,
     answers.coursework,
   ].filter(Boolean).length;
-  return nextCieGuideQuestion(options, answers) ? asked + 1 : asked;
+  return nextCieGuideQuestion(options, answers, context) ? asked + 1 : asked;
 }
 
 export function cieGuidePathLabel(option: CieGuideOption, answers: CieGuideAnswers): string {
@@ -461,14 +609,14 @@ export function cieGuidePathLabel(option: CieGuideOption, answers: CieGuideAnswe
   }
   if (answers.tier === "CORE") parts.push("Core");
   if (answers.tier === "EXTENDED") parts.push("Extended");
-  if (answers.previousAsUse === "NONE") parts.push("Sit every paper this series");
+  if (answers.previousAsUse === "NONE") parts.push("Take all AS and A2 papers this series");
   if (answers.previousAsUse === "A2_ONLY" && answers.previousSeries) {
     parts.push(`Using ${answers.previousSeries} AS results`);
   } else if (answers.previousAsUse === "A2_ONLY") {
-    parts.push("Using previous AS results");
+    parts.push("Take A2 papers only");
   }
   if (answers.previousAsUse === "RESIT_BEST") {
-    parts.push("Resit AS and use the better result");
+    parts.push("Retake AS papers alongside A2");
   }
   if (answers.practical === "PRACTICAL_TEST") parts.push("Practical Test");
   if (answers.practical === "ALTERNATIVE") parts.push("Alternative to Practical");
