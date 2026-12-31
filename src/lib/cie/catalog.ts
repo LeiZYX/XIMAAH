@@ -503,6 +503,42 @@ export async function setCieSyllabusActive(params: {
   return { updated: result.count, syllabusCode, active: params.active };
 }
 
+export async function setCieComponentActive(params: {
+  examSeriesId: string;
+  syllabusCode: string;
+  componentCode: string;
+  active: boolean;
+}) {
+  const syllabusCode = params.syllabusCode.trim().toUpperCase();
+  const componentCode = normalizeComponentCode(params.componentCode);
+  if (!syllabusCode) throw new RegistrationError("Syllabus code is required", 400);
+  if (!componentCode) throw new RegistrationError("Component code is required", 400);
+
+  const rows = await prisma.cieSyllabusOption.findMany({
+    where: { examSeriesId: params.examSeriesId, syllabusCode },
+    select: { id: true, componentCodes: true },
+  });
+  const ids = rows
+    .filter((row) =>
+      parseJsonStringArray(row.componentCodes)
+        .map(normalizeComponentCode)
+        .includes(componentCode),
+    )
+    .map((row) => row.id);
+  if (ids.length === 0) {
+    throw new RegistrationError(
+      `No CIE options found for syllabus ${syllabusCode} component ${componentCode}`,
+      404,
+    );
+  }
+
+  const result = await prisma.cieSyllabusOption.updateMany({
+    where: { id: { in: ids } },
+    data: { active: params.active },
+  });
+  return { updated: result.count, syllabusCode, componentCode, active: params.active };
+}
+
 /** Resolve Hub subject for a syllabus code within a CIE series (by subject.code). */
 export async function resolveSubjectForSyllabus(params: {
   examBoardId: string;

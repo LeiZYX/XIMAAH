@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useCallback, useEffect, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { isCieExamBoard } from "@/lib/exam-boards/branch";
@@ -30,8 +30,189 @@ type OptionRow = {
   classificationSourceKind?: string | null;
   allowedPreviousSeries?: string[];
   reviewReasons?: string[];
-  components?: Array<{ code: string; title: string | null; kind: string }>;
+  components?: Array<{
+    code: string;
+    title: string | null;
+    kind: string;
+    duration?: string | null;
+    date?: string | null;
+    session?: "AM" | "PM" | null;
+    timetableStatus?: "OK" | "MISSING" | "NOT_SITTING";
+  }>;
 };
+
+type PracticalVariantGroup = {
+  syllabusCode: string;
+  syllabusTitle: string | null;
+  variants: Array<{
+    code: string;
+    title: string | null;
+    duration: string | null;
+    date: string | null;
+    session: "AM" | "PM" | null;
+    timetableStatus: "OK" | "MISSING" | "NOT_SITTING";
+  }>;
+};
+
+function componentTypeLabel(kind: string) {
+  if (kind === "CARRY_FORWARD") return "Carry Forward";
+  if (kind === "OTHER") return "Other assessment";
+  if (kind === "UNKNOWN") return "Unknown";
+  return "Examination";
+}
+
+function examinationDateLabel(component: NonNullable<OptionRow["components"]>[number]) {
+  if (component.kind !== "EXAMINATION") return "—";
+  if (component.timetableStatus === "MISSING") return "Timetable Missing";
+  return component.date ?? "—";
+}
+
+function optionHasMissingTimetable(row: OptionRow) {
+  return Boolean(row.components?.some((component) => component.timetableStatus === "MISSING"));
+}
+
+function FragmentOptionRows({
+  row,
+  expanded,
+  onToggle,
+  onEdit,
+  onToggleActive,
+  onToggleComponent,
+  onConfirm,
+}: {
+  row: OptionRow;
+  expanded: boolean;
+  onToggle: () => void;
+  onEdit: () => void;
+  onToggleActive: () => void;
+  onToggleComponent: (componentCode: string, nextActive: boolean) => void;
+  onConfirm: () => void;
+}) {
+  return (
+    <>
+      <tr className="border-b border-slate-100">
+        <td className="px-2 py-2">
+          <button
+            type="button"
+            className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+            onClick={onToggle}
+            aria-expanded={expanded}
+          >
+            {expanded ? "▾" : "▸"}
+          </button>
+        </td>
+        <td className="px-2 py-2">{row.optionCode}</td>
+        <td className="px-2 py-2">
+          {row.componentCodes.join(", ")}
+          {optionHasMissingTimetable(row) ? (
+            <span className="mt-1 block text-xs text-amber-800">Timetable Missing</span>
+          ) : null}
+        </td>
+        <td className="px-2 py-2">{row.derivedRoute ?? "UNKNOWN"}</td>
+        <td className="px-2 py-2">
+          {row.reviewStatus ?? "NEEDS_REVIEW"}
+          {row.reviewReasons?.length ? (
+            <span className="mt-1 block text-xs text-amber-800">{row.reviewReasons.join(" ")}</span>
+          ) : null}
+          {row.classificationSource ? (
+            <span className="mt-1 block text-xs text-slate-500">
+              {row.classificationSource}
+              {row.classificationSourceVersion ? ` · ${row.classificationSourceVersion}` : ""}
+            </span>
+          ) : null}
+        </td>
+        <td className="px-2 py-2">{row.carryForwardComponentCodes?.join(", ") || "—"}</td>
+        <td className="px-2 py-2">{row.otherComponentCodes?.join(", ") || "—"}</td>
+        <td className="px-2 py-2">{row.disallowedSyllabusCodes.join(", ") || "—"}</td>
+        <td className="px-2 py-2">{row.active ? "Yes" : "No"}</td>
+        <td className="px-2 py-2">
+          <div className="flex flex-wrap gap-1">
+            <button
+              type="button"
+              className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+              onClick={onEdit}
+            >
+              Edit
+            </button>
+            <button
+              type="button"
+              className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+              onClick={onToggleActive}
+            >
+              {row.active ? "Deactivate" : "Activate"}
+            </button>
+          </div>
+        </td>
+        <td className="px-2 py-2">
+          {row.reviewStatus === "NEEDS_REVIEW" ? (
+            <button
+              type="button"
+              className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+              onClick={onConfirm}
+            >
+              Confirm
+            </button>
+          ) : (
+            "—"
+          )}
+        </td>
+      </tr>
+      {expanded ? (
+        <tr className="border-b border-slate-100 bg-slate-50">
+          <td className="px-2 py-3" colSpan={11}>
+            <table className="min-w-full text-left text-xs">
+              <thead className="text-slate-500">
+                <tr>
+                  <th className="px-2 py-1 font-medium">Code</th>
+                  <th className="px-2 py-1 font-medium">Title</th>
+                  <th className="px-2 py-1 font-medium">Type</th>
+                  <th className="px-2 py-1 font-medium">Date</th>
+                  <th className="px-2 py-1 font-medium">Session</th>
+                  <th className="px-2 py-1 font-medium">Duration</th>
+                  <th className="px-2 py-1 font-medium"> </th>
+                </tr>
+              </thead>
+              <tbody>
+                {(row.components ?? []).map((component) => (
+                  <tr key={component.code}>
+                    <td className="px-2 py-1">{component.code}</td>
+                    <td className="px-2 py-1">{component.title ?? "—"}</td>
+                    <td className="px-2 py-1">{componentTypeLabel(component.kind)}</td>
+                    <td className="px-2 py-1">{examinationDateLabel(component)}</td>
+                    <td className="px-2 py-1">
+                      {component.kind === "EXAMINATION" ? component.session ?? "—" : "—"}
+                    </td>
+                    <td className="px-2 py-1">{component.duration ?? "—"}</td>
+                    <td className="px-2 py-1">
+                      {component.kind === "EXAMINATION" ? (
+                        <div className="flex flex-wrap gap-1">
+                          <button
+                            type="button"
+                            className="rounded-md border border-slate-300 px-2 py-1"
+                            onClick={() => onToggleComponent(component.code, true)}
+                          >
+                            Enable options with this component
+                          </button>
+                          <button
+                            type="button"
+                            className="rounded-md border border-slate-300 px-2 py-1"
+                            onClick={() => onToggleComponent(component.code, false)}
+                          >
+                            Disable
+                          </button>
+                        </div>
+                      ) : null}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </td>
+        </tr>
+      ) : null}
+    </>
+  );
+}
 
 function splitCodes(value: string) {
   return value
@@ -46,6 +227,8 @@ export function CieOptionsManager() {
   const [examBoardId, setExamBoardId] = useState("");
   const [examSeriesId, setExamSeriesId] = useState("");
   const [options, setOptions] = useState<OptionRow[]>([]);
+  const [practicalVariants, setPracticalVariants] = useState<PracticalVariantGroup[]>([]);
+  const [expandedIds, setExpandedIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -100,6 +283,7 @@ export function CieOptionsManager() {
   const loadOptions = useCallback(async () => {
     if (!examSeriesId) {
       setOptions([]);
+      setPracticalVariants([]);
       return;
     }
     setLoading(true);
@@ -108,11 +292,17 @@ export function CieOptionsManager() {
       const res = await fetch(
         `/api/cie/options?examSeriesId=${encodeURIComponent(examSeriesId)}`,
       );
-      const data = (await res.json()) as { options?: OptionRow[]; error?: string };
+      const data = (await res.json()) as {
+        options?: OptionRow[];
+        practicalVariants?: PracticalVariantGroup[];
+        error?: string;
+      };
       if (!res.ok) throw new Error(data.error ?? "Failed to load options");
       setOptions(data.options ?? []);
+      setPracticalVariants(data.practicalVariants ?? []);
     } catch (err) {
       setOptions([]);
+      setPracticalVariants([]);
       setError(err instanceof Error ? err.message : "Failed to load");
     } finally {
       setLoading(false);
@@ -233,6 +423,71 @@ export function CieOptionsManager() {
       setError(err instanceof Error ? err.message : "Could not update option");
     }
   }
+
+  async function setComponentActive(syllabus: string, componentCode: string, nextActive: boolean) {
+    const verb = nextActive ? "Enable" : "Disable";
+    const confirmed = window.confirm(
+      `${verb} all ${syllabus} options that include component ${componentCode}?\nThis only changes Active. Review status and other option rules stay the same.`,
+    );
+    if (!confirmed) return;
+    setMessage(null);
+    setError(null);
+    try {
+      const res = await fetch("/api/cie/options", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "set-component-active",
+          examSeriesId,
+          syllabusCode: syllabus,
+          componentCode,
+          active: nextActive,
+        }),
+      });
+      const data = (await res.json()) as { error?: string; updated?: number };
+      if (!res.ok) throw new Error(data.error ?? "Could not update component options");
+      setMessage(
+        `${nextActive ? "Activated" : "Deactivated"} ${data.updated ?? 0} option(s) for ${syllabus} component ${componentCode}.`,
+      );
+      await loadOptions();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update component options");
+    }
+  }
+
+  function toggleExpanded(optionId: string) {
+    setExpandedIds((current) =>
+      current.includes(optionId)
+        ? current.filter((id) => id !== optionId)
+        : [...current, optionId],
+    );
+  }
+
+  const syllabusGroups = useMemo(() => {
+    const groups = new Map<string, OptionRow[]>();
+    for (const row of options) {
+      const list = groups.get(row.syllabusCode) ?? [];
+      list.push(row);
+      groups.set(row.syllabusCode, list);
+    }
+    return [...groups.entries()];
+  }, [options]);
+
+  const missingTimetableCount = useMemo(() => {
+    const missing = new Set<string>();
+    for (const row of options) {
+      for (const component of row.components ?? []) {
+        if (component.timetableStatus === "MISSING") {
+          missing.add(`${row.syllabusCode}:${component.code}`);
+        }
+      }
+    }
+    return missing.size;
+  }, [options]);
+
+  const practicalVariantsBySyllabus = useMemo(() => {
+    return new Map(practicalVariants.map((group) => [group.syllabusCode, group]));
+  }, [practicalVariants]);
 
   async function setSyllabusActive(syllabus: string, nextActive: boolean) {
     setMessage(null);
@@ -575,134 +830,138 @@ export function CieOptionsManager() {
         </div>
       </Card>
 
-      <Card className="overflow-x-auto">
-        <h2 className="mb-3 text-base font-semibold text-slate-900">
+      <Card className="space-y-4 overflow-x-auto">
+        <h2 className="text-base font-semibold text-slate-900">
           Options in series {loading ? "(loading…)" : `(${options.length})`}
+          {!loading && missingTimetableCount > 0
+            ? ` · ${missingTimetableCount} examination component${missingTimetableCount === 1 ? "" : "s"} missing timetable`
+            : ""}
         </h2>
-        <table className="min-w-full text-left text-sm">
-          <thead className="border-b border-slate-200 text-slate-500">
-            <tr>
-              <th className="px-2 py-2 font-medium">Syllabus</th>
-              <th className="px-2 py-2 font-medium">Option</th>
-              <th className="px-2 py-2 font-medium">Components</th>
-              <th className="px-2 py-2 font-medium">Route</th>
-              <th className="px-2 py-2 font-medium">Review</th>
-              <th className="px-2 py-2 font-medium">Carry forward</th>
-              <th className="px-2 py-2 font-medium">Other</th>
-              <th className="px-2 py-2 font-medium">Disallowed</th>
-              <th className="px-2 py-2 font-medium">Active</th>
-              <th className="px-2 py-2 font-medium">Actions</th>
-              <th className="px-2 py-2 font-medium">Confirm</th>
-            </tr>
-          </thead>
-          <tbody>
-            {options.map((row) => {
-              const syllabusActive = options.some(
-                (option) => option.syllabusCode === row.syllabusCode && option.active,
-              );
-              return (
-              <tr key={row.id} className="border-b border-slate-100">
-                <td className="px-2 py-2">
-                  {row.syllabusCode}
-                  {row.syllabusTitle ? ` — ${row.syllabusTitle}` : ""}
-                </td>
-                <td className="px-2 py-2">{row.optionCode}</td>
-                <td className="px-2 py-2">
-                  {row.componentCodes.join(", ")}
-                  {row.components?.some((component) => component.title) ? (
-                    <span className="mt-1 block text-xs text-slate-500">
-                      {row.components
-                        .map((component) =>
-                          component.title
-                            ? `${component.code} ${component.title}`
-                            : component.code,
-                        )
-                        .join("; ")}
-                    </span>
-                  ) : null}
-                </td>
-                <td className="px-2 py-2">{row.derivedRoute ?? "UNKNOWN"}</td>
-                <td className="px-2 py-2">
-                  {row.reviewStatus ?? "NEEDS_REVIEW"}
-                  {row.reviewReasons?.length ? (
-                    <span className="mt-1 block text-xs text-amber-800">
-                      {row.reviewReasons.join(" ")}
-                    </span>
-                  ) : null}
-                  {row.classificationSource ? (
-                    <span className="mt-1 block text-xs text-slate-500">
-                      {row.classificationSource}
-                      {row.classificationSourceVersion
-                        ? ` · ${row.classificationSourceVersion}`
-                        : ""}
-                    </span>
-                  ) : null}
-                </td>
-                <td className="px-2 py-2">{row.carryForwardComponentCodes?.join(", ") || "—"}</td>
-                <td className="px-2 py-2">{row.otherComponentCodes?.join(", ") || "—"}</td>
-                <td className="px-2 py-2">{row.disallowedSyllabusCodes.join(", ") || "—"}</td>
-                <td className="px-2 py-2">{row.active ? "Yes" : "No"}</td>
-                <td className="px-2 py-2">
-                  <div className="flex flex-wrap gap-1">
-                    <button
-                      type="button"
-                      className="rounded-md border border-slate-300 px-2 py-1 text-xs"
-                      onClick={() => startEdit(row)}
-                    >
-                      Edit
-                    </button>
-                    <button
-                      type="button"
-                      className="rounded-md border border-slate-300 px-2 py-1 text-xs"
-                      onClick={() => void setOptionActive(row, !row.active)}
-                    >
-                      {row.active ? "Deactivate" : "Activate"}
-                    </button>
-                    <button
-                      type="button"
-                      className="rounded-md border border-slate-300 px-2 py-1 text-xs"
-                      onClick={() => void setSyllabusActive(row.syllabusCode, !syllabusActive)}
-                    >
-                      {syllabusActive ? "Deactivate syllabus" : "Activate syllabus"}
-                    </button>
+        {syllabusGroups.map(([syllabusCode, rows]) => {
+          const syllabusTitle = rows.find((row) => row.syllabusTitle)?.syllabusTitle;
+          const syllabusActive = rows.some((row) => row.active);
+          const variants = practicalVariantsBySyllabus.get(syllabusCode)?.variants ?? [];
+          return (
+            <div key={syllabusCode} className="space-y-3 rounded-lg border border-slate-200 p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">
+                    {syllabusCode}
+                    {syllabusTitle ? ` — ${syllabusTitle}` : ""}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {rows.length} option{rows.length === 1 ? "" : "s"} ·{" "}
+                    {rows.filter((row) => row.active).length} active
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+                  onClick={() => void setSyllabusActive(syllabusCode, !syllabusActive)}
+                >
+                  {syllabusActive ? "Deactivate syllabus" : "Activate syllabus"}
+                </button>
+              </div>
+
+              {variants.length >= 2 ? (
+                <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+                  <p className="mb-2 text-xs font-medium uppercase tracking-wide text-slate-500">
+                    Practical variants
+                  </p>
+                  <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-4">
+                    {variants.map((variant) => (
+                      <div key={variant.code} className="rounded-md border border-slate-200 bg-white p-2">
+                        <p className="text-sm font-medium text-slate-900">
+                          {variant.code}
+                          {variant.title ? `  ${variant.title}` : ""}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-600">
+                          {variant.timetableStatus === "MISSING"
+                            ? "Timetable Missing"
+                            : [variant.date, variant.session].filter(Boolean).join("  ") || "—"}
+                        </p>
+                        {variant.duration ? (
+                          <p className="text-xs text-slate-500">{variant.duration}</p>
+                        ) : null}
+                        <div className="mt-2 flex flex-wrap gap-1">
+                          <button
+                            type="button"
+                            className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+                            onClick={() => void setComponentActive(syllabusCode, variant.code, true)}
+                          >
+                            Enable options with {variant.code}
+                          </button>
+                          <button
+                            type="button"
+                            className="rounded-md border border-slate-300 px-2 py-1 text-xs"
+                            onClick={() => void setComponentActive(syllabusCode, variant.code, false)}
+                          >
+                            Disable
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                </td>
-                <td className="px-2 py-2">
-                  {row.reviewStatus === "NEEDS_REVIEW" ? (
-                    <button
-                      type="button"
-                      className="rounded-md border border-slate-300 px-2 py-1 text-xs"
-                      onClick={() => {
-                        void (async () => {
-                          setMessage(null);
-                          setError(null);
-                          try {
-                            const res = await fetch("/api/cie/options", {
-                              method: "POST",
-                              headers: { "Content-Type": "application/json" },
-                              body: JSON.stringify({ action: "confirm", optionId: row.id }),
-                            });
-                            const data = (await res.json()) as { error?: string };
-                            if (!res.ok) throw new Error(data.error ?? "Confirm failed");
-                            setMessage(`Confirmed ${row.syllabusCode}/${row.optionCode}.`);
-                            await loadOptions();
-                          } catch (err) {
-                            setError(err instanceof Error ? err.message : "Confirm failed");
-                          }
-                        })();
-                      }}
-                    >
-                      Confirm
-                    </button>
-                  ) : (
-                    "—"
-                  )}
-                </td>
-              </tr>
-              );
-            })}
-          </tbody>
-        </table>
+                </div>
+              ) : null}
+
+              <table className="min-w-full text-left text-sm">
+                <thead className="border-b border-slate-200 text-slate-500">
+                  <tr>
+                    <th className="px-2 py-2 font-medium"> </th>
+                    <th className="px-2 py-2 font-medium">Option</th>
+                    <th className="px-2 py-2 font-medium">Components</th>
+                    <th className="px-2 py-2 font-medium">Route</th>
+                    <th className="px-2 py-2 font-medium">Review</th>
+                    <th className="px-2 py-2 font-medium">Carry forward</th>
+                    <th className="px-2 py-2 font-medium">Other</th>
+                    <th className="px-2 py-2 font-medium">Disallowed</th>
+                    <th className="px-2 py-2 font-medium">Active</th>
+                    <th className="px-2 py-2 font-medium">Actions</th>
+                    <th className="px-2 py-2 font-medium">Confirm</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((row) => {
+                    const expanded = expandedIds.includes(row.id);
+                    return (
+                      <FragmentOptionRows
+                        key={row.id}
+                        row={row}
+                        expanded={expanded}
+                        onToggle={() => toggleExpanded(row.id)}
+                        onEdit={() => startEdit(row)}
+                        onToggleActive={() => void setOptionActive(row, !row.active)}
+                        onToggleComponent={(componentCode, nextActive) =>
+                          void setComponentActive(row.syllabusCode, componentCode, nextActive)
+                        }
+                        onConfirm={() => {
+                          void (async () => {
+                            setMessage(null);
+                            setError(null);
+                            try {
+                              const res = await fetch("/api/cie/options", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ action: "confirm", optionId: row.id }),
+                              });
+                              const data = (await res.json()) as { error?: string };
+                              if (!res.ok) throw new Error(data.error ?? "Confirm failed");
+                              setMessage(`Confirmed ${row.syllabusCode}/${row.optionCode}.`);
+                              await loadOptions();
+                            } catch (err) {
+                              setError(err instanceof Error ? err.message : "Confirm failed");
+                            }
+                          })();
+                        }}
+                      />
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          );
+        })}
       </Card>
     </div>
   );

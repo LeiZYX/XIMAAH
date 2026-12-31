@@ -3,6 +3,7 @@ import { jsonError, parseJsonBody } from "@/lib/api";
 import { requireAuth } from "@/lib/auth/require-auth";
 import { canManageRegistrationWindows } from "@/lib/auth/permissions";
 import {
+  setCieComponentActive,
   setCieOptionActive,
   setCieSyllabusActive,
   updateCieOptionById,
@@ -10,6 +11,7 @@ import {
   type CieOptionImportRow,
 } from "@/lib/cie/catalog";
 import { assertCieWindow, listCieOptionsForSeries } from "@/lib/cie/catalog";
+import { attachCieOptionTimetable } from "@/lib/cie/option-timetable";
 import {
   confirmCieOptionClassification,
   importOfficialCieCatalogue,
@@ -34,11 +36,34 @@ export async function GET(request: NextRequest) {
     if (registrationWindowId) {
       const window = await assertCieWindow(registrationWindowId);
       const options = await listCieOptionsForSeries(window.examSeriesId, false);
-      return NextResponse.json({ examSeriesId: window.examSeriesId, options });
+      const timetable = await attachCieOptionTimetable({
+        examBoardId: window.examBoardId,
+        examSeriesId: window.examSeriesId,
+        options,
+      });
+      return NextResponse.json({
+        examSeriesId: window.examSeriesId,
+        options: timetable.options,
+        practicalVariants: timetable.practicalVariants,
+      });
     }
     if (!examSeriesId) return jsonError("examSeriesId or registrationWindowId is required");
+    const series = await prisma.examSeries.findUnique({
+      where: { id: examSeriesId },
+      select: { examBoardId: true },
+    });
+    if (!series) return jsonError("Exam series not found", 404);
     const options = await listCieOptionsForSeries(examSeriesId, false);
-    return NextResponse.json({ examSeriesId, options });
+    const timetable = await attachCieOptionTimetable({
+      examBoardId: series.examBoardId,
+      examSeriesId,
+      options,
+    });
+    return NextResponse.json({
+      examSeriesId,
+      options: timetable.options,
+      practicalVariants: timetable.practicalVariants,
+    });
   } catch (error) {
     if (error instanceof RegistrationError) {
       return jsonError(error.message, error.status);
@@ -62,11 +87,13 @@ export async function POST(request: NextRequest) {
       | "confirm"
       | "reclassify"
       | "set-active"
-      | "set-syllabus-active";
+      | "set-syllabus-active"
+      | "set-component-active";
     examBoardId?: string;
     examSeriesId?: string;
     optionId?: string;
     syllabusCode?: string;
+    componentCode?: string;
     active?: boolean;
     rows?: CieOptionImportRow[];
     catalogue?: unknown;
@@ -126,6 +153,19 @@ export async function POST(request: NextRequest) {
       const result = await setCieSyllabusActive({
         examSeriesId: data.examSeriesId,
         syllabusCode: data.syllabusCode,
+        active: data.active,
+      });
+      return NextResponse.json(result);
+    }
+
+    if (action === "set-component-active") {
+      if (!data.syllabusCode || !data.componentCode || typeof data.active !== "boolean") {
+        return jsonError("syllabusCode, componentCode and active are required");
+      }
+      const result = await setCieComponentActive({
+        examSeriesId: data.examSeriesId,
+        syllabusCode: data.syllabusCode,
+        componentCode: data.componentCode,
         active: data.active,
       });
       return NextResponse.json(result);

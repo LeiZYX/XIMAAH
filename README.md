@@ -73,6 +73,7 @@ Ensure `.env` has `DATA_PROCESSOR_URL=http://localhost:8001` (see `.env.example`
 - **Papers** — Individual exam papers with duration
 - **Exam Series** — Summer 2026, November resits, etc.
 - **Exam Sessions** — Scheduled sittings with time and venue
+- **CIE Options** — Cambridge Direct option catalogue per series. Expand an option to see component titles, types, durations, examination dates, and AM/PM sessions. Carry forward and other assessment components do not show an examination date. Examination components without a matching exam session show Timetable Missing. Staff can enable or disable every option in a syllabus that includes a chosen component; that action only changes Active.
 - **Key Dates** — Deadlines, results days, registration windows
 - **Import** — Bulk CSV import for all entity types
 

@@ -9,9 +9,22 @@ export interface ReleaseNote {
   knownIssues?: string[];
 }
 
-export const CURRENT_VERSION = "1.8.9";
+export const CURRENT_VERSION = "1.8.10";
 
 export const releaseNotes: ReleaseNote[] = [
+  {
+    version: "1.8.10",
+    releaseDate: "2026-12-31",
+    summary:
+      "CIE Options now shows each option's component timetable details and lets staff enable or disable options by component.",
+    changes: [
+      "CIE Options groups entries by syllabus, and each option can expand to show component code, title, type, duration, examination date, and AM/PM session",
+      "Carry forward and other assessment components are marked as such and do not show an examination date",
+      "Examination components without a matching exam session show Timetable Missing",
+      "Syllabi with more than one Practical Test variant list those papers side by side with their dates and sessions",
+      "Staff can enable or disable every option in a syllabus that includes a chosen component; this only changes Active",
+    ],
+  },
   {
     version: "1.8.9",
     releaseDate: "2026-12-30",
